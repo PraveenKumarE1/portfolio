@@ -305,32 +305,59 @@ export default function Projects() {
         </div>
 
         {/* ══════════════════════════════════════════════════
-            MODE 1: AUTO-SLIDING 3D ATM CARD CAROUSEL
+            MODE 1: YAROFILMS HORIZONTAL EDITORIAL TRACK SLIDER (pin.it/7ydDvFUdh)
             ══════════════════════════════════════════════════ */}
         {viewMode === "3d" ? (
           <div
-            className="relative py-6 select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            className="relative py-8 select-none touch-pan-y cursor-grab active:cursor-grabbing"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
-            {/* Carousel Stage with 3D Perspective */}
-            <div
-              className="relative w-full h-[330px] sm:h-[360px] flex items-center justify-center overflow-visible"
-              style={{ perspective: "1300px" }}
-            >
+            {/* Full-Width Horizontal Center Hairline Track (Yarofilms Signature) */}
+            <div className="relative w-full h-[340px] sm:h-[370px] flex items-center justify-center overflow-hidden">
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-white/[0.12] pointer-events-none" />
+
+              {/* Left Hairline Index Readout (01 / 05) */}
+              <div className="hidden lg:flex flex-col items-center gap-2 absolute left-4 xl:left-10 top-1/2 -translate-y-1/2 z-40 pointer-events-none">
+                <span className="font-mono text-[11px] font-semibold tracking-widest text-white">
+                  {String(currentIndex + 1).padStart(2, "0")}
+                </span>
+                <div className="w-6 h-[1px] bg-white/50" />
+                <span className="font-mono text-[11px] tracking-widest text-slate-500">
+                  {String(filteredProjects.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              {/* Right Hairline Minimal Chevrons (Yarofilms Signature) */}
+              <div className="hidden lg:flex flex-col items-center gap-2.5 absolute right-4 xl:right-10 top-1/2 -translate-y-1/2 z-40">
+                <button
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  className="text-white/75 hover:text-[#38BDF8] transition-colors p-1"
+                >
+                  <i className="ri-arrow-right-s-line text-lg" />
+                </button>
+                <div className="w-6 h-[1px] bg-white/50 pointer-events-none" />
+                <button
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  className="text-white/75 hover:text-[#38BDF8] transition-colors p-1"
+                >
+                  <i className="ri-arrow-left-s-line text-lg" />
+                </button>
+              </div>
+
               {filteredProjects.map((project, idx) => {
                 const grasp = projectQuickGrasp[project.id] || {
                   simpleWhat: project.description,
                   keyHighlights: ["Verified Architecture", "Open Source Repository"],
                   badge: project.category,
                 };
-                const formattedIndex = String(project.id).padStart(4, "0");
                 const liveMeta = project.repoName ? liveRepos[project.repoName] : undefined;
 
-                // Calculate circular offset relative to currentIndex
                 const offset = idx - currentIndex;
                 const total = filteredProjects.length;
 
@@ -339,73 +366,71 @@ export default function Projects() {
                 if (wrappedOffset < -total / 2) wrappedOffset += total;
 
                 const isCurrent = wrappedOffset === 0;
-                const isVisible = Math.abs(wrappedOffset) <= 3;
-
+                const isVisible = Math.abs(wrappedOffset) <= 1;
                 if (!isVisible) return null;
 
-                const translateX = wrappedOffset * 265;
-                const translateZ = -Math.abs(wrappedOffset) * 165;
-                const rotateY = wrappedOffset * -28;
-                const scale = Math.max(0.72, 1 - Math.abs(wrappedOffset) * 0.12);
-                const opacity = Math.max(0.2, 1 - Math.abs(wrappedOffset) * 0.26);
-                const zIndex = 50 - Math.abs(wrappedOffset) * 10;
+                // Flat horizontal cinema spacing so adjacent cards peek at left/right edges
+                const translateX = wrappedOffset * 520;
+                const scale = isCurrent ? 1 : 0.9;
+                const opacity = isCurrent ? 1 : 0.4;
+                const zIndex = isCurrent ? 30 : 10;
 
                 return (
                   <motion.div
                     key={project.id}
                     onClick={() => {
-                      if (!isCurrent) {
-                        setCurrentIndex(idx);
-                      }
+                      if (!isCurrent) setCurrentIndex(idx);
                     }}
                     onDoubleClick={(e) => {
                       e.stopPropagation();
                       setIsPaused((prev) => !prev);
                     }}
                     animate={{
-                      x: translateX,
-                      z: translateZ,
-                      rotateY: rotateY + mouseTilt,
-                      scale: scale,
-                      opacity: opacity,
+                      x: translateX + (isCurrent ? mouseTilt * 1.4 : 0),
+                      scale,
+                      opacity,
                     }}
                     transition={{
                       type: "spring",
-                      stiffness: 250,
+                      stiffness: 190,
                       damping: 26,
+                      mass: 0.9,
                     }}
                     style={{
                       position: "absolute",
                       width: "430px",
-                      maxWidth: "90vw",
+                      maxWidth: "86vw",
                       height: "272px",
-                      zIndex: zIndex,
-                      transformStyle: "preserve-3d",
-                      cursor: isCurrent ? "default" : "pointer",
+                      zIndex,
+                      cursor: isCurrent ? "grab" : "pointer",
                     }}
                     className="flex flex-col justify-between"
                   >
-                    {/* Clean Glass Card (ATM Card Size: 430x272) */}
+                    {/* Clean ATM-Sized Cinema Card (430x272) */}
                     <div
-                      className={`relative w-full h-full atm-size-card rounded-3xl p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                      className={`relative w-full h-full atm-size-card rounded-2xl p-6 overflow-visible transition-all duration-300 flex flex-col justify-between ${
                         isCurrent
                           ? "atm-size-card-active ring-1 ring-[#38BDF8]/30"
-                          : "filter brightness-90 hover:brightness-100"
+                          : "filter brightness-75 hover:brightness-95"
                       }`}
                     >
-                      {/* Figma Pic Ambient Cyan/Violet Glow */}
+                      {/* Subtle Atmospheric Background Image/Glow inside frame */}
                       <div
-                        className="absolute -right-14 -top-14 w-48 h-48 rounded-full pointer-events-none"
-                        style={{
-                          background: "radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, rgba(56, 189, 248, 0.16) 55%, transparent 75%)",
-                          filter: "blur(32px)",
-                        }}
-                      />
+                        className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"
+                      >
+                        <div
+                          className="w-full h-full opacity-55"
+                          style={{
+                            background:
+                              "radial-gradient(circle at 75% 25%, rgba(56,189,248,0.22) 0%, rgba(124,58,237,0.14) 45%, rgba(6,7,11,0.95) 85%)",
+                          }}
+                        />
+                      </div>
 
-                      {/* Card Top Row: Project Index & Category Pill */}
+                      {/* Card Top Row: Category Pill + Repo Meta */}
                       <div className="flex items-center justify-between relative z-10">
-                        <span className="font-unbounded text-2xl font-bold text-white/90">
-                          {String(project.id).padStart(2, "0")}
+                        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-slate-400">
+                          {liveMeta?.language || project.tech[0]}
                         </span>
 
                         <span className="font-montserrat text-[11px] font-medium px-3 py-1 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/35">
@@ -413,28 +438,31 @@ export default function Projects() {
                         </span>
                       </div>
 
-                      {/* Card Middle Row: Project Title & Brief Description */}
-                      <div className="relative z-10 my-auto py-1">
-                        <h2 className="font-unbounded text-base sm:text-lg font-bold text-white tracking-tight mb-1.5 line-clamp-1">
-                          {project.title}
-                        </h2>
-                        <p className="font-montserrat text-xs text-slate-300 leading-relaxed line-clamp-2">
+                      {/* Center Brief Description */}
+                      <div className="relative z-10 my-auto">
+                        <p className="font-montserrat text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2 mb-3">
                           {grasp.simpleWhat}
                         </p>
-                      </div>
 
-                      {/* Card Bottom Row: Tech Stack & Actions */}
-                      <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           {project.tech.slice(0, 3).map((t) => (
                             <span
                               key={t}
-                              className="text-[10px] font-montserrat px-2.5 py-0.5 rounded-full bg-white/[0.06] text-slate-200 border border-white/10 truncate"
+                              className="text-[10px] font-montserrat px-2.5 py-0.5 rounded-full bg-white/[0.06] text-slate-300 border border-white/10"
                             >
                               {t}
                             </span>
                           ))}
                         </div>
+                      </div>
+
+                      {/* Bottom Row: Overlapping Editorial Display Title (Yarofilms Signature) + Action Buttons */}
+                      <div className="relative z-20 pt-2 flex items-end justify-between gap-3">
+                        <h2
+                          className="font-unbounded text-lg sm:text-xl font-bold text-white tracking-wide uppercase leading-none translate-y-3 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] line-clamp-1"
+                        >
+                          {project.title}
+                        </h2>
 
                         <div className="flex items-center gap-2 shrink-0">
                           <a
@@ -442,7 +470,7 @@ export default function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-white/[0.05] border border-white/15 text-[11px] font-montserrat text-slate-200 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:text-white transition-all"
+                            className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-[#06070B]/85 border border-white/20 text-[11px] font-montserrat text-slate-200 hover:border-[#38BDF8] hover:text-white transition-all"
                           >
                             <i className="ri-github-fill text-sm" />
                             <span>Code</span>
@@ -467,7 +495,7 @@ export default function Projects() {
             </div>
 
             {isPaused && (
-              <div className="flex justify-center mt-4">
+              <div className="flex justify-center mt-2">
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
                   Paused · Double-click any slide to continue
                 </span>

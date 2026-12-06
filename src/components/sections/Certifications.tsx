@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { certifications } from "../../data/portfolio";
 
-const AUTOPLAY_INTERVAL = 2800; // 2.8 seconds per slide
+const AUTOPLAY_INTERVAL = 3200;
 
 export default function Certifications() {
   const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -11,42 +11,6 @@ export default function Certifications() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"3d" | "grid">("3d");
   const [isPaused, setIsPaused] = useState(false);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [mouseTilt, setMouseTilt] = useState<number>(0);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.touches[0].clientX);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
-    const currentX = e.touches[0].clientX;
-    const diff = currentX - touchStartX;
-    setMouseTilt((diff / 400) * 15);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
-    const endX = e.changedTouches[0].clientX;
-    const diff = endX - touchStartX;
-    if (diff > 40) {
-      handlePrev();
-    } else if (diff < -40) {
-      handleNext();
-    }
-    setTouchStartX(null);
-    setMouseTilt(0);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const normalizedX = (e.clientX - rect.left) / rect.width - 0.5;
-    setMouseTilt(normalizedX * 14);
-  };
-
-  const handleMouseLeave = () => {
-    setMouseTilt(0);
-  };
 
   const handleCopy = (id: number, text: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -69,7 +33,6 @@ export default function Certifications() {
     return true;
   });
 
-  // Reset index when filter changes
   useEffect(() => {
     setCurrentIndex(0);
   }, [activeFilter]);
@@ -82,15 +45,10 @@ export default function Certifications() {
     setCurrentIndex((prev) => (prev < filteredCerts.length - 1 ? prev + 1 : 0));
   }, [filteredCerts.length]);
 
-  // Autoplay timer - automatic rotation for all time (3 second intervals)
+  // Automatic transition across certificates
   useEffect(() => {
-    if (viewMode !== "3d" || isPaused || filteredCerts.length <= 1) {
-      return;
-    }
-    const timer = setInterval(() => {
-      handleNext();
-    }, AUTOPLAY_INTERVAL);
-
+    if (viewMode !== "3d" || isPaused || filteredCerts.length <= 1) return;
+    const timer = setInterval(handleNext, AUTOPLAY_INTERVAL);
     return () => clearInterval(timer);
   }, [viewMode, isPaused, filteredCerts.length, handleNext]);
 
@@ -105,62 +63,72 @@ export default function Certifications() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handlePrev, handleNext, activeCert]);
 
+  const activeItem = filteredCerts[currentIndex] || filteredCerts[0];
+  const isImageLeft = currentIndex % 2 === 0;
+
+  // Build SVG zigzag coordinates matching the Mountains reference (pin.it/10sxhFgHK)
+  const vertexCount = Math.max(filteredCerts.length, 2);
+  const peakHeights = [52, 24, 42, 18, 46, 22, 38];
+  const points = filteredCerts.map((_, i) => {
+    const x = vertexCount === 1 ? 500 : 70 + (i / (vertexCount - 1)) * 860;
+    const y = peakHeights[i % peakHeights.length];
+    return { x, y };
+  });
+  const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
+
   return (
-    <section id="certifications" className="relative py-24 bg-void overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#0891B2]/25 rounded-full blur-[140px] pointer-events-none" />
+    <section id="certifications" className="relative py-24 bg-[#06070B] overflow-hidden">
+      {/* Ambient Cyan & Violet glow */}
+      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#0891B2]/20 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -left-32 w-96 h-96 bg-[#7C3AED]/15 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 text-left">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-xs font-unbounded text-first-light tracking-widest uppercase block">
+              <span className="text-xs font-unbounded text-[#38BDF8] tracking-widest uppercase block">
                 // 05 · ACCREDITATIONS
               </span>
               <span className="text-slate-600">|</span>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat glass-pill bg-[#0891B2]/20 border-[#0891B2]/50 text-first-light font-medium">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat bg-[#0891B2]/15 border border-[#0891B2]/35 text-[#38BDF8] font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span>Verified Credentials</span>
               </span>
             </div>
 
             <h2 className="font-unbounded text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.2]">
-              Verified <span className="text-first-light">Credentials</span>
+              Verified <span className="text-[#38BDF8]">Credentials</span>
               <br />
               &amp; Achievements
             </h2>
           </div>
 
-          <div className="flex flex-col items-start md:items-end gap-3">
-            {/* View Mode Switcher */}
-            <div className="flex items-center gap-2 glass-pill p-1 rounded-full">
-              <button
-                onClick={() => setViewMode("3d")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
-                  viewMode === "3d" ? "bg-first text-white shadow-md shadow-first/30" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <i className="ri-compass-3-line" />
-                <span>3D Carousel</span>
-              </button>
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
-                  viewMode === "grid" ? "bg-first text-white shadow-md shadow-first/30" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                <i className="ri-grid-fill" />
-                <span>Grid View</span>
-              </button>
-            </div>
+          {/* View Mode Switcher */}
+          <div className="flex items-center gap-2 glass-pill p-1 rounded-full self-start md:self-end">
+            <button
+              onClick={() => setViewMode("3d")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
+                viewMode === "3d" ? "bg-[#0891B2] text-white shadow-md shadow-[#38BDF8]/30" : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <i className="ri-compass-3-line" />
+              <span>Motion View</span>
+            </button>
+            <button
+              onClick={() => setViewMode("grid")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
+                viewMode === "grid" ? "bg-[#0891B2] text-white shadow-md shadow-[#38BDF8]/30" : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <i className="ri-grid-fill" />
+              <span>Grid View</span>
+            </button>
           </div>
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap gap-2.5 mb-12">
+        <div className="flex flex-wrap gap-2.5 mb-10">
           {(
             [
               {
@@ -198,8 +166,8 @@ export default function Certifications() {
                 onClick={() => setActiveFilter(tab.key)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-montserrat font-medium transition-all duration-300 ${
                   isSelected
-                    ? "bg-first text-white shadow-lg shadow-first/40 border border-first scale-105"
-                    : "bg-container border border-white/[0.08] text-slate-300 hover:text-white hover:border-first/40"
+                    ? "bg-[#0891B2] text-white shadow-lg shadow-[#38BDF8]/35 border border-[#38BDF8]/60 scale-105"
+                    : "glass-pill text-slate-300 hover:text-white hover:border-[#38BDF8]/40"
                 }`}
               >
                 {tab.icon && <i className={`${tab.icon} text-sm`} />}
@@ -212,177 +180,182 @@ export default function Certifications() {
           })}
         </div>
 
-        {/* ══════════════════════════════════════════════════
-            MODE 1: 3D ATM CARD CAROUSEL (Credentials Edition)
-            ══════════════════════════════════════════════════ */}
-        {viewMode === "3d" ? (
-          <div 
-            className="relative py-6 select-none touch-pan-y cursor-grab active:cursor-grabbing"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+        {/* ════════════════════════════════════════════════════════════════════════
+            MODE 1: MOUNTAINS TOPOGRAPHIC MOTION SLIDER (pin.it/10sxhFgHK)
+            - Topographic contour canvas
+            - Alternating Left/Right framed Certificate Visual (ATM Card Size: 430x276)
+            - Giant faded background index watermark (01..07)
+            - Interactive SVG mountain-peak zigzag line selector at bottom
+            - Double-click anywhere on the slide to Pause / Resume
+            ════════════════════════════════════════════════════════════════════════ */}
+        {viewMode === "3d" && activeItem ? (
+          <div
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              setIsPaused((prev) => !prev);
+            }}
+            className="relative rounded-[2rem] border border-white/10 bg-[#0A0C12]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 overflow-hidden select-none shadow-2xl"
           >
-            <div 
-              className="relative w-full h-[330px] sm:h-[360px] flex items-center justify-center overflow-visible"
-              style={{ perspective: "1300px" }}
+            {/* Subtle SVG Topographic Contour Backdrop matching pin.it/10sxhFgHK */}
+            <svg
+              viewBox="0 0 1200 500"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
             >
-              {filteredCerts.map((cert, idx) => {
-                const offset = idx - currentIndex;
-                const total = filteredCerts.length;
+              <path d="M-50,120 Q220,40 460,140 T950,90 T1280,160" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+              <path d="M-50,210 Q280,110 540,220 T1020,170 T1280,250" fill="none" stroke="rgba(56,189,248,0.16)" strokeWidth="1" />
+              <path d="M-50,310 Q240,230 510,330 T980,270 T1280,340" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+              <path d="M-50,410 Q320,340 600,420 T1050,360 T1280,430" fill="none" stroke="rgba(124,58,237,0.16)" strokeWidth="1" />
+            </svg>
 
-                let wrappedOffset = offset;
-                if (wrappedOffset > total / 2) wrappedOffset -= total;
-                if (wrappedOffset < -total / 2) wrappedOffset += total;
-
-                const isCurrent = wrappedOffset === 0;
-                const isVisible = Math.abs(wrappedOffset) <= 3;
-
-                if (!isVisible) return null;
-
-                const translateX = wrappedOffset * 265;
-                const translateZ = -Math.abs(wrappedOffset) * 165;
-                const rotateY = wrappedOffset * -28;
-                const scale = Math.max(0.72, 1 - Math.abs(wrappedOffset) * 0.12);
-                const opacity = Math.max(0.2, 1 - Math.abs(wrappedOffset) * 0.26);
-                const zIndex = 50 - Math.abs(wrappedOffset) * 10;
-
-                return (
-                  <motion.div
-                    key={cert.id}
-                    onClick={() => {
-                      if (!isCurrent) {
-                        setCurrentIndex(idx);
-                      }
-                    }}
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      setIsPaused((prev) => !prev);
-                    }}
-                    animate={{
-                      x: translateX,
-                      z: translateZ,
-                      rotateY: rotateY + mouseTilt,
-                      scale: scale,
-                      opacity: opacity,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 250,
-                      damping: 26,
-                    }}
-                    style={{
-                      position: "absolute",
-                      width: "430px",
-                      maxWidth: "90vw",
-                      height: "276px",
-                      zIndex: zIndex,
-                      transformStyle: "preserve-3d",
-                      cursor: isCurrent ? "default" : "pointer",
-                    }}
-                    className="flex flex-col justify-between"
-                  >
-                    {/* Clean Glass Card (ATM Card Size: 430x276) */}
-                    <div 
-                      className={`relative w-full h-full atm-size-card rounded-3xl p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
-                        isCurrent 
-                          ? "atm-size-card-active ring-1 ring-[#38BDF8]/30 cursor-grab" 
-                          : "filter brightness-90 hover:brightness-100"
-                      }`}
+            {/* Alternating Split Stage */}
+            <div className="relative z-10 min-h-[300px] flex items-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeItem.id}
+                  initial={{ opacity: 0, x: isImageLeft ? -36 : 36 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: isImageLeft ? 36 : -36 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className={`w-full flex flex-col ${
+                    isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
+                  } items-center justify-between gap-8 lg:gap-12`}
+                >
+                  {/* Visual Side: ATM-Sized Certificate Card Frame + Giant Watermark Number */}
+                  <div className="relative flex-shrink-0 flex items-center justify-center w-full lg:w-auto">
+                    {/* Giant Background Index Watermark (e.g. 01, 02) */}
+                    <span
+                      className={`font-unbounded text-[7rem] sm:text-[9rem] font-extrabold text-white/[0.06] leading-none pointer-events-none absolute -top-10 ${
+                        isImageLeft ? "-right-2 sm:-right-8" : "-left-2 sm:-left-8"
+                      } select-none`}
                     >
-                      {/* Figma Pic Ambient Cyan/Violet Glow */}
-                      <div 
-                        className="absolute -right-14 -top-14 w-48 h-48 rounded-full pointer-events-none"
-                        style={{
-                          background: "radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, rgba(56, 189, 248, 0.16) 55%, transparent 75%)",
-                          filter: "blur(32px)",
-                        }}
-                      />
+                      {String(currentIndex + 1).padStart(2, "0")}
+                    </span>
 
-                      {/* Top Row: Badge + Verified Icon */}
-                      <div className="relative z-10 flex items-center justify-between gap-2">
-                        <span className="font-montserrat text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/35 truncate max-w-[260px]">
-                          {cert.badge}
+                    <div
+                      className="relative w-[430px] max-w-full h-[276px] atm-size-card atm-size-card-active rounded-2xl overflow-hidden group/cert shadow-2xl cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveCert(activeItem);
+                      }}
+                    >
+                      {activeItem.image ? (
+                        <img
+                          src={activeItem.image}
+                          alt={activeItem.title}
+                          className="w-full h-full object-cover object-center group-hover/cert:scale-105 transition-transform duration-500"
+                        />
+                      ) : null}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#06070B]/85 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#06070B]/80 border border-[#38BDF8]/40 text-[#38BDF8]">
+                          {activeItem.badge}
                         </span>
-                        
-                        <span className="text-[11px] font-montserrat text-slate-400 shrink-0">
-                          {cert.date}
+                        <span className="inline-flex items-center gap-1 text-[11px] font-montserrat text-white/90 bg-[#06070B]/75 px-3 py-1 rounded-full border border-white/15">
+                          <i className="ri-eye-line text-[#38BDF8]" /> Expand
                         </span>
-                      </div>
-
-                      {/* Middle Row: Certificate Thumbnail Preview + Title & Issuer */}
-                      <div className="relative z-10 flex items-center gap-4 my-auto py-1">
-                        {cert.image && (
-                          <div
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveCert(cert);
-                            }}
-                            className="w-24 sm:w-28 h-16 sm:h-20 rounded-xl overflow-hidden border border-white/15 bg-[#06070B] shrink-0 group/img relative shadow-lg cursor-pointer"
-                          >
-                            <img
-                              src={cert.image}
-                              alt={cert.title}
-                              className="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300"
-                            />
-                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/60">
-                              <i className="ri-eye-line text-white text-sm" />
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="min-w-0 flex-1 text-left">
-                          <h3 className="font-unbounded text-sm sm:text-base font-bold text-white leading-snug line-clamp-2 mb-1">
-                            {cert.title}
-                          </h3>
-                          <p className="font-montserrat text-xs text-[#38BDF8] font-medium truncate">
-                            {cert.issuer}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Bottom Row: Identifier + Copy + View Button */}
-                      <div className="relative z-10 pt-2.5 border-t border-white/10 flex items-center justify-between gap-3">
-                        <span className="font-montserrat text-[11px] text-slate-400 truncate" title={cert.code}>
-                          {cert.code}
-                        </span>
-
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            onClick={(e) => handleCopy(cert.id, cert.code, e)}
-                            className="p-1.5 rounded-full bg-white/[0.05] border border-white/15 text-slate-300 hover:border-[#38BDF8] hover:text-white transition-colors"
-                            title="Copy Certificate Identifier"
-                          >
-                            {copiedId === cert.id ? (
-                              <i className="ri-check-line text-emerald-400 text-xs" />
-                            ) : (
-                              <i className="ri-file-copy-line text-xs" />
-                            )}
-                          </button>
-
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveCert(cert);
-                            }}
-                            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#7C3AED] text-[11px] font-montserrat font-medium text-white hover:scale-105 transition-all"
-                          >
-                            <i className="ri-eye-line" />
-                            <span>View</span>
-                          </button>
-                        </div>
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </div>
+
+                  {/* Typographic Info Side */}
+                  <div className="flex-1 text-left max-w-xl">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] block mb-2">
+                      {activeItem.date} · {activeItem.badge}
+                    </span>
+
+                    <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white leading-tight mb-3">
+                      {activeItem.title}
+                    </h3>
+
+                    <p className="font-montserrat text-sm sm:text-base text-slate-300 mb-4 font-medium">
+                      Issued by <span className="text-white">{activeItem.issuer}</span>
+                    </p>
+
+                    <div className="p-3.5 rounded-2xl bg-[#06070B]/70 border border-white/10 mb-5 flex items-center justify-between gap-3">
+                      <span className="font-mono text-xs text-slate-300 truncate" title={activeItem.code}>
+                        {activeItem.code}
+                      </span>
+                      <button
+                        onClick={(e) => handleCopy(activeItem.id, activeItem.code, e)}
+                        className="p-1.5 rounded-lg bg-white/5 hover:bg-[#38BDF8]/20 text-slate-300 hover:text-white transition-colors shrink-0"
+                        title="Copy Credential ID"
+                      >
+                        {copiedId === activeItem.id ? (
+                          <i className="ri-check-line text-emerald-400" />
+                        ) : (
+                          <i className="ri-file-copy-line" />
+                        )}
+                      </button>
+                    </div>
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveCert(activeItem);
+                      }}
+                      className="button-panda !py-2.5 !px-6 !text-xs"
+                    >
+                      <span>View Credential</span>
+                      <i className="ri-arrow-right-up-line" />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Interactive Mountain-Peak Zigzag Progress Line (pin.it/10sxhFgHK Signature) */}
+            <div className="relative z-10 mt-10 pt-4">
+              <div className="relative w-full h-20">
+                <svg viewBox="0 0 1000 72" preserveAspectRatio="none" className="w-full h-full overflow-visible">
+                  <polyline
+                    points={polylinePoints}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.22)"
+                    strokeWidth="1.5"
+                  />
+                  {points.map((pt, i) => {
+                    const isActive = i === currentIndex;
+                    return (
+                      <g
+                        key={filteredCerts[i].id}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentIndex(i);
+                        }}
+                        className="cursor-pointer group"
+                      >
+                        <text
+                          x={pt.x}
+                          y={pt.y - 12}
+                          textAnchor="middle"
+                          className={`font-mono transition-all ${
+                            isActive ? "fill-white font-bold text-[16px]" : "fill-slate-400 text-[11px] group-hover:fill-[#38BDF8]"
+                          }`}
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </text>
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={isActive ? 5 : 3}
+                          className={
+                            isActive
+                              ? "fill-[#38BDF8] stroke-white stroke-2"
+                              : "fill-slate-500 group-hover:fill-[#38BDF8]"
+                          }
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
             </div>
 
             {isPaused && (
-              <div className="flex justify-center mt-4">
+              <div className="flex justify-center mt-2">
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
-                  Paused · Double-click any slide to continue
+                  Paused · Double-click slide to continue
                 </span>
               </div>
             )}
@@ -399,10 +372,10 @@ export default function Certifications() {
                 className="glass-panel p-7 flex flex-col justify-between cursor-pointer group"
               >
                 <div className="relative z-10 mb-4 flex items-center justify-between">
-                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#0891B2]/25 text-first-light border border-[#0891B2]/50">
+                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#0891B2]/25 text-[#38BDF8] border border-[#0891B2]/50">
                     {cert.badge}
                   </span>
-                  
+
                   <div className="flex items-center gap-1 text-amber-400 text-sm">
                     <i className="ri-star-fill" />
                     <i className="ri-star-fill" />
@@ -430,15 +403,11 @@ export default function Certifications() {
 
                 <div className="relative z-10 flex-1 flex flex-col justify-between mb-4">
                   <div>
-                    <span className="font-montserrat text-[10px] text-slate-400 block mb-1">
-                      RECIPIENT: <b className="text-white">PRAVEEN KUMAR E</b>
-                    </span>
-
-                    <h3 className="font-unbounded text-base sm:text-lg font-bold text-white mb-2 leading-snug group-hover:text-first transition-colors line-clamp-2">
+                    <h3 className="font-unbounded text-base sm:text-lg font-bold text-white mb-2 leading-snug group-hover:text-[#38BDF8] transition-colors line-clamp-2">
                       {cert.title}
                     </h3>
 
-                    <p className="font-montserrat text-xs text-first-light font-medium mb-1">
+                    <p className="font-montserrat text-xs text-[#38BDF8] font-medium mb-1">
                       {cert.issuer}
                     </p>
 
@@ -457,7 +426,7 @@ export default function Certifications() {
 
                     <button
                       onClick={(e) => handleCopy(cert.id, cert.code, e)}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-first/20 text-slate-400 hover:text-white transition-colors shrink-0"
+                      className="p-1.5 rounded-lg bg-white/5 hover:bg-[#38BDF8]/20 text-slate-400 hover:text-white transition-colors shrink-0"
                       title="Copy Certificate Identifier"
                     >
                       {copiedId === cert.id ? (
@@ -468,21 +437,10 @@ export default function Certifications() {
                     </button>
                   </div>
                 </div>
-
-                <div className="relative z-10 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-montserrat">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <i className="ri-shield-check-fill text-emerald-400 text-sm" /> Verified
-                  </span>
-
-                  <span className="text-first font-semibold flex items-center gap-1">
-                    <i className="ri-checkbox-circle-fill text-sm" /> Active Record
-                  </span>
-                </div>
               </article>
             ))}
           </div>
         )}
-
       </div>
 
       {/* Expanded Certificate Modal Lightbox */}
@@ -500,15 +458,15 @@ export default function Certifications() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 20 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#0891B2]/70"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#38BDF8]/60"
               style={{
-                boxShadow: "0 0 65px rgba(34, 211, 238, 0.45)",
+                boxShadow: "0 0 65px rgba(56, 189, 248, 0.35)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setActiveCert(null)}
-                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-void hover:bg-first/20 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-all"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-void hover:bg-[#38BDF8]/20 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-all"
                 aria-label="Close modal"
               >
                 <i className="ri-close-line text-xl" />
@@ -516,7 +474,7 @@ export default function Certifications() {
 
               <div className="mb-6 pr-10">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#0891B2]/50 text-first-light font-semibold">
+                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#0891B2]/50 text-[#38BDF8] font-semibold">
                     {activeCert.badge}
                   </span>
                   <span className="font-montserrat text-xs text-slate-400">{activeCert.date}</span>
@@ -524,7 +482,7 @@ export default function Certifications() {
                 <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white">
                   {activeCert.title}
                 </h3>
-                <p className="font-montserrat text-sm text-first-light font-medium mt-1">
+                <p className="font-montserrat text-sm text-[#38BDF8] font-medium mt-1">
                   {activeCert.issuer}
                 </p>
               </div>
