@@ -16,10 +16,10 @@ export default function Experience() {
       role: personal.degree,
       org: `${personal.college} · Autonomous Institution`,
       year: "2024 – 2028",
-      desc: "Comprehensive coursework in Artificial Intelligence, Deep Learning, Machine Learning, Computer Vision, Relational Databases, and Advanced Data Structures with a 9.17 CGPA.",
+      desc: "Comprehensive coursework in Artificial Intelligence, Deep Learning, Machine Learning, Computer Vision, Relational Databases, and Advanced Data Structures (CGPA: 7.42 / 10.0).",
       type: "Degree",
     },
-    ...experience.filter((e) => e.type === "Achievement"),
+    ...experience.filter((e) => e.type === "Achievement" || e.type === "Academic Course"),
   ];
 
   return (
