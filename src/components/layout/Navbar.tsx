@@ -47,7 +47,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#050505]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(23,63,173,0.18)]"
+            ? "bg-[#050505]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(27, 42, 89,0.18)]"
             : "bg-gradient-to-b from-[#050505]/95 via-[#050505]/70 to-transparent backdrop-blur-sm"
         }`}
       >
@@ -65,9 +65,9 @@ export default function Navbar() {
             className="flex items-center gap-2 group"
           >
             <span
-              className="text-lg sm:text-xl font-bold font-unbounded text-white tracking-tight group-hover:text-[#5A84FF] transition-colors"
+              className="text-lg sm:text-xl font-bold font-unbounded text-white tracking-tight group-hover:text-[#7E9AD6] transition-colors"
             >
-              Praveen <span className="text-[#5A84FF]">Kumar</span>
+              Praveen <span className="text-[#7E9AD6]">Kumar</span>
             </span>
           </a>
 
@@ -82,15 +82,15 @@ export default function Navbar() {
                   onClick={(e) => goto(e, link.id)}
                   className={`text-xs font-unbounded font-medium transition-all duration-300 relative py-1 ${
                     isActive
-                      ? "text-[#5A84FF] drop-shadow-[0_0_12px_rgba(23,63,173,0.9)]"
-                      : "text-slate-300 hover:text-[#5A84FF] hover:drop-shadow-[0_0_10px_rgba(23,63,173,0.8)]"
+                      ? "text-[#7E9AD6] drop-shadow-[0_0_12px_rgba(27, 42, 89,0.9)]"
+                      : "text-slate-300 hover:text-[#7E9AD6] hover:drop-shadow-[0_0_10px_rgba(27, 42, 89,0.8)]"
                   }`}
                 >
                   {link.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#173FAD] rounded-full shadow-[0_0_10px_#2454E0]"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1B2A59] rounded-full shadow-[0_0_10px_#3A548C]"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -104,7 +104,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => goto(e, "contact")}
-              className="hidden sm:inline-flex button-panda !py-2.5 !px-6 !text-xs !shadow-[0_4px_22px_rgba(23,63,173,0.55)]"
+              className="hidden sm:inline-flex button-panda !py-2.5 !px-6 !text-xs !shadow-[0_4px_22px_rgba(27, 42, 89,0.55)]"
             >
               <span>Let's Talk</span>
               <ArrowUpRight size={14} />
@@ -113,7 +113,7 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden w-10 h-10 rounded-xl glass-pill flex items-center justify-center text-slate-200 hover:text-white hover:border-[#173FAD] transition-colors"
+              className="lg:hidden w-10 h-10 rounded-xl glass-pill flex items-center justify-center text-slate-200 hover:text-white hover:border-[#1B2A59] transition-colors"
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -163,7 +163,7 @@ export default function Navbar() {
                       onClick={(e) => goto(e, link.id)}
                       className={`px-4 py-3 rounded-2xl text-xs font-unbounded transition-all ${
                         active === link.id
-                          ? "bg-[#173FAD]/25 text-[#5A84FF] border border-[#173FAD]/60 shadow-[0_0_18px_rgba(23,63,173,0.35)]"
+                          ? "bg-[#1B2A59]/25 text-[#7E9AD6] border border-[#1B2A59]/60 shadow-[0_0_18px_rgba(27, 42, 89,0.35)]"
                           : "text-slate-300 hover:bg-white/5"
                       }`}
                     >

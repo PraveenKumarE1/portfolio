@@ -1,6 +1,5 @@
 import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import CursorGlow from "./components/ui/CursorGlow";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
 
@@ -29,10 +28,7 @@ const sectionAnimation = {
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-void text-slate-100 selection:bg-first/30 selection:text-white font-montserrat">
-      {/* Interactive Cursor Glow */}
-      <CursorGlow />
-
+    <div className="relative min-h-screen bg-[#050505] text-[#EAE6DF] selection:bg-[#1B2A59] selection:text-[#FFFFFF] font-montserrat">
       <div className="flex flex-col min-h-screen">
         <Navbar />
 

@@ -108,8 +108,8 @@ export default function Certifications() {
   return (
     <section id="certifications" className="relative py-24 bg-void overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#173FAD]/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-32 w-96 h-96 bg-[#2454E0]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#1B2A59]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -left-32 w-96 h-96 bg-[#3A548C]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -121,7 +121,7 @@ export default function Certifications() {
                 // 05 · ACCREDITATIONS
               </span>
               <span className="text-slate-600">|</span>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat glass-pill bg-[#173FAD]/20 border-[#173FAD]/50 text-first-light font-medium">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat glass-pill bg-[#1B2A59]/20 border-[#1B2A59]/50 text-first-light font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span>Verified Credentials</span>
               </span>
@@ -217,11 +217,11 @@ export default function Certifications() {
         </div>
 
         {/* ══════════════════════════════════════════════════
-            MODE 1: 3D CYLINDRICAL CAROUSEL (Netflix CoverFlow Style)
+            MODE 1: 3D ATM CARD CAROUSEL (Credentials Edition)
             ══════════════════════════════════════════════════ */}
         {viewMode === "3d" ? (
           <div 
-            className="relative py-8 select-none touch-pan-y cursor-grab active:cursor-grabbing"
+            className="relative py-6 select-none touch-pan-y cursor-grab active:cursor-grabbing"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -229,8 +229,8 @@ export default function Certifications() {
             onMouseLeave={handleMouseLeave}
           >
             <div 
-              className="relative w-full h-[520px] sm:h-[560px] flex items-center justify-center overflow-visible"
-              style={{ perspective: "1200px" }}
+              className="relative w-full h-[330px] sm:h-[360px] flex items-center justify-center overflow-visible"
+              style={{ perspective: "1300px" }}
             >
               {filteredCerts.map((cert, idx) => {
                 const offset = idx - currentIndex;
@@ -245,11 +245,11 @@ export default function Certifications() {
 
                 if (!isVisible) return null;
 
-                const translateX = wrappedOffset * 220;
-                const translateZ = -Math.abs(wrappedOffset) * 160;
+                const translateX = wrappedOffset * 265;
+                const translateZ = -Math.abs(wrappedOffset) * 165;
                 const rotateY = wrappedOffset * -28;
                 const scale = Math.max(0.72, 1 - Math.abs(wrappedOffset) * 0.12);
-                const opacity = Math.max(0.15, 1 - Math.abs(wrappedOffset) * 0.28);
+                const opacity = Math.max(0.2, 1 - Math.abs(wrappedOffset) * 0.26);
                 const zIndex = 50 - Math.abs(wrappedOffset) * 10;
 
                 return (
@@ -269,14 +269,14 @@ export default function Certifications() {
                     }}
                     transition={{
                       type: "spring",
-                      stiffness: 260,
+                      stiffness: 250,
                       damping: 26,
                     }}
                     style={{
                       position: "absolute",
-                      width: "340px",
-                      maxWidth: "88vw",
-                      height: "480px",
+                      width: "430px",
+                      maxWidth: "90vw",
+                      height: "276px",
                       zIndex: zIndex,
                       transformStyle: "preserve-3d",
                       cursor: isCurrent ? "default" : "pointer",
@@ -287,101 +287,108 @@ export default function Certifications() {
                       onClick={() => {
                         if (isCurrent) setActiveCert(cert);
                       }}
-                      className={`relative w-full h-full glass-panel rounded-[2.5rem] p-7 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                      className={`relative w-full h-full atm-card rounded-[1.5rem] p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                         isCurrent 
-                          ? "!border-[#173FAD] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_40px_rgba(23,63,173,0.45)] ring-1 ring-[#5A84FF]/40 cursor-pointer" 
-                          : "border-white/[0.08] hover:border-white/20 filter brightness-90 hover:brightness-100"
+                          ? "atm-card-active ring-1 ring-[#EAE6DF]/25 cursor-pointer" 
+                          : "filter brightness-90 hover:brightness-100"
                       }`}
                     >
-                      {/* Glowing Corner Blob */}
+                      {/* Holographic Cobalt/Indigo Sheen */}
                       <div 
-                        className="absolute -right-20 -bottom-20 w-44 h-44 rounded-full bg-[#173FAD]/35 blur-[45px] pointer-events-none" 
+                        className="absolute -right-16 -top-16 w-56 h-56 rounded-full pointer-events-none"
+                        style={{
+                          background: "radial-gradient(circle, rgba(58,84,140,0.42) 0%, rgba(27,42,89,0.18) 55%, transparent 75%)",
+                          filter: "blur(32px)",
+                        }}
                       />
+                      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#EAE6DF]/35 to-transparent pointer-events-none" />
 
-                      {/* Top Badge & Verified Stars */}
-                      <div className="relative z-10 mb-3 flex items-center justify-between">
-                        <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#173FAD]/25 text-first-light border border-[#173FAD]/50">
-                          {cert.badge}
-                        </span>
+                      {/* Top Row: EMV Chip + Badge + Verified Seal */}
+                      <div className="relative z-10 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className="w-9 h-6 rounded-md border border-[#EAE6DF]/40 relative overflow-hidden flex items-center justify-center shrink-0"
+                            style={{
+                              background: "linear-gradient(135deg, #EAE6DF 0%, #9E9B95 45%, #3A548C 100%)",
+                            }}
+                          >
+                            <div className="absolute inset-x-0 top-1/2 h-[1px] bg-[#050505]/40" />
+                            <div className="absolute inset-y-0 left-1/3 w-[1px] bg-[#050505]/40" />
+                          </div>
+                          <i className="ri-wifi-line rotate-90 text-sm text-[#EAE6DF]/60" />
+                          <span className="font-unbounded text-[9px] sm:text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#1B2A59]/80 text-[#FFFFFF] border border-[#3A548C] truncate max-w-[190px]">
+                            {cert.badge}
+                          </span>
+                        </div>
                         
-                        <div className="flex items-center gap-1 text-amber-400 text-sm">
-                          <i className="ri-star-fill" />
-                          <i className="ri-star-fill" />
-                          <i className="ri-star-fill" />
-                          <i className="ri-star-fill" />
-                          <i className="ri-star-fill" />
+                        <div className="flex items-center gap-0.5 text-[#EAE6DF] text-xs shrink-0">
+                          <i className="ri-verified-badge-fill text-[#7E9AD6] text-base" />
                         </div>
                       </div>
 
-                      {/* Certificate Preview Image */}
-                      {cert.image && (
-                        <div className="relative h-40 rounded-2xl overflow-hidden border border-white/10 mb-3 bg-black/60 group/img">
-                          <img
-                            src={cert.image}
-                            alt={cert.title}
-                            className="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
-                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/50 backdrop-blur-[2px]">
-                            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-void border border-first/50 text-xs font-montserrat text-white shadow-xl">
-                              <i className="ri-eye-line text-first" /> View Full Certificate
-                            </span>
+                      {/* Middle Row: Certificate Thumbnail Security Window + Title/Issuer */}
+                      <div className="relative z-10 flex items-center gap-4 my-auto py-1">
+                        {cert.image && (
+                          <div className="w-24 sm:w-28 h-16 sm:h-20 rounded-xl overflow-hidden border border-[#EAE6DF]/25 bg-[#050505] shrink-0 group/img relative shadow-lg">
+                            <img
+                              src={cert.image}
+                              alt={cert.title}
+                              className="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-300"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/60">
+                              <i className="ri-eye-line text-[#FFFFFF] text-sm" />
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
 
-                      {/* Certificate Details */}
-                      <div className="relative z-10 flex-1 flex flex-col justify-between mb-2">
-                        <div>
-                          <span className="font-montserrat text-[10px] text-slate-400 block mb-1">
-                            RECIPIENT: <b className="text-white">PRAVEEN KUMAR E</b>
+                        <div className="min-w-0 flex-1 text-left">
+                          <span className="font-mono text-[10px] tracking-[0.16em] text-[#EAE6DF]/55 block truncate mb-0.5">
+                            CERT •••• {String(cert.id).padStart(4, "0")} · {cert.date}
                           </span>
-
-                          <h3 className="font-unbounded text-base font-bold text-white mb-1.5 leading-snug line-clamp-2">
+                          <h3 className="font-unbounded text-sm sm:text-base font-bold text-[#FFFFFF] leading-snug line-clamp-2 mb-1">
                             {cert.title}
                           </h3>
-
-                          <p className="font-montserrat text-xs text-first-light font-medium mb-1">
+                          <p className="font-montserrat text-[11px] text-[#7E9AD6] font-medium truncate">
                             {cert.issuer}
                           </p>
-
-                          <p className="font-montserrat text-xs text-slate-400 mb-2">
-                            {cert.date}
-                          </p>
-                        </div>
-
-                        {/* Identifier Box */}
-                        <div className="p-2.5 rounded-xl bg-void border border-white/[0.06] flex items-center justify-between text-xs font-montserrat">
-                          <div className="min-w-0 pr-2">
-                            <span className="text-[9px] text-slate-500 block uppercase">Identifier:</span>
-                            <span className="text-slate-300 truncate block text-[10px]" title={cert.code}>
-                              {cert.code}
-                            </span>
-                          </div>
-
-                          <button
-                            onClick={(e) => handleCopy(cert.id, cert.code, e)}
-                            className="p-1 rounded-lg bg-white/5 hover:bg-first/20 text-slate-400 hover:text-white transition-colors shrink-0"
-                            title="Copy ID"
-                          >
-                            {copiedId === cert.id ? (
-                              <i className="ri-check-line text-emerald-400 text-sm" />
-                            ) : (
-                              <i className="ri-file-copy-line text-sm" />
-                            )}
-                          </button>
                         </div>
                       </div>
 
-                      {/* Card Footer */}
-                      <div className="relative z-10 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-montserrat">
-                        <span className="text-slate-400 flex items-center gap-1.5 text-[11px]">
-                          <i className="ri-shield-check-fill text-emerald-400 text-sm" /> Verified
-                        </span>
+                      {/* Bottom Row: Cardholder + Copy Serial + View */}
+                      <div className="relative z-10 pt-2.5 border-t border-[#EAE6DF]/12 flex items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#EAE6DF]/50 block">
+                            PRAVEEN KUMAR E
+                          </span>
+                          <span className="font-mono text-[10px] text-[#EAE6DF]/85 truncate block mt-0.5" title={cert.code}>
+                            {cert.code}
+                          </span>
+                        </div>
 
-                        <span className="text-first font-semibold flex items-center gap-1 text-[11px]">
-                          <i className="ri-checkbox-circle-fill text-sm" /> Active Record
-                        </span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={(e) => handleCopy(cert.id, cert.code, e)}
+                            className="p-1.5 rounded-full bg-[#050505]/80 border border-[#EAE6DF]/20 text-[#EAE6DF] hover:border-[#3A548C] hover:text-[#FFFFFF] transition-colors"
+                            title="Copy Certificate Identifier"
+                          >
+                            {copiedId === cert.id ? (
+                              <i className="ri-check-line text-emerald-400 text-xs" />
+                            ) : (
+                              <i className="ri-file-copy-line text-xs" />
+                            )}
+                          </button>
+
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveCert(cert);
+                            }}
+                            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-full bg-gradient-to-r from-[#1B2A59] to-[#3A548C] border border-[#EAE6DF]/30 text-[10px] font-montserrat text-[#FFFFFF] hover:scale-105 transition-all"
+                          >
+                            <i className="ri-eye-line" />
+                            <span>View</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
@@ -447,7 +454,7 @@ export default function Certifications() {
                 className="glass-panel p-7 flex flex-col justify-between cursor-pointer group"
               >
                 <div className="relative z-10 mb-4 flex items-center justify-between">
-                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#173FAD]/25 text-first-light border border-[#173FAD]/50">
+                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#1B2A59]/25 text-first-light border border-[#1B2A59]/50">
                     {cert.badge}
                   </span>
                   
@@ -548,9 +555,9 @@ export default function Certifications() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 20 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#173FAD]/70"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#1B2A59]/70"
               style={{
-                boxShadow: "0 0 65px rgba(23, 63, 173, 0.45)",
+                boxShadow: "0 0 65px rgba(27, 42, 89, 0.45)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -564,7 +571,7 @@ export default function Certifications() {
 
               <div className="mb-6 pr-10">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#173FAD]/25 border border-[#173FAD]/50 text-first-light font-semibold">
+                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#1B2A59]/25 border border-[#1B2A59]/50 text-first-light font-semibold">
                     {activeCert.badge}
                   </span>
                   <span className="font-montserrat text-xs text-slate-400">{activeCert.date}</span>

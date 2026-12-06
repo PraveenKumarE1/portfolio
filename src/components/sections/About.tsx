@@ -35,8 +35,8 @@ export default function About() {
   return (
     <section id="about" className="relative py-24 overflow-hidden bg-void">
       {/* Background radial glow */}
-      <div className="absolute top-1/3 -left-32 w-96 h-96 bg-[#173FAD]/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-[#2454E0]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 -left-32 w-96 h-96 bg-[#1B2A59]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 right-0 w-96 h-96 bg-[#3A548C]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -111,7 +111,7 @@ export default function About() {
                 <span className="text-xs font-unbounded text-first-light tracking-wider uppercase">
                   Education Background
                 </span>
-                <span className="text-xs font-montserrat px-3 py-1 rounded-full bg-[#173FAD]/25 text-first-light border border-[#173FAD]/50">
+                <span className="text-xs font-montserrat px-3 py-1 rounded-full bg-[#1B2A59]/25 text-first-light border border-[#1B2A59]/50">
                   2024 – 2028
                 </span>
               </div>
@@ -146,7 +146,7 @@ export default function About() {
                 {strengths.map((trait) => (
                   <span
                     key={trait}
-                    className="font-montserrat text-xs px-3.5 py-2 rounded-full glass-pill text-slate-200 hover:border-[#173FAD] hover:text-white hover:bg-[#173FAD]/25 transition-all"
+                    className="font-montserrat text-xs px-3.5 py-2 rounded-full glass-pill text-slate-200 hover:border-[#1B2A59] hover:text-white hover:bg-[#1B2A59]/25 transition-all"
                   >
                     {trait}
                   </span>

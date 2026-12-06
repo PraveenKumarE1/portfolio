@@ -7,20 +7,22 @@
 @layer base {
   :root {
     --hue: 224;
-    --cobalt: #173FAD;
-    --cobalt-alt: #2454E0;
-    --cobalt-light: #5A84FF;
-    --midnight: #050505;
+    --pitch-black: #050505;
+    --deep-charcoal: #141416;
+    --cobalt: #1B2A59;
+    --deep-indigo: #3A548C;
+    --off-white: #EAE6DF;
+    --pure-white: #FFFFFF;
 
-    --first-color: #173FAD;
-    --first-color-alt: #2454E0;
-    --first-color-alt-2: #173FAD;
-    --first-color-light: #5A84FF;
-    --title-color: #F4F6FB;
-    --text-color: #B4BED2;
-    --text-color-light: #7E8AA3;
+    --first-color: #1B2A59;
+    --first-color-alt: #3A548C;
+    --first-color-alt-2: #1B2A59;
+    --first-color-light: #7E9AD6;
+    --title-color: #FFFFFF;
+    --text-color: #EAE6DF;
+    --text-color-light: #9E9B95;
     --body-color: #050505;
-    --container-color: rgba(14, 18, 32, 0.55);
+    --container-color: rgba(20, 20, 22, 0.72);
 
     --body-font: "Montserrat", sans-serif;
     --second-font: "Unbounded", sans-serif;
@@ -35,7 +37,7 @@
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #173FAD #050505;
+    scrollbar-color: #3A548C #050505;
     background-color: #050505;
   }
 
@@ -46,61 +48,45 @@
     background: #050505;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #173FAD 0%, #5A84FF 100%);
+    background: linear-gradient(180deg, #1B2A59 0%, #3A548C 100%);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2454E0;
+    background: #3A548C;
   }
 
   body {
     font-family: var(--body-font);
+    background: linear-gradient(180deg, #050505 0%, #0A0A0D 50%, #141416 100%);
     background-color: #050505;
-    color: var(--text-color);
+    color: #EAE6DF;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, .font-unbounded, .font-display {
     font-family: var(--second-font);
-    color: var(--title-color);
+    color: #FFFFFF;
   }
 
   ::selection {
-    background: rgba(23, 63, 173, 0.45);
-    color: #ffffff;
+    background: rgba(58, 84, 140, 0.5);
+    color: #FFFFFF;
   }
 }
 
 @layer components {
-  /* Reusable Section Padding */
-  .section-padding {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  @media (min-width: 768px) {
-    .section-padding {
-      padding-top: 7rem;
-      padding-bottom: 7rem;
-      padding-left: 2.5rem;
-      padding-right: 2.5rem;
-    }
-  }
-
-  /* Glassmorphic Electric Cobalt Button */
+  /* Primary Metallic Cobalt & Charcoal Pill Button */
   .button-panda {
-    background: linear-gradient(135deg, rgba(23, 63, 173, 0.35) 0%, rgba(5, 5, 5, 0.85) 100%);
+    background: linear-gradient(135deg, #1B2A59 0%, #3A548C 100%);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 2px solid #173FAD;
-    color: #ffffff;
+    border: 1px solid rgba(234, 230, 223, 0.28);
+    color: #FFFFFF;
     padding: 0.9rem 2rem;
     box-shadow:
-      0 8px 32px rgba(23, 63, 173, 0.48),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      inset 8px -8px 28px rgba(23, 63, 173, 0.65);
+      0 8px 28px rgba(27, 42, 89, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
     border-radius: 4rem;
     font-family: var(--second-font);
     font-weight: 600;
@@ -108,29 +94,28 @@
     display: inline-flex;
     align-items: center;
     column-gap: 0.6rem;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
   }
 
   .button-panda:hover {
-    background: linear-gradient(135deg, rgba(23, 63, 173, 0.65) 0%, rgba(23, 63, 173, 0.35) 100%);
-    border-color: #5A84FF;
+    background: linear-gradient(135deg, #253A7A 0%, #4A68AA 100%);
+    border-color: #EAE6DF;
     box-shadow:
-      0 12px 48px rgba(23, 63, 173, 0.82),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25),
-      inset 8px -8px 30px rgba(36, 84, 224, 0.8);
+      0 12px 38px rgba(58, 84, 140, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transform: translateY(-2px);
-    color: #ffffff;
+    color: #FFFFFF;
   }
 
-  /* Secondary Glassmorphic Pill Button */
+  /* Secondary Cream & Charcoal Pill Button */
   .button-secondary-panda {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(20, 20, 22, 0.75);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(234, 230, 223, 0.22);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    color: var(--title-color);
+    color: #EAE6DF;
     padding: 0.85rem 1.75rem;
     border-radius: 4rem;
     font-family: var(--second-font);
@@ -144,29 +129,29 @@
   }
 
   .button-secondary-panda:hover {
-    border-color: #173FAD;
-    background: rgba(23, 63, 173, 0.18);
-    color: #ffffff;
-    box-shadow: 0 0 24px rgba(23, 63, 173, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    border-color: #3A548C;
+    background: rgba(27, 42, 89, 0.45);
+    color: #FFFFFF;
+    box-shadow: 0 0 24px rgba(58, 84, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
-  /* Authentic Midnight-Black + Electric Cobalt Glassmorphism Surface */
+  /* Pitch Black (#050505) to Deep Charcoal (#141416) + Cobalt (#1B2A59–#3A548C) Glassmorphic Panel */
   .glass-panel,
   .panda-card {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.055) 0%,
-      rgba(23, 63, 173, 0.085) 48%,
-      rgba(5, 5, 5, 0.72) 100%
+      rgba(20, 20, 22, 0.88) 0%,
+      rgba(27, 42, 89, 0.22) 55%,
+      rgba(5, 5, 5, 0.92) 100%
     );
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border-radius: 2.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border-radius: 2rem;
+    border: 1px solid rgba(234, 230, 223, 0.12);
     box-shadow:
-      0 12px 40px rgba(0, 0, 0, 0.75),
+      0 14px 42px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 0 28px rgba(23, 63, 173, 0.12);
+      0 0 28px rgba(27, 42, 89, 0.18);
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -174,18 +159,45 @@
 
   .glass-panel:hover,
   .panda-card:hover {
-    border-color: rgba(90, 132, 255, 0.48);
+    border-color: rgba(58, 84, 140, 0.72);
     box-shadow:
-      0 20px 54px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 0 40px rgba(23, 63, 173, 0.35);
+      0 20px 54px rgba(0, 0, 0, 0.92),
+      inset 0 1px 0 rgba(234, 230, 223, 0.22),
+      0 0 40px rgba(58, 84, 140, 0.36);
+  }
+
+  /* ATM / Luxury Metal Card Surface (1.586:1 Proportions) */
+  .atm-card {
+    background: linear-gradient(
+      135deg,
+      #141416 0%,
+      #0B0D14 45%,
+      rgba(27, 42, 89, 0.48) 82%,
+      #050505 100%
+    );
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(234, 230, 223, 0.16);
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.92),
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      inset 0 -1px 1px rgba(58, 84, 140, 0.28),
+      0 0 36px rgba(27, 42, 89, 0.28);
+  }
+
+  .atm-card-active {
+    border-color: rgba(234, 230, 223, 0.38);
+    box-shadow:
+      0 28px 68px rgba(0, 0, 0, 0.95),
+      inset 0 1px 1px rgba(255, 255, 255, 0.26),
+      0 0 48px rgba(58, 84, 140, 0.55);
   }
 
   .glass-pill {
-    background: rgba(255, 255, 255, 0.045);
+    background: rgba(20, 20, 22, 0.78);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(234, 230, 223, 0.14);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
@@ -198,38 +210,37 @@
     font-family: var(--body-font);
   }
 
-  /* Ambient Blurred Rotating Gradient Blob (Electric Cobalt) */
+  /* Ambient Blurred Rotating Gradient Blob (Cobalt Blue & Deep Indigo) */
   .blob-animate {
     background: linear-gradient(
       164deg,
-      #173FAD 20%,
-      #5A84FF 100%
+      #1B2A59 20%,
+      #3A548C 100%
     );
     border-radius: 50%;
     position: absolute;
-    filter: blur(44px);
+    filter: blur(46px);
     z-index: 0;
-    animation: animateBlob 6s linear infinite;
+    animation: animateBlob 8s linear infinite;
     pointer-events: none;
   }
 
   .blob-static {
     background: linear-gradient(
       178deg,
-      #173FAD 0%,
-      #2454E0 100%
+      #1B2A59 0%,
+      #3A548C 100%
     );
     border-radius: 50%;
-    filter: blur(65px);
+    filter: blur(68px);
     position: absolute;
     z-index: 0;
     pointer-events: none;
   }
 
-  /* Text mask gradient in Electric Cobalt */
   .text-gradient-cobalt,
   .text-gradient-purple {
-    background: linear-gradient(135deg, #7FA3FF 0%, #2454E0 60%, #173FAD 100%);
+    background: linear-gradient(135deg, #FFFFFF 0%, #EAE6DF 40%, #7E9AD6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }

@@ -69,8 +69,8 @@ export default function Contact() {
   return (
     <section id="contact" className="relative pt-24 pb-12 bg-void overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-[#173FAD]/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 -right-20 w-96 h-96 bg-[#2454E0]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-[#1B2A59]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -right-20 w-96 h-96 bg-[#3A548C]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -102,7 +102,7 @@ export default function Contact() {
           {/* Card 1: Direct Contact Info */}
           <div className="glass-panel p-8 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#173FAD]/50 flex items-center justify-center text-first-light text-2xl mb-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#1B2A59]/50 flex items-center justify-center text-first-light text-2xl mb-6">
                 <i className="ri-mail-send-line" />
               </div>
 
@@ -150,7 +150,7 @@ export default function Contact() {
           {/* Card 2: Social Media Links */}
           <div className="glass-panel p-8 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#173FAD]/50 flex items-center justify-center text-first-light text-2xl mb-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#1B2A59]/50 flex items-center justify-center text-first-light text-2xl mb-6">
                 <i className="ri-share-line" />
               </div>
 
@@ -163,7 +163,7 @@ export default function Contact() {
                   href={personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#173FAD] hover:bg-[#173FAD]/20 hover:text-first-light transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/20 hover:text-first-light transition-all group"
                 >
                   <span className="font-montserrat text-xs font-medium flex items-center gap-2">
                     <i className="ri-linkedin-box-fill text-lg text-first-light" />
@@ -176,7 +176,7 @@ export default function Contact() {
                   href={personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#173FAD] hover:bg-[#173FAD]/20 hover:text-first-light transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/20 hover:text-first-light transition-all group"
                 >
                   <span className="font-montserrat text-xs font-medium flex items-center gap-2">
                     <i className="ri-github-fill text-lg text-first-light" />
@@ -189,7 +189,7 @@ export default function Contact() {
                   href={personal.githubAlt}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#173FAD] hover:bg-[#173FAD]/20 hover:text-first-light transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/20 hover:text-first-light transition-all group"
                 >
                   <span className="font-montserrat text-xs font-medium flex items-center gap-2">
                     <i className="ri-git-repository-line text-lg text-first-light" />
@@ -210,7 +210,7 @@ export default function Contact() {
           {/* Card 3: Write Me & We'll Talk */}
           <div className="glass-panel p-8 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#173FAD]/50 flex items-center justify-center text-first-light text-2xl mb-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#050505]/70 border border-[#1B2A59]/50 flex items-center justify-center text-first-light text-2xl mb-6">
                 <i className="ri-chat-smile-2-line" />
               </div>
 
@@ -234,7 +234,7 @@ export default function Contact() {
 
                 <a
                   href={`tel:${personal.phone}`}
-                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#173FAD] hover:bg-[#173FAD]/20 hover:text-first-light transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/20 hover:text-first-light transition-all group"
                 >
                   <span className="font-montserrat text-xs font-medium flex items-center gap-2">
                     <i className="ri-phone-line text-lg text-first-light" />
@@ -245,7 +245,7 @@ export default function Contact() {
 
                 <a
                   href={`mailto:${personal.email}`}
-                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#173FAD] hover:bg-[#173FAD]/20 hover:text-first-light transition-all group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/20 hover:text-first-light transition-all group"
                 >
                   <span className="font-montserrat text-xs font-medium flex items-center gap-2">
                     <i className="ri-mail-line text-lg text-first-light" />
@@ -268,7 +268,7 @@ export default function Contact() {
         {/* Direct Message Form */}
         <div className="max-w-2xl mx-auto glass-panel p-8 sm:p-10 mb-16">
           {/* Subtle corner blob */}
-          <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#173FAD]/25 blur-[45px] pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#1B2A59]/25 blur-[45px] pointer-events-none" />
 
           <h3 className="font-unbounded text-xl sm:text-2xl font-bold text-white mb-2 text-center">
             Send a <span className="text-first-light">Message</span>

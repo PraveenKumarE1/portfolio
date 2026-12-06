@@ -49,8 +49,8 @@ export default function Experience() {
   return (
     <section id="experience" className="relative py-24 bg-void overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 -left-40 w-96 h-96 bg-[#173FAD]/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 -right-40 w-96 h-96 bg-[#2454E0]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 -left-40 w-96 h-96 bg-[#1B2A59]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -right-40 w-96 h-96 bg-[#3A548C]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -102,8 +102,8 @@ export default function Experience() {
           <div 
             className="absolute left-0 top-3 bottom-3 w-[2px]"
             style={{
-              background: "linear-gradient(180deg, #5A84FF 0%, rgba(23, 63, 173, 0.5) 60%, transparent 100%)",
-              boxShadow: "0 0 14px #173FAD",
+              background: "linear-gradient(180deg, #7E9AD6 0%, rgba(27, 42, 89, 0.5) 60%, transparent 100%)",
+              boxShadow: "0 0 14px #1B2A59",
             }}
           />
 
@@ -125,7 +125,7 @@ export default function Experience() {
                     {/* Timeline Card */}
                     <div className="glass-panel !rounded-[2rem] p-6 sm:p-8 group-hover:translate-x-1.5">
                       {/* Subtle corner blur */}
-                      <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full bg-[#173FAD]/20 blur-[30px] pointer-events-none" />
+                      <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full bg-[#1B2A59]/20 blur-[30px] pointer-events-none" />
 
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3 relative z-10">
                         <div>

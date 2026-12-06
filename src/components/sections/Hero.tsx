@@ -48,20 +48,20 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 flex flex-col items-start z-20"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border-[#173FAD]/50 bg-[#173FAD]/15 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#5A84FF] animate-ping" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border-[#1B2A59]/50 bg-[#1B2A59]/15 mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#7E9AD6] animate-ping" />
               <span className="text-xs font-mono text-[#7FA3FF] font-medium">
                 Available for Roles
               </span>
             </div>
 
-            <h3 className="text-lg md:text-xl font-medium text-[#5A84FF] font-unbounded mb-2">
+            <h3 className="text-lg md:text-xl font-medium text-[#7E9AD6] font-unbounded mb-2">
               Hello, I'm
             </h3>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-unbounded text-white tracking-tight leading-[1.1] mb-6">
               Praveen <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#B8CCFF] to-[#173FAD]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#EAE6DF] to-[#7E9AD6]">
                 Kumar E
               </span>
             </h1>
@@ -91,7 +91,7 @@ export default function Hero() {
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#173FAD] hover:bg-[#173FAD]/30 hover:shadow-[0_0_18px_rgba(23,63,173,0.65)] transition-all"
+                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/30 hover:shadow-[0_0_18px_rgba(27, 42, 89,0.65)] transition-all"
                 aria-label="GitHub"
               >
                 <GithubIcon size={18} />
@@ -101,7 +101,7 @@ export default function Hero() {
                 href={personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#173FAD] hover:bg-[#173FAD]/30 hover:shadow-[0_0_18px_rgba(23,63,173,0.65)] transition-all"
+                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/30 hover:shadow-[0_0_18px_rgba(27, 42, 89,0.65)] transition-all"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon size={18} />
@@ -109,7 +109,7 @@ export default function Hero() {
 
               <a
                 href={`mailto:${personal.email}`}
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#173FAD] hover:bg-[#173FAD]/30 hover:shadow-[0_0_18px_rgba(23,63,173,0.65)] transition-all"
+                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/30 hover:shadow-[0_0_18px_rgba(27, 42, 89,0.65)] transition-all"
                 aria-label="Email"
               >
                 <Mail size={18} />
@@ -117,7 +117,7 @@ export default function Hero() {
 
               <a
                 href={`tel:${personal.phone}`}
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#173FAD] hover:bg-[#173FAD]/30 hover:shadow-[0_0_18px_rgba(23,63,173,0.65)] transition-all"
+                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/30 hover:shadow-[0_0_18px_rgba(27, 42, 89,0.65)] transition-all"
                 aria-label="Phone"
               >
                 <Phone size={17} />
@@ -142,7 +142,7 @@ export default function Hero() {
             />
 
             {/* Portrait Container (Glassmorphic Rim) */}
-            <div className="relative w-[280px] sm:w-[330px] md:w-[370px] aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.03] backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_45px_rgba(23,63,173,0.3)] z-10 group">
+            <div className="relative w-[280px] sm:w-[330px] md:w-[370px] aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.03] backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_45px_rgba(27, 42, 89,0.3)] z-10 group">
               <img
                 src={praveenPortrait}
                 alt="Praveen Kumar E"
@@ -170,7 +170,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-3 flex flex-col items-start lg:items-end text-left lg:text-right z-20"
           >
-            <span className="text-xs font-mono uppercase tracking-widest text-[#5A84FF] mb-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#7E9AD6] mb-2">
               Discipline
             </span>
 
@@ -178,7 +178,7 @@ export default function Hero() {
               <h3 className="text-xl md:text-2xl font-unbounded text-slate-300 font-medium">
                 Creative
               </h3>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-unbounded font-bold text-[#5A84FF] drop-shadow-[0_0_24px_rgba(23,63,173,0.75)] my-1">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-unbounded font-bold text-[#7E9AD6] drop-shadow-[0_0_24px_rgba(27, 42, 89,0.75)] my-1">
                 AI &amp; DS
               </h2>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-unbounded font-bold text-white">
@@ -188,7 +188,7 @@ export default function Hero() {
 
             <div className="space-y-3 text-xs font-mono text-slate-400">
               <div className="flex items-center lg:justify-end gap-2">
-                <MapPin size={13} className="text-[#5A84FF]" />
+                <MapPin size={13} className="text-[#7E9AD6]" />
                 <span>{personal.location}</span>
               </div>
               <div className="flex items-center lg:justify-end gap-2 text-slate-300">
@@ -196,7 +196,7 @@ export default function Hero() {
                 <span>18+ GitHub Repositories</span>
               </div>
               <div className="flex items-center lg:justify-end gap-2 text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-[#173FAD] shadow-[0_0_8px_#5A84FF]" />
+                <span className="w-2 h-2 rounded-full bg-[#1B2A59] shadow-[0_0_8px_#7E9AD6]" />
                 <span>7+ Verified Certifications</span>
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function Hero() {
             {/* Resume button link */}
             <a
               href="#contact"
-              className="mt-8 flex items-center gap-2 text-xs font-unbounded text-slate-300 hover:text-[#5A84FF] transition-colors group"
+              className="mt-8 flex items-center gap-2 text-xs font-unbounded text-slate-300 hover:text-[#7E9AD6] transition-colors group"
             >
               <span>Explore My Background</span>
               <ArrowUpRight size={15} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -217,7 +217,7 @@ export default function Hero() {
       {/* Down arrow indicator */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity">
         <a href="#about" aria-label="Scroll to About">
-          <ChevronDown size={22} className="animate-bounce text-[#5A84FF]" />
+          <ChevronDown size={22} className="animate-bounce text-[#7E9AD6]" />
         </a>
       </div>
     </section>
