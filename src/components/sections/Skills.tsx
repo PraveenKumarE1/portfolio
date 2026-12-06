@@ -16,6 +16,7 @@ interface SkillCategoryPanel {
   icon: string;
   accent: string;
   glowRgba: string;
+  sheenGradient: string;
   badgeBg: string;
   buttonText: string;
   items: SkillBadge[];
@@ -29,7 +30,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Core programming & query languages powering AI pipelines, backend services, and web UI.",
     icon: "ri-code-s-slash-line",
     accent: "#FACC15",
-    glowRgba: "rgba(250, 204, 21, 0.36)",
+    glowRgba: "rgba(250, 204, 21, 0.34)",
+    sheenGradient: "linear-gradient(160deg, rgba(250,204,21,0.16) 0%, rgba(12,13,18,0.92) 45%, rgba(250,204,21,0.22) 100%)",
     badgeBg: "rgba(250, 204, 21, 0.16)",
     buttonText: "#06070B",
     items: [
@@ -46,7 +48,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Engineering verticals combining intelligent systems, data insights, and full-stack web apps.",
     icon: "ri-compass-3-line",
     accent: "#38BDF8",
-    glowRgba: "rgba(56, 189, 248, 0.38)",
+    glowRgba: "rgba(56, 189, 248, 0.36)",
+    sheenGradient: "linear-gradient(160deg, rgba(56,189,248,0.18) 0%, rgba(12,13,18,0.92) 48%, rgba(56,189,248,0.24) 100%)",
     badgeBg: "rgba(56, 189, 248, 0.16)",
     buttonText: "#06070B",
     items: [
@@ -62,7 +65,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Analytical and deep learning foundations driving computer vision and predictive models.",
     icon: "ri-brain-line",
     accent: "#8B5CF6",
-    glowRgba: "rgba(139, 92, 246, 0.40)",
+    glowRgba: "rgba(139, 92, 246, 0.38)",
+    sheenGradient: "linear-gradient(160deg, rgba(139,92,246,0.2) 0%, rgba(12,13,18,0.92) 48%, rgba(139,92,246,0.25) 100%)",
     badgeBg: "rgba(139, 92, 246, 0.18)",
     buttonText: "#FFFFFF",
     items: [
@@ -78,7 +82,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Structured relational tables and high-speed NoSQL document databases for production.",
     icon: "ri-database-2-line",
     accent: "#22C55E",
-    glowRgba: "rgba(34, 197, 94, 0.36)",
+    glowRgba: "rgba(34, 197, 94, 0.34)",
+    sheenGradient: "linear-gradient(160deg, rgba(34,197,94,0.18) 0%, rgba(12,13,18,0.92) 48%, rgba(34,197,94,0.22) 100%)",
     badgeBg: "rgba(34, 197, 94, 0.16)",
     buttonText: "#06070B",
     items: [
@@ -93,7 +98,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Component-driven React interfaces and asynchronous Node.js backend runtimes.",
     icon: "ri-reactjs-line",
     accent: "#22D3EE",
-    glowRgba: "rgba(34, 211, 238, 0.38)",
+    glowRgba: "rgba(34, 211, 238, 0.36)",
+    sheenGradient: "linear-gradient(160deg, rgba(34,211,238,0.18) 0%, rgba(12,13,18,0.92) 48%, rgba(34,211,238,0.24) 100%)",
     badgeBg: "rgba(34, 211, 238, 0.16)",
     buttonText: "#06070B",
     items: [
@@ -108,7 +114,8 @@ const skillCategories: SkillCategoryPanel[] = [
     subtitle: "Everyday IDEs, cloud GPU notebooks, AWS infrastructure, GitHub, and Claude AI.",
     icon: "ri-tools-line",
     accent: "#A855F7",
-    glowRgba: "rgba(168, 85, 247, 0.38)",
+    glowRgba: "rgba(168, 85, 247, 0.36)",
+    sheenGradient: "linear-gradient(160deg, rgba(168,85,247,0.2) 0%, rgba(12,13,18,0.92) 48%, rgba(168,85,247,0.24) 100%)",
     badgeBg: "rgba(168, 85, 247, 0.18)",
     buttonText: "#FFFFFF",
     items: [
@@ -121,8 +128,8 @@ const skillCategories: SkillCategoryPanel[] = [
   },
 ];
 
-const PANEL_ROTATE_INTERVAL = 4800; // Left-to-right slit transition
-const SKILL_ORBIT_INTERVAL = 1900; // Left-to-right orbital badge step inside active panel
+const PANEL_ROTATE_INTERVAL = 3200; // Auto-sweeps smoothly Left -> Right (0 -> 1 -> 2 -> 3 -> 4 -> 5)
+const SKILL_ORBIT_INTERVAL = 1800; // Rotates active skill icon inside expanded slit
 
 export default function Skills() {
   const [activePanelIndex, setActivePanelIndex] = useState(0);
@@ -131,18 +138,14 @@ export default function Skills() {
 
   const activePanel = skillCategories[activePanelIndex] || skillCategories[0];
 
-  // Move left to right across narrow slits
+  // Auto-sweep cleanly Left -> Right (0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 0)
   const stepPanelLeftToRight = useCallback(() => {
-    setActivePanelIndex((prev) => (prev > 0 ? prev - 1 : skillCategories.length - 1));
+    setActivePanelIndex((prev) => (prev + 1) % skillCategories.length);
     setActiveSkillIndex(0);
   }, []);
 
-  // Move left to right along the orbital ring inside the expanded slit
-  const stepSkillLeftToRight = useCallback(() => {
-    setActiveSkillIndex((prev) => {
-      const len = activePanel.items.length;
-      return prev > 0 ? prev - 1 : len - 1;
-    });
+  const stepSkillOrbit = useCallback(() => {
+    setActiveSkillIndex((prev) => (prev + 1) % activePanel.items.length);
   }, [activePanel.items.length]);
 
   useEffect(() => {
@@ -153,12 +156,12 @@ export default function Skills() {
 
   useEffect(() => {
     if (isPaused || activePanel.items.length <= 1) return;
-    const skillTimer = setInterval(stepSkillLeftToRight, SKILL_ORBIT_INTERVAL);
+    const skillTimer = setInterval(stepSkillOrbit, SKILL_ORBIT_INTERVAL);
     return () => clearInterval(skillTimer);
-  }, [isPaused, activePanel.items.length, stepSkillLeftToRight]);
+  }, [isPaused, activePanel.items.length, stepSkillOrbit]);
 
   const activeSkill = activePanel.items[activeSkillIndex % activePanel.items.length] || activePanel.items[0];
-  const orbitRadius = 112;
+  const orbitRadius = 110;
 
   return (
     <section id="skills" className="relative py-20 bg-[#06070B] overflow-hidden">
@@ -172,7 +175,7 @@ export default function Skills() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Clean Section Header */}
+        {/* Clean Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 text-left">
           <div>
             <span
@@ -204,11 +207,11 @@ export default function Skills() {
         </div>
 
         {/* ═══════════════════════════════════════════════════════════════════════
-            PART 1: EXPANDING NARROW-SLIT HORIZONTAL GALLERY (pin.it/1zGC5KC4M)
-                    WITH FIGMA ROTATING SKILL WHEEL INSIDE EXPANDED SLIT
+            PART 1: FEY-STYLE SMOOTH HORIZONTAL EXPANDING SLITS (pin.it/12Op9wVim)
+                    WITH HOVER + CLICK + LEFT->RIGHT SWEEP + DOUBLE-CLICK PAUSE
             ═══════════════════════════════════════════════════════════════════════ */}
         <div
-          className="flex flex-col md:flex-row gap-3 mb-10 select-none"
+          className="flex flex-col md:flex-row gap-3 mb-10 select-none md:h-[370px]"
           onDoubleClick={(e) => {
             e.stopPropagation();
             setIsPaused((prev) => !prev);
@@ -218,88 +221,86 @@ export default function Skills() {
             const isExpanded = idx === activePanelIndex;
 
             return (
-              <motion.div
+              <div
                 key={panel.id}
-                layout
-                onClick={() => {
-                  if (!isExpanded) {
+                onMouseEnter={() => {
+                  if (!isPaused && idx !== activePanelIndex) {
                     setActivePanelIndex(idx);
                     setActiveSkillIndex(0);
                   }
                 }}
-                transition={{ layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
-                style={{
-                  background: isExpanded
-                    ? `linear-gradient(145deg, rgba(14,16,24,0.94) 0%, rgba(6,7,11,0.98) 65%, ${panel.badgeBg} 100%)`
-                    : "rgba(11, 13, 20, 0.85)",
-                  borderColor: isExpanded ? `${panel.accent}90` : "rgba(255,255,255,0.1)",
-                  boxShadow: isExpanded
-                    ? `0 22px 55px rgba(0,0,0,0.9), 0 0 40px ${panel.glowRgba}`
-                    : "0 10px 25px rgba(0,0,0,0.6)",
+                onClick={() => {
+                  if (idx !== activePanelIndex) {
+                    setActivePanelIndex(idx);
+                    setActiveSkillIndex(0);
+                  }
                 }}
-                className={`relative rounded-3xl border overflow-hidden transition-colors duration-300 ${
+                style={{
+                  flex: isExpanded ? "5.4 1 0%" : "0.72 1 0%",
+                  background: isExpanded
+                    ? panel.sheenGradient
+                    : "linear-gradient(180deg, rgba(24,26,34,0.88) 0%, rgba(10,11,16,0.96) 55%, rgba(255,255,255,0.06) 100%)",
+                  borderColor: isExpanded ? `${panel.accent}88` : "rgba(255,255,255,0.12)",
+                  boxShadow: isExpanded
+                    ? `0 22px 55px rgba(0,0,0,0.9), 0 0 38px ${panel.glowRgba}`
+                    : "0 10px 25px rgba(0,0,0,0.65)",
+                }}
+                className={`relative rounded-2xl border overflow-hidden transition-[flex-grow,flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isExpanded
-                    ? "md:flex-[5.5] min-h-[340px] sm:min-h-[370px] cursor-grab"
-                    : "md:flex-[0.65] h-16 md:h-[370px] cursor-pointer hover:border-white/25"
+                    ? "min-h-[340px] md:min-h-0 md:h-full cursor-grab"
+                    : "h-16 md:h-full cursor-pointer hover:border-white/30"
                 }`}
               >
-                {!isExpanded ? (
-                  /* ── NARROW SLIT STATE (Expands on Click) ── */
-                  <div className="w-full h-full px-5 md:px-2 md:py-6 flex md:flex-col items-center justify-between">
-                    <div
-                      className="w-9 h-9 rounded-xl flex items-center justify-center border shrink-0"
-                      style={{
-                        backgroundColor: panel.badgeBg,
-                        borderColor: `${panel.accent}60`,
-                        color: panel.accent,
-                      }}
-                    >
-                      <i className={`${panel.icon} text-lg`} />
-                    </div>
+                {/* Specular Metallic Vertical Highlight Line (Fey Slit Signature) */}
+                <div
+                  className="absolute inset-0 pointer-events-none opacity-45"
+                  style={{
+                    background: isExpanded
+                      ? "radial-gradient(circle at 85% 88%, rgba(255,255,255,0.14) 0%, transparent 45%)"
+                      : "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 35%, rgba(255,255,255,0.14) 100%)",
+                  }}
+                />
 
-                    <span className="font-unbounded text-xs font-semibold tracking-wider text-slate-300 md:[writing-mode:vertical-rl] md:rotate-180 truncate">
+                {!isExpanded ? (
+                  /* ── COLLAPSED NARROW METALLIC SLIT ── */
+                  <div className="relative z-10 w-full h-full px-5 md:px-0 md:py-6 flex md:flex-col items-center justify-between">
+                    <span className="font-montserrat text-xs font-medium tracking-wider text-slate-200 md:[writing-mode:vertical-rl] md:rotate-180 truncate">
                       {panel.title}
                     </span>
 
-                    <span
-                      className="text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold shrink-0"
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 transition-transform duration-300"
                       style={{
-                        backgroundColor: panel.badgeBg,
+                        backgroundColor: "rgba(6,7,11,0.65)",
+                        borderColor: `${panel.accent}55`,
                         color: panel.accent,
                       }}
                     >
-                      {String(panel.items.length).padStart(2, "0")}
-                    </span>
+                      <i className={`${panel.icon} text-base`} />
+                    </div>
                   </div>
                 ) : (
-                  /* ── EXPANDED FULL PANEL WITH FIGMA ROTATING ORBITAL SKILL WHEEL ── */
-                  <div className="relative w-full h-full p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
-                    {/* Top-right vibrant Figma glow inside expanded panel */}
-                    <div
-                      className="absolute -right-14 -top-14 w-56 h-56 rounded-full pointer-events-none"
-                      style={{
-                        background: `radial-gradient(circle, ${panel.glowRgba} 0%, transparent 72%)`,
-                        filter: "blur(36px)",
-                      }}
-                    />
+                  /* ── EXPANDED FEY + FIGMA PANEL ── */
+                  <div className="relative z-10 w-full h-full p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+                    {/* Left Content */}
+                    <div className="flex-1 text-left flex flex-col justify-between h-full">
+                      <div>
+                        <span
+                          className="font-mono text-[10px] tracking-widest uppercase block mb-1.5 font-semibold"
+                          style={{ color: panel.accent }}
+                        >
+                          {panel.tag}
+                        </span>
+                        <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white mb-2">
+                          {panel.title}
+                        </h3>
+                        <p className="font-montserrat text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+                          {panel.subtitle}
+                        </p>
+                      </div>
 
-                    {/* Left Side Inside Expanded Slit: Category Title, Desc, All Colored Skill Pills */}
-                    <div className="relative z-10 flex-1 text-left">
-                      <span
-                        className="font-mono text-[10px] tracking-widest uppercase block mb-1 font-semibold"
-                        style={{ color: panel.accent }}
-                      >
-                        {panel.tag}
-                      </span>
-                      <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white mb-2">
-                        {panel.title}
-                      </h3>
-                      <p className="font-montserrat text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 max-w-md">
-                        {panel.subtitle}
-                      </p>
-
-                      {/* Clickable Colored Skill Pills */}
-                      <div className="flex flex-wrap gap-2">
+                      {/* Interactive Colored Skill Badges */}
+                      <div className="flex flex-wrap gap-2 mt-4">
                         {panel.items.map((item, itemIdx) => {
                           const isItemActive = itemIdx === activeSkillIndex % panel.items.length;
                           return (
@@ -336,12 +337,12 @@ export default function Skills() {
                       </div>
                     </div>
 
-                    {/* Right/Bottom Inside Expanded Slit: Figma Orbital Rotating Arc */}
-                    <div className="relative w-[260px] sm:w-[290px] h-[220px] sm:h-[245px] shrink-0 overflow-hidden flex items-end justify-center">
+                    {/* Right Side: Figma Rotating Orbital Skill Arc */}
+                    <div className="relative w-[250px] sm:w-[280px] h-[220px] sm:h-[245px] shrink-0 overflow-hidden flex items-end justify-center">
                       <div
-                        className="relative w-[240px] h-[240px] translate-y-[68px] rounded-full border border-white/15 flex items-center justify-center"
+                        className="relative w-[236px] h-[236px] translate-y-[66px] rounded-full border border-white/15 flex items-center justify-center"
                         style={{
-                          background: `radial-gradient(circle at 50% 20%, ${panel.badgeBg} 0%, rgba(6,7,11,0.85) 70%)`,
+                          background: `radial-gradient(circle at 50% 20%, ${panel.badgeBg} 0%, rgba(6,7,11,0.88) 70%)`,
                           boxShadow: `0 0 40px ${panel.glowRgba}`,
                         }}
                       >
@@ -369,7 +370,7 @@ export default function Skills() {
                               animate={{
                                 x,
                                 y,
-                                scale: isCurr ? 1.25 : 0.84,
+                                scale: isCurr ? 1.24 : 0.84,
                                 opacity: isCurr ? 1 : 0.5,
                               }}
                               transition={{ type: "spring", stiffness: 230, damping: 22 }}
@@ -390,7 +391,7 @@ export default function Skills() {
                         })}
 
                         {/* Center Glowing Active Skill Emblem */}
-                        <div className="relative z-20 -translate-y-[44px] text-center px-3">
+                        <div className="relative z-20 -translate-y-[42px] text-center px-3">
                           <AnimatePresence mode="wait">
                             <motion.div
                               key={activeSkill.name}
@@ -420,7 +421,7 @@ export default function Skills() {
                     </div>
                   </div>
                 )}
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -428,7 +429,7 @@ export default function Skills() {
         {isPaused && (
           <div className="flex justify-center -mt-6 mb-8">
             <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
-              Paused · Double-click any panel to continue
+              Paused · Double-click any slide to continue
             </span>
           </div>
         )}
