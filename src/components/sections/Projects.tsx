@@ -358,6 +358,10 @@ export default function Projects() {
                         setCurrentIndex(idx);
                       }
                     }}
+                    onDoubleClick={(e) => {
+                      e.stopPropagation();
+                      setIsPaused((prev) => !prev);
+                    }}
                     animate={{
                       x: translateX,
                       z: translateZ,
@@ -462,37 +466,13 @@ export default function Projects() {
               })}
             </div>
 
-            {/* Carousel Navigation Bar (Left / Right controls, auto-slide progress, and pause toggle) */}
-            <div className="flex flex-col items-center gap-3 mt-8">
-              <div className="flex items-center justify-center gap-6">
-                <button
-                  onClick={handlePrev}
-                  aria-label="Previous project"
-                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#0891B2] hover:bg-[#0891B2]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
-                >
-                  <i className="ri-arrow-left-s-line text-2xl" />
-                </button>
-
-                {/* Position indicator */}
-                <div className="flex items-center gap-2">
-                  <span className="font-unbounded text-sm font-bold text-white">
-                    {String(currentIndex + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-slate-600 font-montserrat">/</span>
-                  <span className="font-montserrat text-xs text-slate-400">
-                    {String(filteredProjects.length).padStart(2, "0")}
-                  </span>
-                </div>
-
-                <button
-                  onClick={handleNext}
-                  aria-label="Next project"
-                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#0891B2] hover:bg-[#0891B2]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
-                >
-                  <i className="ri-arrow-right-s-line text-2xl" />
-                </button>
+            {isPaused && (
+              <div className="flex justify-center mt-4">
+                <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
+                  Paused · Double-click any slide to continue
+                </span>
               </div>
-            </div>
+            )}
           </div>
         ) : (
           /* ══════════════════════════════════════════════════

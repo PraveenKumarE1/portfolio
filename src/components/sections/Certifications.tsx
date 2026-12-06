@@ -256,6 +256,10 @@ export default function Certifications() {
                         setCurrentIndex(idx);
                       }
                     }}
+                    onDoubleClick={(e) => {
+                      e.stopPropagation();
+                      setIsPaused((prev) => !prev);
+                    }}
                     animate={{
                       x: translateX,
                       z: translateZ,
@@ -281,12 +285,9 @@ export default function Certifications() {
                   >
                     {/* Clean Glass Card (ATM Card Size: 430x276) */}
                     <div 
-                      onClick={() => {
-                        if (isCurrent) setActiveCert(cert);
-                      }}
                       className={`relative w-full h-full atm-size-card rounded-3xl p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                         isCurrent 
-                          ? "atm-size-card-active ring-1 ring-[#38BDF8]/30 cursor-pointer" 
+                          ? "atm-size-card-active ring-1 ring-[#38BDF8]/30 cursor-grab" 
                           : "filter brightness-90 hover:brightness-100"
                       }`}
                     >
@@ -313,7 +314,13 @@ export default function Certifications() {
                       {/* Middle Row: Certificate Thumbnail Preview + Title & Issuer */}
                       <div className="relative z-10 flex items-center gap-4 my-auto py-1">
                         {cert.image && (
-                          <div className="w-24 sm:w-28 h-16 sm:h-20 rounded-xl overflow-hidden border border-white/15 bg-[#06070B] shrink-0 group/img relative shadow-lg">
+                          <div
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveCert(cert);
+                            }}
+                            className="w-24 sm:w-28 h-16 sm:h-20 rounded-xl overflow-hidden border border-white/15 bg-[#06070B] shrink-0 group/img relative shadow-lg cursor-pointer"
+                          >
                             <img
                               src={cert.image}
                               alt={cert.title}
@@ -372,37 +379,13 @@ export default function Certifications() {
               })}
             </div>
 
-            {/* Carousel Navigation Bar (Left / Right controls, auto-slide progress, and pause toggle) */}
-            <div className="flex flex-col items-center gap-3 mt-8">
-              <div className="flex items-center justify-center gap-6">
-                <button
-                  onClick={handlePrev}
-                  aria-label="Previous certificate"
-                  className="w-12 h-12 rounded-full bg-container border border-white/15 text-white hover:border-first hover:bg-first/20 flex items-center justify-center transition-all shadow-lg shadow-black/40 hover:scale-110"
-                >
-                  <i className="ri-arrow-left-s-line text-2xl" />
-                </button>
-
-                {/* Position indicator */}
-                <div className="flex items-center gap-2">
-                  <span className="font-unbounded text-sm font-bold text-white">
-                    {String(currentIndex + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-slate-600 font-montserrat">/</span>
-                  <span className="font-montserrat text-xs text-slate-400">
-                    {String(filteredCerts.length).padStart(2, "0")}
-                  </span>
-                </div>
-
-                <button
-                  onClick={handleNext}
-                  aria-label="Next certificate"
-                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#7C3AED] hover:bg-[#0891B2]/35 flex items-center justify-center transition-all shadow-lg shadow-black/40 hover:scale-110"
-                >
-                  <i className="ri-arrow-right-s-line text-2xl" />
-                </button>
+            {isPaused && (
+              <div className="flex justify-center mt-4">
+                <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
+                  Paused · Double-click any slide to continue
+                </span>
               </div>
-            </div>
+            )}
           </div>
         ) : (
           /* ══════════════════════════════════════════════════
