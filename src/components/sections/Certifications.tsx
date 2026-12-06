@@ -64,17 +64,20 @@ export default function Certifications() {
   }, [handlePrev, handleNext, activeCert]);
 
   const activeItem = filteredCerts[currentIndex] || filteredCerts[0];
-  const isImageLeft = currentIndex % 2 === 0;
 
-  // Build SVG zigzag coordinates matching the Mountains reference (pin.it/10sxhFgHK)
-  const vertexCount = Math.max(filteredCerts.length, 2);
-  const peakHeights = [52, 24, 42, 18, 46, 22, 38];
-  const points = filteredCerts.map((_, i) => {
-    const x = vertexCount === 1 ? 500 : 70 + (i / (vertexCount - 1)) * 860;
-    const y = peakHeights[i % peakHeights.length];
-    return { x, y };
+  const hackathonCount = certifications.filter(
+    (c) =>
+      c.title.toLowerCase().includes("hackathon") ||
+      c.badge.toLowerCase().includes("participation")
+  ).length;
+
+  const technicalCount = certifications.length - hackathonCount;
+
+  // Ordered sequence starting from active card (Askja active + Katla/Hekla peeking grayscale cards)
+  const orderedCards = filteredCerts.map((_, offset) => {
+    const idx = (currentIndex + offset) % filteredCerts.length;
+    return { cert: filteredCerts[idx], idx, offset };
   });
-  const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
     <section id="certifications" className="relative py-24 bg-[#06070B] overflow-hidden">
@@ -113,7 +116,7 @@ export default function Certifications() {
               }`}
             >
               <i className="ri-compass-3-line" />
-              <span>Motion View</span>
+              <span>Showcase View</span>
             </button>
             <button
               onClick={() => setViewMode("grid")}
@@ -127,8 +130,8 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap gap-2.5 mb-10">
+        {/* Filter Navigation Tabs (shown prominently on Grid View; subtle mobile pills on Showcase) */}
+        <div className={`flex-wrap gap-2.5 mb-8 ${viewMode === "grid" ? "flex" : "flex lg:hidden"}`}>
           {(
             [
               {
@@ -141,21 +144,13 @@ export default function Certifications() {
                 key: "hackathon" as const,
                 label: "Hackathons & Events",
                 icon: "ri-trophy-line",
-                count: certifications.filter(
-                  (c) =>
-                    c.title.toLowerCase().includes("hackathon") ||
-                    c.badge.toLowerCase().includes("participation")
-                ).length,
+                count: hackathonCount,
               },
               {
                 key: "technical" as const,
                 label: "Courses & Training",
                 icon: "ri-award-line",
-                count: certifications.filter(
-                  (c) =>
-                    !c.title.toLowerCase().includes("hackathon") &&
-                    !c.badge.toLowerCase().includes("participation")
-                ).length,
+                count: technicalCount,
               },
             ] as { key: "all" | "hackathon" | "technical"; label: string; icon: string | null; count: number }[]
           ).map((tab) => {
@@ -181,12 +176,13 @@ export default function Certifications() {
         </div>
 
         {/* ════════════════════════════════════════════════════════════════════════
-            MODE 1: MOUNTAINS TOPOGRAPHIC MOTION SLIDER (pin.it/10sxhFgHK)
-            - Topographic contour canvas
-            - Alternating Left/Right framed Certificate Visual (ATM Card Size: 430x276)
-            - Giant faded background index watermark (01..07)
-            - Interactive SVG mountain-peak zigzag line selector at bottom
-            - Double-click anywhere on the slide to Pause / Resume
+            MODE 1: VOLCANOS EDITORIAL DARK SHOWCASE SLIDER (pin.it/5hn9fAc8x)
+            - Moody fading atmospheric background from active credential
+            - Top-right vertical editorial filter stack with active white hairline
+            - Left column: Bold display title, horizontal hairline + summary, bottom KPI counters
+            - Right track: Vibrant active ATM-size card + grayscale peeking cards
+            - Bottom track bar: Flat white dash indicators + minimal VIEW ALL trigger
+            - Double-click anywhere on showcase to Pause / Resume auto-rotation
             ════════════════════════════════════════════════════════════════════════ */}
         {viewMode === "3d" && activeItem ? (
           <div
@@ -194,168 +190,276 @@ export default function Certifications() {
               e.stopPropagation();
               setIsPaused((prev) => !prev);
             }}
-            className="relative rounded-[2rem] border border-white/10 bg-[#0A0C12]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 overflow-hidden select-none shadow-2xl"
+            className="relative rounded-[2rem] border border-white/10 bg-[#05060A] p-6 sm:p-10 lg:p-12 overflow-hidden select-none shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
           >
-            {/* Subtle SVG Topographic Contour Backdrop matching pin.it/10sxhFgHK */}
-            <svg
-              viewBox="0 0 1200 500"
-              preserveAspectRatio="none"
-              className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
-            >
-              <path d="M-50,120 Q220,40 460,140 T950,90 T1280,160" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
-              <path d="M-50,210 Q280,110 540,220 T1020,170 T1280,250" fill="none" stroke="rgba(56,189,248,0.16)" strokeWidth="1" />
-              <path d="M-50,310 Q240,230 510,330 T980,270 T1280,340" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-              <path d="M-50,410 Q320,340 600,420 T1050,360 T1280,430" fill="none" stroke="rgba(124,58,237,0.16)" strokeWidth="1" />
-            </svg>
-
-            {/* Alternating Split Stage */}
-            <div className="relative z-10 min-h-[300px] flex items-center">
-              <AnimatePresence mode="wait">
+            {/* Atmospheric Dark Fade Backdrop from Active Credential */}
+            <AnimatePresence mode="wait">
+              {activeItem.image && (
                 <motion.div
-                  key={activeItem.id}
-                  initial={{ opacity: 0, x: isImageLeft ? -36 : 36 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: isImageLeft ? 36 : -36 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className={`w-full flex flex-col ${
-                    isImageLeft ? "lg:flex-row" : "lg:flex-row-reverse"
-                  } items-center justify-between gap-8 lg:gap-12`}
+                  key={`bg-${activeItem.id}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.24 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="absolute inset-y-0 left-0 w-full lg:w-[62%] pointer-events-none"
                 >
-                  {/* Visual Side: ATM-Sized Certificate Card Frame + Giant Watermark Number */}
-                  <div className="relative flex-shrink-0 flex items-center justify-center w-full lg:w-auto">
-                    {/* Giant Background Index Watermark (e.g. 01, 02) */}
-                    <span
-                      className={`font-unbounded text-[7rem] sm:text-[9rem] font-extrabold text-white/[0.06] leading-none pointer-events-none absolute -top-10 ${
-                        isImageLeft ? "-right-2 sm:-right-8" : "-left-2 sm:-left-8"
-                      } select-none`}
-                    >
-                      {String(currentIndex + 1).padStart(2, "0")}
-                    </span>
+                  <img
+                    src={activeItem.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover object-center blur-[2px] saturate-50 scale-105"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, rgba(5,6,10,0.45) 0%, rgba(5,6,10,0.88) 65%, rgba(5,6,10,1) 100%), linear-gradient(180deg, rgba(5,6,10,0.75) 0%, rgba(5,6,10,0.35) 50%, rgba(5,6,10,0.96) 100%)",
+                    }}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-                    <div
-                      className="relative w-[430px] max-w-full h-[276px] atm-size-card atm-size-card-active rounded-2xl overflow-hidden group/cert shadow-2xl cursor-pointer"
+            {/* Top-Right Vertical Editorial Navigation List (Desktop) */}
+            <div className="hidden lg:flex justify-end mb-6 relative z-20">
+              <nav aria-label="Credential categories" className="flex flex-col items-start gap-2 text-xs font-montserrat">
+                {(
+                  [
+                    { key: "all" as const, label: "All Credentials" },
+                    { key: "hackathon" as const, label: "Hackathons & Events" },
+                    { key: "technical" as const, label: "Courses & Training" },
+                  ] as const
+                ).map((item) => {
+                  const isActive = activeFilter === item.key;
+                  return (
+                    <button
+                      key={item.key}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveCert(activeItem);
+                        setActiveFilter(item.key);
                       }}
+                      className={`group flex items-center gap-4 transition-colors duration-300 ${
+                        isActive ? "text-white font-semibold" : "text-slate-500 hover:text-slate-300"
+                      }`}
                     >
-                      {activeItem.image ? (
-                        <img
-                          src={activeItem.image}
-                          alt={activeItem.title}
-                          className="w-full h-full object-cover object-center group-hover/cert:scale-105 transition-transform duration-500"
-                        />
-                      ) : null}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#06070B]/85 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#06070B]/80 border border-[#38BDF8]/40 text-[#38BDF8]">
-                          {activeItem.badge}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-montserrat text-white/90 bg-[#06070B]/75 px-3 py-1 rounded-full border border-white/15">
-                          <i className="ri-eye-line text-[#38BDF8]" /> Expand
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                      <span
+                        className={`block h-[1px] transition-all duration-300 ${
+                          isActive ? "w-14 bg-white" : "w-14 bg-transparent group-hover:bg-white/25"
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
 
-                  {/* Typographic Info Side */}
-                  <div className="flex-1 text-left max-w-xl">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8] block mb-2">
-                      {activeItem.date} · {activeItem.badge}
-                    </span>
-
-                    <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white leading-tight mb-3">
+            {/* Main Two-Column Showcase Stage */}
+            <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-10 lg:gap-10">
+              {/* Left Editorial Summary + Bottom KPI Metrics */}
+              <div className="w-full lg:w-[39%] flex flex-col justify-between text-left min-h-[272px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeItem.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <h3 className="font-unbounded text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-white tracking-tight leading-[1.18] mb-5">
                       {activeItem.title}
                     </h3>
 
-                    <p className="font-montserrat text-sm sm:text-base text-slate-300 mb-4 font-medium">
-                      Issued by <span className="text-white">{activeItem.issuer}</span>
-                    </p>
+                    <div className="flex items-start gap-4 mb-6">
+                      <span className="mt-2.5 w-6 h-[1px] bg-white/45 shrink-0" />
+                      <div className="space-y-2.5">
+                        <p className="font-montserrat text-xs sm:text-[13px] leading-relaxed text-slate-300">
+                          Issued by <span className="text-white font-medium">{activeItem.issuer}</span> in{" "}
+                          <span className="text-[#38BDF8]">{activeItem.date}</span>. Verified under credential track{" "}
+                          <span className="font-mono text-slate-200">{activeItem.code}</span>.
+                        </p>
 
-                    <div className="p-3.5 rounded-2xl bg-[#06070B]/70 border border-white/10 mb-5 flex items-center justify-between gap-3">
-                      <span className="font-mono text-xs text-slate-300 truncate" title={activeItem.code}>
-                        {activeItem.code}
-                      </span>
-                      <button
-                        onClick={(e) => handleCopy(activeItem.id, activeItem.code, e)}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-[#38BDF8]/20 text-slate-300 hover:text-white transition-colors shrink-0"
-                        title="Copy Credential ID"
-                      >
-                        {copiedId === activeItem.id ? (
-                          <i className="ri-check-line text-emerald-400" />
-                        ) : (
-                          <i className="ri-file-copy-line" />
-                        )}
-                      </button>
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveCert(activeItem);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#38BDF8] hover:text-white transition-colors"
+                          >
+                            <span>Inspect Certificate</span>
+                            <i className="ri-arrow-right-up-line text-sm" />
+                          </button>
+
+                          <span className="text-slate-700">·</span>
+
+                          <button
+                            onClick={(e) => handleCopy(activeItem.id, activeItem.code, e)}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.15em] text-slate-400 hover:text-white transition-colors"
+                          >
+                            {copiedId === activeItem.id ? (
+                              <>
+                                <i className="ri-check-line text-emerald-400" />
+                                <span className="text-emerald-400">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <i className="ri-file-copy-line" />
+                                <span>Copy ID</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
                     </div>
+                  </motion.div>
+                </AnimatePresence>
 
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveCert(activeItem);
-                      }}
-                      className="button-panda !py-2.5 !px-6 !text-xs"
-                    >
-                      <span>View Credential</span>
-                      <i className="ri-arrow-right-up-line" />
-                    </button>
+                {/* Bottom-Left Editorial Metrics */}
+                <div className="flex items-end gap-10 pt-4 border-t border-white/[0.06] lg:border-t-0">
+                  <div>
+                    <div className="font-montserrat font-light text-3xl sm:text-4xl text-white tracking-tight leading-none mb-1.5">
+                      {String(certifications.length).padStart(2, "0")}
+                    </div>
+                    <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400">
+                      Total Credentials
+                    </div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                  <div>
+                    <div className="font-montserrat font-light text-3xl sm:text-4xl text-white tracking-tight leading-none mb-1.5">
+                      {String(hackathonCount).padStart(2, "0")}
+                    </div>
+                    <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400">
+                      Hackathons &amp; Events
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-            {/* Bottom Interactive Mountain-Peak Zigzag Progress Line (pin.it/10sxhFgHK Signature) */}
-            <div className="relative z-10 mt-10 pt-4">
-              <div className="relative w-full h-20">
-                <svg viewBox="0 0 1000 72" preserveAspectRatio="none" className="w-full h-full overflow-visible">
-                  <polyline
-                    points={polylinePoints}
-                    fill="none"
-                    stroke="rgba(255,255,255,0.22)"
-                    strokeWidth="1.5"
-                  />
-                  {points.map((pt, i) => {
-                    const isActive = i === currentIndex;
-                    return (
-                      <g
-                        key={filteredCerts[i].id}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentIndex(i);
-                        }}
-                        className="cursor-pointer group"
-                      >
-                        <text
-                          x={pt.x}
-                          y={pt.y - 12}
-                          textAnchor="middle"
-                          className={`font-mono transition-all ${
-                            isActive ? "fill-white font-bold text-[16px]" : "fill-slate-400 text-[11px] group-hover:fill-[#38BDF8]"
+              {/* Right Horizontal Track: Vivid Active ATM-Sized Card + Grayscale Peeking Cards */}
+              <div className="w-full lg:w-[61%] flex flex-col">
+                <div className="relative overflow-hidden py-1 -mr-4 sm:-mr-6 lg:-mr-12 pr-4">
+                  <div className="flex items-center gap-5 transition-transform duration-500">
+                    {orderedCards.map(({ cert, idx, offset }) => {
+                      const isActive = offset === 0;
+                      const yearMatch = cert.date.match(/\d{4}/);
+                      const cardMetric = yearMatch ? yearMatch[0] : String(idx + 1).padStart(2, "0");
+
+                      return (
+                        <motion.div
+                          key={cert.id}
+                          layout
+                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (isActive) {
+                              setActiveCert(cert);
+                            } else {
+                              setCurrentIndex(idx);
+                            }
+                          }}
+                          className={`relative shrink-0 atm-size-card rounded-sm overflow-hidden cursor-pointer transition-all duration-500 ${
+                            isActive
+                              ? "w-[310px] sm:w-[370px] xl:w-[430px] h-[196px] sm:h-[234px] xl:h-[272px] atm-size-card-active ring-1 ring-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                              : "w-[280px] sm:w-[340px] xl:w-[390px] h-[177px] sm:h-[215px] xl:h-[246px] grayscale brightness-[0.42] opacity-55 hover:opacity-85 hover:brightness-75 border border-white/10"
                           }`}
                         >
-                          {String(i + 1).padStart(2, "0")}
-                        </text>
-                        <circle
-                          cx={pt.x}
-                          cy={pt.y}
-                          r={isActive ? 5 : 3}
-                          className={
+                          {cert.image ? (
+                            <img
+                              src={cert.image}
+                              alt={cert.title}
+                              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                            />
+                          ) : null}
+
+                          {/* Directional Scrim for Crisp Typography Over Photo */}
+                          <div
+                            className="absolute inset-0"
+                            style={{
+                              background: isActive
+                                ? "linear-gradient(125deg, rgba(5,6,10,0.82) 0%, rgba(5,6,10,0.42) 52%, rgba(5,6,10,0.18) 100%)"
+                                : "linear-gradient(135deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.6) 100%)",
+                            }}
+                          />
+
+                          {/* Card Overlay Content (Askja / Katla / Hekla Typographic Hierarchy) */}
+                          <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-left">
+                            <div>
+                              <h4
+                                className={`font-unbounded text-base sm:text-lg font-semibold leading-snug line-clamp-2 mb-3 ${
+                                  isActive ? "text-white" : "text-slate-300"
+                                }`}
+                              >
+                                {cert.issuer}
+                              </h4>
+                              <span
+                                className={`block w-4 h-[1px] ${
+                                  isActive ? "bg-white/80" : "bg-white/30"
+                                }`}
+                              />
+                            </div>
+
+                            <div>
+                              <div
+                                className={`font-montserrat font-light text-2xl sm:text-3xl leading-none mb-1.5 ${
+                                  isActive ? "text-white" : "text-slate-300"
+                                }`}
+                              >
+                                {cardMetric}
+                              </div>
+                              <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-300">
+                                <span className={isActive ? "text-[#38BDF8]" : "text-slate-400"}>▲</span>
+                                <span className="truncate max-w-[200px]">{cert.badge}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Bottom Track Controls: Segmented White Progress Dashes + Minimal VIEW ALL */}
+                <div className="mt-7 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {filteredCerts.map((cert, idx) => {
+                      const isActive = idx === currentIndex;
+                      return (
+                        <button
+                          key={cert.id}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCurrentIndex(idx);
+                          }}
+                          aria-label={`Select credential ${idx + 1}: ${cert.title}`}
+                          className={`h-[2px] transition-all duration-300 ${
                             isActive
-                              ? "fill-[#38BDF8] stroke-white stroke-2"
-                              : "fill-slate-500 group-hover:fill-[#38BDF8]"
-                          }
+                              ? "w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+                              : "w-6 bg-white/20 hover:bg-white/45"
+                          }`}
                         />
-                      </g>
-                    );
-                  })}
-                </svg>
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setViewMode("grid");
+                    }}
+                    className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300 hover:text-white transition-colors"
+                  >
+                    <span className="w-6 h-[1px] bg-white/40" />
+                    <span>VIEW ALL</span>
+                  </button>
+                </div>
               </div>
             </div>
 
             {isPaused && (
-              <div className="flex justify-center mt-2">
+              <div className="relative z-20 flex justify-center mt-6">
                 <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
-                  Paused · Double-click slide to continue
+                  Paused · Double-click showcase to continue
                 </span>
               </div>
             )}
