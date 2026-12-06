@@ -191,8 +191,8 @@ export default function Projects() {
   return (
     <section id="projects" className="relative py-24 bg-void overflow-hidden">
       {/* Background ambient electric cobalt lighting for glassmorphism refraction */}
-      <div className="absolute top-1/4 left-1/4 w-[520px] h-[520px] bg-[#1B2A59]/25 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[520px] h-[520px] bg-[#3A548C]/15 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[520px] h-[520px] bg-[#0891B2]/25 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-[520px] h-[520px] bg-[#7C3AED]/15 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -208,7 +208,7 @@ export default function Projects() {
               {/* Live GitHub ↔ n8n Sync Trigger Badge */}
               <button
                 onClick={() => setShowN8nModal(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-montserrat glass-pill border-[#1B2A59]/60 bg-[#1B2A59]/20 text-first-light hover:bg-[#1B2A59]/35 hover:text-white transition-all font-medium cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-montserrat glass-pill border-[#0891B2]/60 bg-[#0891B2]/20 text-first-light hover:bg-[#0891B2]/35 hover:text-white transition-all font-medium cursor-pointer"
                 title="Configure GitHub ↔ n8n Webhook Sync"
               >
                 <span
@@ -216,7 +216,7 @@ export default function Projects() {
                     syncSource === "n8n-webhook"
                       ? "bg-emerald-400 animate-ping"
                       : syncSource === "github-api"
-                      ? "bg-[#7E9AD6] animate-pulse"
+                      ? "bg-[#38BDF8] animate-pulse"
                       : "bg-amber-400"
                   }`}
                 />
@@ -242,7 +242,7 @@ export default function Projects() {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => setShowN8nModal(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-montserrat glass-pill text-first-light hover:text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/25 transition-all"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-montserrat glass-pill text-first-light hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/25 transition-all"
               >
                 <i className="ri-flow-chart" />
                 <span>n8n Sync</span>
@@ -253,7 +253,7 @@ export default function Projects() {
                   onClick={() => setViewMode("3d")}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
                     viewMode === "3d"
-                      ? "bg-[#1B2A59] text-white shadow-md shadow-[#1B2A59]/50"
+                      ? "bg-[#0891B2] text-white shadow-md shadow-[#0891B2]/50"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -264,7 +264,7 @@ export default function Projects() {
                   onClick={() => setViewMode("grid")}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
                     viewMode === "grid"
-                      ? "bg-[#1B2A59] text-white shadow-md shadow-[#1B2A59]/50"
+                      ? "bg-[#0891B2] text-white shadow-md shadow-[#0891B2]/50"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -287,8 +287,8 @@ export default function Projects() {
                 onClick={() => setActiveFilterId(tab.id)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-montserrat font-medium transition-all duration-300 ${
                   isSelected
-                    ? "bg-[#1B2A59] text-white shadow-lg shadow-[#1B2A59]/50 border border-[#7E9AD6]/60 scale-105"
-                    : "glass-pill text-slate-300 hover:text-white hover:border-[#1B2A59]/60"
+                    ? "bg-[#0891B2] text-white shadow-lg shadow-[#0891B2]/50 border border-[#38BDF8]/60 scale-105"
+                    : "glass-pill text-slate-300 hover:text-white hover:border-[#0891B2]/60"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -381,71 +381,55 @@ export default function Projects() {
                     }}
                     className="flex flex-col justify-between"
                   >
-                    {/* Luxury Metal ATM Card Surface */}
+                    {/* Clean Glass Card (ATM Card Size: 430x272) */}
                     <div
-                      className={`relative w-full h-full atm-card rounded-[1.5rem] p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                      className={`relative w-full h-full atm-size-card rounded-3xl p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                         isCurrent
-                          ? "atm-card-active ring-1 ring-[#EAE6DF]/25"
+                          ? "atm-size-card-active ring-1 ring-[#38BDF8]/30"
                           : "filter brightness-90 hover:brightness-100"
                       }`}
                     >
-                      {/* Subtle Cobalt-Indigo Holographic Diagonal Glow */}
+                      {/* Figma Pic Ambient Cyan/Violet Glow */}
                       <div
-                        className="absolute -right-16 -top-16 w-56 h-56 rounded-full pointer-events-none"
+                        className="absolute -right-14 -top-14 w-48 h-48 rounded-full pointer-events-none"
                         style={{
-                          background: "radial-gradient(circle, rgba(58,84,140,0.42) 0%, rgba(27,42,89,0.18) 55%, transparent 75%)",
+                          background: "radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, rgba(56, 189, 248, 0.16) 55%, transparent 75%)",
                           filter: "blur(32px)",
                         }}
                       />
 
-                      {/* Magnetic Sheen Line */}
-                      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#EAE6DF]/35 to-transparent pointer-events-none" />
-
-                      {/* ATM Card Top Row: EMV Metallic Chip + NFC + Network Category */}
+                      {/* Card Top Row: Project Index & Category Pill */}
                       <div className="flex items-center justify-between relative z-10">
-                        <div className="flex items-center gap-3">
-                          {/* Embossed Metallic EMV Chip */}
-                          <div
-                            className="w-10 h-7 rounded-md border border-[#EAE6DF]/40 relative overflow-hidden flex items-center justify-center shadow-inner"
-                            style={{
-                              background: "linear-gradient(135deg, #EAE6DF 0%, #9E9B95 45%, #3A548C 100%)",
-                            }}
-                          >
-                            <div className="absolute inset-x-0 top-1/2 h-[1px] bg-[#050505]/40" />
-                            <div className="absolute inset-y-0 left-1/3 w-[1px] bg-[#050505]/40" />
-                            <div className="absolute inset-y-0 right-1/3 w-[1px] bg-[#050505]/40" />
-                          </div>
-                          {/* Contactless NFC Icon */}
-                          <i className="ri-wifi-line rotate-90 text-base text-[#EAE6DF]/65" />
-                          <span className="font-mono text-[11px] tracking-[0.22em] text-[#EAE6DF]/60 hidden sm:inline">
-                            PRJ •••• {formattedIndex}
-                          </span>
-                        </div>
+                        <span className="font-unbounded text-2xl font-bold text-white/90">
+                          {String(project.id).padStart(2, "0")}
+                        </span>
 
-                        <span className="font-unbounded text-[10px] tracking-wider uppercase px-3 py-1 rounded-full bg-[#1B2A59]/80 text-[#FFFFFF] border border-[#3A548C]">
+                        <span className="font-montserrat text-[11px] font-medium px-3 py-1 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/35">
                           {grasp.badge}
                         </span>
                       </div>
 
-                      {/* ATM Card Middle Row: Project Title & Brief Description */}
+                      {/* Card Middle Row: Project Title & Brief Description */}
                       <div className="relative z-10 my-auto py-1">
-                        <h2 className="font-unbounded text-base sm:text-lg font-bold text-[#FFFFFF] tracking-tight mb-1 line-clamp-1">
+                        <h2 className="font-unbounded text-base sm:text-lg font-bold text-white tracking-tight mb-1.5 line-clamp-1">
                           {project.title}
                         </h2>
-                        <p className="font-montserrat text-[11px] sm:text-xs text-[#EAE6DF]/80 leading-relaxed line-clamp-2">
+                        <p className="font-montserrat text-xs text-slate-300 leading-relaxed line-clamp-2">
                           {grasp.simpleWhat}
                         </p>
                       </div>
 
-                      {/* ATM Card Bottom Row: Cardholder/Stack + Code & Spec Buttons */}
-                      <div className="relative z-10 pt-2.5 border-t border-[#EAE6DF]/12 flex items-end justify-between gap-3">
-                        <div className="min-w-0">
-                          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#EAE6DF]/50 block">
-                            {liveMeta?.language ? `STACK · ${liveMeta.language.toUpperCase()}` : "HOLDER · PRAVEEN KUMAR E"}
-                          </span>
-                          <p className="font-mono text-[11px] text-[#EAE6DF] truncate mt-0.5">
-                            {project.tech.slice(0, 3).join(" · ")}
-                          </p>
+                      {/* Card Bottom Row: Tech Stack & Actions */}
+                      <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                          {project.tech.slice(0, 3).map((t) => (
+                            <span
+                              key={t}
+                              className="text-[10px] font-montserrat px-2.5 py-0.5 rounded-full bg-white/[0.06] text-slate-200 border border-white/10 truncate"
+                            >
+                              {t}
+                            </span>
+                          ))}
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -454,7 +438,7 @@ export default function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-[#050505]/80 border border-[#EAE6DF]/20 text-[11px] font-montserrat text-[#EAE6DF] hover:border-[#3A548C] hover:bg-[#1B2A59]/70 hover:text-[#FFFFFF] transition-all"
+                            className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-white/[0.05] border border-white/15 text-[11px] font-montserrat text-slate-200 hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 hover:text-white transition-all"
                           >
                             <i className="ri-github-fill text-sm" />
                             <span>Code</span>
@@ -466,7 +450,7 @@ export default function Projects() {
                               setSelectedProject(project);
                             }}
                             title="View Full Specifications"
-                            className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1B2A59] to-[#3A548C] border border-[#EAE6DF]/35 text-[#FFFFFF] flex items-center justify-center hover:scale-110 shadow-md shadow-[#1B2A59]/60 transition-all shrink-0"
+                            className="w-8 h-8 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#7C3AED] text-white flex items-center justify-center hover:scale-110 shadow-md shadow-[#38BDF8]/30 transition-all shrink-0"
                           >
                             <i className="ri-arrow-right-up-long-line text-sm" />
                           </button>
@@ -484,7 +468,7 @@ export default function Projects() {
                 <button
                   onClick={handlePrev}
                   aria-label="Previous project"
-                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
+                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#0891B2] hover:bg-[#0891B2]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
                 >
                   <i className="ri-arrow-left-s-line text-2xl" />
                 </button>
@@ -503,7 +487,7 @@ export default function Projects() {
                 <button
                   onClick={handleNext}
                   aria-label="Next project"
-                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#1B2A59] hover:bg-[#1B2A59]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
+                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#0891B2] hover:bg-[#0891B2]/35 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
                 >
                   <i className="ri-arrow-right-s-line text-2xl" />
                 </button>
@@ -533,7 +517,7 @@ export default function Projects() {
                     <h1 className="font-unbounded text-4xl sm:text-5xl font-bold text-white/90 group-hover:text-first-light transition-colors">
                       {formattedIndex}
                     </h1>
-                    <span className="font-montserrat text-xs px-3.5 py-1.5 rounded-full bg-[#1B2A59]/25 text-first-light border border-[#1B2A59]/50 font-medium">
+                    <span className="font-montserrat text-xs px-3.5 py-1.5 rounded-full bg-[#0891B2]/25 text-first-light border border-[#0891B2]/50 font-medium">
                       {grasp.badge}
                     </span>
                   </div>
@@ -561,7 +545,7 @@ export default function Projects() {
                       </p>
                     </div>
 
-                    <div className="space-y-1.5 p-3 rounded-2xl bg-[#050505]/65 backdrop-blur-md border border-white/[0.08]">
+                    <div className="space-y-1.5 p-3 rounded-2xl bg-[#08090C]/65 backdrop-blur-md border border-white/[0.08]">
                       {grasp.keyHighlights.slice(0, 2).map((hl) => (
                         <div key={hl} className="flex items-center gap-2 text-[11px] font-montserrat text-slate-300">
                           <i className="ri-checkbox-circle-fill text-first-light text-xs shrink-0" />
@@ -576,7 +560,7 @@ export default function Projects() {
                       href={liveMeta?.html_url || project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl glass-pill text-xs font-montserrat font-medium text-slate-200 hover:border-[#1B2A59] hover:bg-[#1B2A59]/30 hover:text-white transition-all"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl glass-pill text-xs font-montserrat font-medium text-slate-200 hover:border-[#0891B2] hover:bg-[#0891B2]/30 hover:text-white transition-all"
                     >
                       <i className="ri-github-fill text-base" />
                       <span>View Code</span>
@@ -585,7 +569,7 @@ export default function Projects() {
                     <button
                       onClick={() => setSelectedProject(project)}
                       title="View Full Specifications"
-                      className="w-11 h-11 rounded-full bg-[#050505]/80 border-2 border-[#1B2A59] text-white flex items-center justify-center hover:bg-[#1B2A59] hover:border-first-light hover:scale-110 shadow-lg shadow-[#1B2A59]/40 transition-all duration-300 shrink-0"
+                      className="w-11 h-11 rounded-full bg-[#08090C]/80 border-2 border-[#0891B2] text-white flex items-center justify-center hover:bg-[#0891B2] hover:border-first-light hover:scale-110 shadow-lg shadow-[#0891B2]/40 transition-all duration-300 shrink-0"
                     >
                       <i className="ri-arrow-right-up-long-line text-lg" />
                     </button>
@@ -613,15 +597,15 @@ export default function Projects() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#1B2A59]/70"
+              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#0891B2]/70"
               style={{
-                boxShadow: "0 0 65px rgba(27, 42, 89, 0.45)",
+                boxShadow: "0 0 65px rgba(34, 211, 238, 0.45)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 w-10 h-10 rounded-full glass-pill hover:bg-[#1B2A59]/30 text-slate-300 hover:text-white flex items-center justify-center transition-all"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full glass-pill hover:bg-[#0891B2]/30 text-slate-300 hover:text-white flex items-center justify-center transition-all"
                 aria-label="Close modal"
               >
                 <i className="ri-close-line text-xl" />
@@ -640,7 +624,7 @@ export default function Projects() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-4 mb-6">
-                <div className="p-5 rounded-2xl bg-[#050505]/70 backdrop-blur-md border border-white/10">
+                <div className="p-5 rounded-2xl bg-[#08090C]/70 backdrop-blur-md border border-white/10">
                   <div className="flex items-center gap-2 mb-2 text-first-light">
                     <i className="ri-lightbulb-line text-lg" />
                     <span className="font-montserrat text-xs uppercase tracking-wider text-slate-200 font-semibold">
@@ -652,7 +636,7 @@ export default function Projects() {
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#1B2A59]/20 backdrop-blur-md border border-[#1B2A59]/50">
+                <div className="p-5 rounded-2xl bg-[#0891B2]/20 backdrop-blur-md border border-[#0891B2]/50">
                   <div className="flex items-center gap-2 mb-2 text-first-light">
                     <i className="ri-flashlight-line text-lg" />
                     <span className="font-montserrat text-xs uppercase tracking-wider text-white font-semibold">
@@ -687,7 +671,7 @@ export default function Projects() {
                   {selectedProject.tech.map((t) => (
                     <span
                       key={t}
-                      className="font-montserrat text-xs px-3 py-1 rounded-full glass-pill border-[#1B2A59]/50 text-first-light"
+                      className="font-montserrat text-xs px-3 py-1 rounded-full glass-pill border-[#0891B2]/50 text-first-light"
                     >
                       {t}
                     </span>
@@ -739,15 +723,15 @@ export default function Projects() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#1B2A59]/70"
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#0891B2]/70"
               style={{
-                boxShadow: "0 0 65px rgba(27, 42, 89, 0.45)",
+                boxShadow: "0 0 65px rgba(34, 211, 238, 0.45)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setShowN8nModal(false)}
-                className="absolute top-6 right-6 w-10 h-10 rounded-full glass-pill hover:bg-[#1B2A59]/30 text-slate-300 hover:text-white flex items-center justify-center transition-all"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full glass-pill hover:bg-[#0891B2]/30 text-slate-300 hover:text-white flex items-center justify-center transition-all"
                 aria-label="Close n8n modal"
               >
                 <i className="ri-close-line text-xl" />
@@ -767,12 +751,12 @@ export default function Projects() {
 
               {/* Pipeline Status */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div className="p-3.5 rounded-2xl bg-[#050505]/70 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-[#08090C]/70 border border-white/10">
                   <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">Active Source</span>
                   <span className="font-unbounded text-xs text-white flex items-center gap-1.5">
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        syncSource === "n8n-webhook" ? "bg-emerald-400" : "bg-[#7E9AD6]"
+                        syncSource === "n8n-webhook" ? "bg-emerald-400" : "bg-[#38BDF8]"
                       }`}
                     />
                     {syncSource === "n8n-webhook"
@@ -782,13 +766,13 @@ export default function Projects() {
                       : "Local Portfolio Cache"}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#050505]/70 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-[#08090C]/70 border border-white/10">
                   <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">Repositories</span>
                   <span className="font-unbounded text-xs text-first-light">
                     {liveRepoCount} Public Repos (5 Selected)
                   </span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[#050505]/70 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-[#08090C]/70 border border-white/10">
                   <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">Last Sync</span>
                   <span className="font-unbounded text-xs text-white">{lastSynced}</span>
                 </div>
@@ -805,7 +789,7 @@ export default function Projects() {
                     value={n8nWebhookInput}
                     onChange={(e) => setN8nWebhookInput(e.target.value)}
                     placeholder="https://your-instance.app.n8n.cloud/webhook/github-portfolio-sync"
-                    className="flex-1 px-4 py-3 rounded-2xl bg-[#050505]/80 border border-white/15 text-white placeholder-slate-600 font-mono text-xs focus:outline-none focus:border-[#1B2A59]"
+                    className="flex-1 px-4 py-3 rounded-2xl bg-[#08090C]/80 border border-white/15 text-white placeholder-slate-600 font-mono text-xs focus:outline-none focus:border-[#0891B2]"
                   />
                   <button type="submit" className="button-panda !py-3 !px-5 !text-xs shrink-0">
                     <i className="ri-refresh-line" />
@@ -818,7 +802,7 @@ export default function Projects() {
               </form>
 
               {/* Exportable Workflow Actions */}
-              <div className="p-5 rounded-2xl bg-[#1B2A59]/15 border border-[#1B2A59]/40">
+              <div className="p-5 rounded-2xl bg-[#0891B2]/15 border border-[#0891B2]/40">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h4 className="font-unbounded text-sm font-bold text-white mb-1">

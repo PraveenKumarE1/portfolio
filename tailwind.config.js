@@ -11,53 +11,44 @@ export default {
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
-        void: "#050505",
-        midnight: "#050505",
-        charcoal: "#141416",
-        container: "rgba(20, 20, 22, 0.72)",
+        void: "#06070B",
+        midnight: "#06070B",
+        charcoal: "#0F121B",
+        container: "rgba(15, 18, 27, 0.72)",
         cream: {
-          DEFAULT: "#EAE6DF",
+          DEFAULT: "#E2E8F0",
           pure: "#FFFFFF",
-          muted: "#B8B3AA",
+          muted: "#94A3B8",
         },
         first: {
-          DEFAULT: "#1B2A59",
-          alt: "#3A548C",
-          light: "#7E9AD6",
-          dark: "#111B3B",
+          DEFAULT: "#22D3EE",
+          alt: "#7C3AED",
+          light: "#38BDF8",
+          dark: "#0891B2",
         },
-        cobalt: {
-          DEFAULT: "#1B2A59",
-          indigo: "#3A548C",
-          light: "#7E9AD6",
-          deep: "#111B3B",
-        },
-        surface: "rgba(234, 230, 223, 0.04)",
-        border: "rgba(234, 230, 223, 0.12)",
-        blue: {
-          400: "#7E9AD6",
-          500: "#3A548C",
-          600: "#1B2A59",
-          glow: "#3A548C",
-        },
+        cyanGlow: "#38BDF8",
+        violetGlow: "#7C3AED",
+        goldGlow: "#FACC15",
+        surface: "rgba(255, 255, 255, 0.04)",
+        border: "rgba(255, 255, 255, 0.10)",
         slate: {
           100: "#FFFFFF",
-          200: "#EAE6DF",
-          300: "#D5D0C8",
-          400: "#9E9B95",
-          500: "#71717A",
-          700: "#27272A",
-          800: "#141416",
-          900: "#0A0A0C",
+          200: "#E2E8F0",
+          300: "#CBD5E1",
+          400: "#94A3B8",
+          500: "#64748B",
+          700: "#334155",
+          800: "#1E293B",
+          900: "#0F172A",
         },
       },
       backgroundImage: {
         "grid-pattern":
-          "radial-gradient(circle, rgba(234,230,223,0.05) 1px, transparent 1px)",
-        "glow-cobalt":
-          "radial-gradient(ellipse at center, rgba(58,84,140,0.22) 0%, transparent 70%)",
-        "glass-gradient":
-          "linear-gradient(145deg, rgba(20,20,22,0.88) 0%, rgba(27,42,89,0.25) 55%, rgba(5,5,5,0.92) 100%)",
+          "radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)",
+        "glow-cyan":
+          "radial-gradient(ellipse at center, rgba(56,189,248,0.22) 0%, transparent 70%)",
+        "glow-violet":
+          "radial-gradient(ellipse at center, rgba(124,58,237,0.22) 0%, transparent 70%)",
       },
       backgroundSize: {
         "grid-sm": "40px 40px",
@@ -68,7 +59,6 @@ export default {
         "spin-slow": "spin 24s linear infinite",
         "shimmer": "shimmer 2s linear infinite",
         "blink": "blink 1s step-end infinite",
-        "glow": "glow 2s ease-in-out infinite alternate",
       },
       keyframes: {
         float: {
@@ -82,10 +72,6 @@ export default {
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
-        },
-        glow: {
-          "0%": { boxShadow: "0 0 20px rgba(27,42,89,0.4)" },
-          "100%": { boxShadow: "0 0 42px rgba(58,84,140,0.6)" },
         },
       },
       backdropBlur: {

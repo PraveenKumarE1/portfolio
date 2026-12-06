@@ -55,7 +55,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="absolute pointer-events-none w-[600px] h-[600px] rounded-full opacity-60 animate-pulse"
             style={{
               background:
-                "radial-gradient(circle, rgba(27, 42, 89,0.4) 0%, rgba(36,84,224,0.22) 40%, rgba(90,132,255,0.1) 65%, transparent 80%)",
+                "radial-gradient(circle, rgba(34, 211, 238,0.4) 0%, rgba(36,84,224,0.22) 40%, rgba(90,132,255,0.1) 65%, transparent 80%)",
               filter: "blur(60px)",
               animationDuration: "3s",
             }}
@@ -88,9 +88,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <defs>
                 {/* Linear gradient for infinity stroke */}
                 <linearGradient id="inf-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#7E9AD6" />
-                  <stop offset="45%" stopColor="#3A548C" />
-                  <stop offset="100%" stopColor="#1B2A59" />
+                  <stop offset="0%" stopColor="#38BDF8" />
+                  <stop offset="45%" stopColor="#7C3AED" />
+                  <stop offset="100%" stopColor="#0891B2" />
                 </linearGradient>
 
                 {/* Intense Neon Glow Filter */}

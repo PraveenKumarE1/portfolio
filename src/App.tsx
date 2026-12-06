@@ -28,7 +28,7 @@ const sectionAnimation = {
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#EAE6DF] selection:bg-[#1B2A59] selection:text-[#FFFFFF] font-montserrat">
+    <div className="relative min-h-screen bg-[#08090C] text-[#E2E8F0] selection:bg-[#0891B2] selection:text-[#FFFFFF] font-montserrat">
       <div className="flex flex-col min-h-screen">
         <Navbar />
 
