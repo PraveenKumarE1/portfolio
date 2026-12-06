@@ -1,299 +1,162 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
 
-interface SkillItem {
-  id: string;
-  name: string;
-  short: string;
-  icon: string;
-}
-
-interface SkillCategoryGroup {
-  id: string;
+interface SkillCategoryCard {
+  id: number;
   title: string;
+  tag: string;
+  subtitle: string;
+  icon: string;
   accent: string;
   glowRgba: string;
   badgeBg: string;
-  items: SkillItem[];
+  items: string[];
 }
 
-const skillGroups: SkillCategoryGroup[] = [
+const skillCategories: SkillCategoryCard[] = [
   {
-    id: "programming-languages",
+    id: 1,
     title: "Programming Languages",
+    tag: "LANGUAGES",
+    subtitle: "Core programming and query languages for AI pipelines, backend services, and web UI.",
+    icon: "ri-code-s-slash-line",
     accent: "#FACC15",
     glowRgba: "rgba(250, 204, 21, 0.28)",
     badgeBg: "rgba(250, 204, 21, 0.14)",
-    items: [
-      { id: "python", name: "Python", short: "PY", icon: "ri-terminal-box-line" },
-      { id: "java", name: "Java", short: "JAVA", icon: "ri-cup-line" },
-      { id: "html", name: "HTML", short: "HTML", icon: "ri-html5-line" },
-      { id: "sql", name: "SQL", short: "SQL", icon: "ri-table-line" },
-    ],
+    items: ["Python", "Java", "HTML", "SQL"],
   },
   {
-    id: "domains",
+    id: 2,
     title: "Domains",
+    tag: "SPECIALIZATIONS",
+    subtitle: "Engineering verticals combining intelligent systems, data insights, and full-stack web apps.",
+    icon: "ri-compass-3-line",
     accent: "#38BDF8",
-    glowRgba: "rgba(56, 189, 248, 0.3)",
+    glowRgba: "rgba(56, 189, 248, 0.30)",
     badgeBg: "rgba(56, 189, 248, 0.14)",
-    items: [
-      { id: "ai-domain", name: "Artificial Intelligence", short: "AI", icon: "ri-sparkling-2-line" },
-      { id: "ds-domain", name: "Data Science", short: "DS", icon: "ri-bar-chart-grouped-line" },
-      { id: "fullstack-domain", name: "Full-Stack Web Development", short: "WEB", icon: "ri-global-line" },
-    ],
+    items: ["Artificial Intelligence", "Data Science", "Full-Stack Web Development"],
   },
   {
-    id: "core-areas",
+    id: 3,
     title: "Core Areas",
+    tag: "CORE FOCUS",
+    subtitle: "Analytical and modeling foundations driving autonomous predictions and computer vision.",
+    icon: "ri-brain-line",
     accent: "#8B5CF6",
-    glowRgba: "rgba(139, 92, 246, 0.3)",
+    glowRgba: "rgba(139, 92, 246, 0.30)",
     badgeBg: "rgba(139, 92, 246, 0.14)",
-    items: [
-      { id: "core-ai", name: "AI", short: "AI", icon: "ri-robot-2-line" },
-      { id: "core-ml", name: "ML", short: "ML", icon: "ri-brain-line" },
-      { id: "core-da", name: "Data Analysis", short: "DA", icon: "ri-pie-chart-2-line" },
-    ],
+    items: ["AI", "ML", "Data Analysis"],
   },
   {
-    id: "database",
+    id: 4,
     title: "Database",
+    tag: "DATA STORES",
+    subtitle: "Structured relational tables and flexible NoSQL document databases for production apps.",
+    icon: "ri-database-2-line",
     accent: "#22C55E",
     glowRgba: "rgba(34, 197, 94, 0.28)",
     badgeBg: "rgba(34, 197, 94, 0.14)",
-    items: [
-      { id: "mongodb", name: "MongoDB", short: "MDB", icon: "ri-leaf-line" },
-      { id: "mysql", name: "MySQL", short: "SQL", icon: "ri-database-2-line" },
-    ],
+    items: ["MongoDB", "MySQL"],
   },
   {
-    id: "frameworks",
+    id: 5,
     title: "Frameworks",
+    tag: "WEB STACK",
+    subtitle: "Modern component-driven interfaces and asynchronous server runtimes.",
+    icon: "ri-reactjs-line",
     accent: "#22D3EE",
     glowRgba: "rgba(34, 211, 238, 0.28)",
     badgeBg: "rgba(34, 211, 238, 0.14)",
-    items: [
-      { id: "nodejs", name: "Node.js", short: "NODE", icon: "ri-nodejs-line" },
-      { id: "reactjs", name: "React.js", short: "REACT", icon: "ri-reactjs-line" },
-    ],
+    items: ["Node.js", "React.js"],
   },
   {
-    id: "tools",
+    id: 6,
     title: "Tools",
+    tag: "PLATFORMS",
+    subtitle: "Everyday development environments, GPU notebooks, cloud hosting, and AI copilots.",
+    icon: "ri-tools-line",
     accent: "#A855F7",
     glowRgba: "rgba(168, 85, 247, 0.28)",
     badgeBg: "rgba(168, 85, 247, 0.14)",
-    items: [
-      { id: "vscode", name: "VS Code", short: "VSC", icon: "ri-code-box-line" },
-      { id: "colab", name: "Colab", short: "COLAB", icon: "ri-play-circle-line" },
-      { id: "github", name: "GitHub", short: "GIT", icon: "ri-github-fill" },
-      { id: "aws", name: "AWS", short: "AWS", icon: "ri-cloud-line" },
-      { id: "claude", name: "Claude", short: "CLD", icon: "ri-shining-2-line" },
-    ],
+    items: ["VS Code", "Colab", "GitHub", "AWS", "Claude"],
   },
 ];
 
-function SeparateSkillWheel({ group, delayOffset }: { group: SkillCategoryGroup; delayOffset: number }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  // Separate automatic rotation timer per category
-  useEffect(() => {
-    if (group.items.length <= 1) return;
-    let interval: ReturnType<typeof setInterval>;
-    const startDelay = setTimeout(() => {
-      interval = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % group.items.length);
-      }, 2400);
-    }, delayOffset);
-
-    return () => {
-      clearTimeout(startDelay);
-      if (interval) clearInterval(interval);
-    };
-  }, [group.items.length, delayOffset]);
-
-  const activeItem = group.items[activeIndex] || group.items[0];
-  const radius = 104;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
-      className="relative rounded-[1.75rem] border border-white/10 bg-[#0B0D14]/90 backdrop-blur-xl overflow-hidden flex flex-col justify-between shadow-2xl"
-    >
-      {/* Top-right radial ambient glow matching Figma pic */}
-      <div
-        className="absolute -top-12 -right-12 w-48 h-48 rounded-full pointer-events-none"
-        style={{
-          background: `radial-gradient(circle, ${group.glowRgba} 0%, transparent 72%)`,
-          filter: "blur(32px)",
-        }}
-      />
-
-      {/* Top: Category Title + ALL Skills Shown Normally */}
-      <div className="p-5 pb-3 relative z-10">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="font-unbounded text-base font-bold text-white tracking-tight">
-            {group.title}
-          </h3>
-          <span
-            className="text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold"
-            style={{
-              backgroundColor: group.badgeBg,
-              color: group.accent,
-              border: `1px solid ${group.accent}45`,
-            }}
-          >
-            {group.items.length}
-          </span>
-        </div>
-
-        {/* Full Visible List (never hidden) */}
-        <div className="flex flex-wrap gap-1.5">
-          {group.items.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className="font-montserrat text-[11px] px-2.5 py-1 rounded-full transition-all cursor-pointer"
-                style={
-                  isActive
-                    ? {
-                        backgroundColor: group.accent,
-                        color: "#06070B",
-                        fontWeight: 700,
-                        boxShadow: `0 0 14px ${group.glowRgba}`,
-                      }
-                    : {
-                        backgroundColor: "rgba(255,255,255,0.05)",
-                        color: "#CBD5E1",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                      }
-                }
-              >
-                {item.name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Bottom: Individual Orbital Rotating Ring for This Category */}
-      <div className="relative h-[175px] w-full overflow-hidden flex items-end justify-center select-none mt-1">
-        {/* Bottom glow aura */}
-        <div
-          className="absolute -bottom-8 w-52 h-32 rounded-full pointer-events-none"
-          style={{
-            background: `radial-gradient(circle, ${group.glowRgba} 0%, transparent 72%)`,
-            filter: "blur(26px)",
-          }}
-        />
-
-        {/* Circular Arc Track */}
-        <div
-          className="relative w-[220px] h-[220px] translate-y-[74px] rounded-full border border-white/15 flex items-center justify-center"
-          style={{
-            background: `radial-gradient(circle at 50% 20%, ${group.badgeBg} 0%, rgba(6,7,11,0.85) 70%)`,
-          }}
-        >
-          {/* Orbiting Badges */}
-          {group.items.map((item, idx) => {
-            const total = group.items.length;
-            let offset = idx - activeIndex;
-            if (offset > total / 2) offset -= total;
-            if (offset < -total / 2) offset += total;
-
-            const isCurrent = offset === 0;
-            const angleStep = total === 2 ? 52 : total === 3 ? 44 : 38;
-            const angleRad = ((offset * angleStep) * Math.PI) / 180;
-            const x = Math.sin(angleRad) * radius;
-            const y = -Math.cos(angleRad) * radius;
-
-            return (
-              <motion.button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                animate={{
-                  x,
-                  y,
-                  scale: isCurrent ? 1.24 : 0.82,
-                  opacity: isCurrent ? 1 : 0.45,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 240,
-                  damping: 22,
-                }}
-                style={{
-                  position: "absolute",
-                  zIndex: isCurrent ? 25 : 15,
-                  borderColor: isCurrent ? group.accent : "rgba(255,255,255,0.16)",
-                  boxShadow: isCurrent ? `0 0 22px ${group.glowRgba}` : "none",
-                }}
-                className="w-10 h-10 rounded-xl bg-[#0F121B] border flex flex-col items-center justify-center text-white cursor-pointer"
-                title={item.name}
-              >
-                <i className={`${item.icon} text-sm`} style={{ color: isCurrent ? group.accent : "#CBD5E1" }} />
-                <span className="text-[7px] font-mono font-bold tracking-wider uppercase text-slate-300">
-                  {item.short}
-                </span>
-              </motion.button>
-            );
-          })}
-
-          {/* Center Stage Active Skill Emblem + Name */}
-          <div className="relative z-20 -translate-y-[42px] px-4 text-center max-w-[170px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeItem.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col items-center"
-              >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-1.5 border"
-                  style={{
-                    backgroundColor: group.badgeBg,
-                    borderColor: `${group.accent}80`,
-                    boxShadow: `0 0 20px ${group.glowRgba}`,
-                  }}
-                >
-                  <i className={`${activeItem.icon} text-xl`} style={{ color: group.accent }} />
-                </div>
-                <span className="font-unbounded text-xs font-bold text-white leading-tight line-clamp-1">
-                  {activeItem.name}
-                </span>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const AUTOPLAY_INTERVAL = 2800;
 
 export default function Skills() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [viewMode, setViewMode] = useState<"3d" | "grid">("3d");
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [mouseTilt, setMouseTilt] = useState<number>(0);
+
+  const handlePrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : skillCategories.length - 1));
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev < skillCategories.length - 1 ? prev + 1 : 0));
+  }, []);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const diff = e.touches[0].clientX - touchStartX;
+    setMouseTilt((diff / 400) * 15);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (diff > 40) handlePrev();
+    else if (diff < -40) handleNext();
+    setTouchStartX(null);
+    setMouseTilt(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const normalizedX = (e.clientX - rect.left) / rect.width - 0.5;
+    setMouseTilt(normalizedX * 14);
+  };
+
+  const handleMouseLeave = () => {
+    setMouseTilt(0);
+  };
+
+  // Same 2.8s automatic 3D carousel rotation as Certifications
+  useEffect(() => {
+    if (viewMode !== "3d" || skillCategories.length <= 1) return;
+    const timer = setInterval(() => {
+      handleNext();
+    }, AUTOPLAY_INTERVAL);
+    return () => clearInterval(timer);
+  }, [viewMode, handleNext]);
+
   return (
     <section id="skills" className="relative py-20 bg-[#06070B] overflow-hidden">
-      {/* Ambient Obsidian + Cyan + Violet glow matching Figma pic */}
+      {/* Figma Pic Cyan + Violet Ambient Glow */}
       <div
-        className="absolute top-12 right-0 w-[480px] h-[480px] rounded-full pointer-events-none"
+        className="absolute top-1/4 -right-32 w-96 h-96 rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, rgba(56,189,248,0.18) 0%, rgba(124,58,237,0.12) 50%, transparent 75%)",
-          filter: "blur(80px)",
+          background: "radial-gradient(circle, rgba(56,189,248,0.2) 0%, rgba(124,58,237,0.14) 50%, transparent 75%)",
+          filter: "blur(90px)",
+        }}
+      />
+      <div
+        className="absolute bottom-10 -left-32 w-96 h-96 rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(124,58,237,0.16) 0%, transparent 75%)",
+          filter: "blur(90px)",
         }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Clean Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 text-left">
           <div>
             <span className="text-xs font-unbounded text-[#38BDF8] tracking-widest uppercase block mb-2">
               // 02 · SKILLS
@@ -303,16 +166,262 @@ export default function Skills() {
             </h2>
           </div>
 
-          <a href="#contact" className="button-panda !py-2.5 !px-6 !text-xs self-start md:self-auto">
-            <span>contact me</span>
-            <i className="ri-send-plane-line" />
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 glass-pill p-1 rounded-full">
+              <button
+                onClick={() => setViewMode("3d")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
+                  viewMode === "3d"
+                    ? "bg-[#0891B2] text-white shadow-md shadow-[#38BDF8]/30"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <i className="ri-compass-3-line" />
+                <span>3D Carousel</span>
+              </button>
+              <button
+                onClick={() => setViewMode("grid")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
+                  viewMode === "grid"
+                    ? "bg-[#0891B2] text-white shadow-md shadow-[#38BDF8]/30"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <i className="ri-grid-fill" />
+                <span>Grid View</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 6 Separate Rotating Category Wheels (All Skills Visible Normally) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillGroups.map((group, idx) => (
-            <SeparateSkillWheel key={group.id} group={group} delayOffset={idx * 350} />
+        {/* ══════════════════════════════════════════════════
+            PART 1: 3D ROTATING SKILL CAROUSEL (Matches Certificates Rotation)
+            ══════════════════════════════════════════════════ */}
+        {viewMode === "3d" ? (
+          <div
+            className="relative py-4 select-none touch-pan-y cursor-grab active:cursor-grabbing mb-12"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
+            <div
+              className="relative w-full h-[320px] sm:h-[345px] flex items-center justify-center overflow-visible"
+              style={{ perspective: "1300px" }}
+            >
+              {skillCategories.map((cat, idx) => {
+                const offset = idx - currentIndex;
+                const total = skillCategories.length;
+
+                let wrappedOffset = offset;
+                if (wrappedOffset > total / 2) wrappedOffset -= total;
+                if (wrappedOffset < -total / 2) wrappedOffset += total;
+
+                const isCurrent = wrappedOffset === 0;
+                const isVisible = Math.abs(wrappedOffset) <= 3;
+                if (!isVisible) return null;
+
+                const translateX = wrappedOffset * 265;
+                const translateZ = -Math.abs(wrappedOffset) * 165;
+                const rotateY = wrappedOffset * -28;
+                const scale = Math.max(0.72, 1 - Math.abs(wrappedOffset) * 0.12);
+                const opacity = Math.max(0.2, 1 - Math.abs(wrappedOffset) * 0.26);
+                const zIndex = 50 - Math.abs(wrappedOffset) * 10;
+
+                return (
+                  <motion.div
+                    key={cat.id}
+                    onClick={() => {
+                      if (!isCurrent) setCurrentIndex(idx);
+                    }}
+                    animate={{
+                      x: translateX,
+                      z: translateZ,
+                      rotateY: rotateY + mouseTilt,
+                      scale,
+                      opacity,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 250,
+                      damping: 26,
+                    }}
+                    style={{
+                      position: "absolute",
+                      width: "430px",
+                      maxWidth: "90vw",
+                      height: "272px",
+                      zIndex,
+                      transformStyle: "preserve-3d",
+                      cursor: isCurrent ? "default" : "pointer",
+                    }}
+                    className="flex flex-col justify-between"
+                  >
+                    {/* Clean Glass Card in ATM Card Size (430x272) */}
+                    <div
+                      className={`relative w-full h-full atm-size-card rounded-3xl p-6 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                        isCurrent
+                          ? "atm-size-card-active ring-1 ring-[#38BDF8]/30"
+                          : "filter brightness-90 hover:brightness-100"
+                      }`}
+                    >
+                      {/* Figma Pic Ambient Glow */}
+                      <div
+                        className="absolute -right-14 -top-14 w-48 h-48 rounded-full pointer-events-none"
+                        style={{
+                          background: `radial-gradient(circle, ${cat.glowRgba} 0%, transparent 75%)`,
+                          filter: "blur(32px)",
+                        }}
+                      />
+
+                      {/* Card Top Row */}
+                      <div className="relative z-10 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className="w-10 h-10 rounded-xl flex items-center justify-center border"
+                            style={{
+                              backgroundColor: cat.badgeBg,
+                              borderColor: `${cat.accent}55`,
+                              color: cat.accent,
+                            }}
+                          >
+                            <i className={`${cat.icon} text-xl`} />
+                          </span>
+                          <div>
+                            <span className="font-mono text-[10px] tracking-widest uppercase block" style={{ color: cat.accent }}>
+                              {cat.tag}
+                            </span>
+                            <h3 className="font-unbounded text-base sm:text-lg font-bold text-white leading-tight">
+                              {cat.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <span className="font-unbounded text-xl font-bold text-white/40">
+                          {String(cat.id).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      {/* Middle Description */}
+                      <p className="relative z-10 font-montserrat text-xs text-slate-300 leading-relaxed line-clamp-2 my-auto">
+                        {cat.subtitle}
+                      </p>
+
+                      {/* Bottom Skills Pills inside this category */}
+                      <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                        {cat.items.map((item) => (
+                          <span
+                            key={item}
+                            className="font-montserrat text-[11px] font-medium px-3 py-1 rounded-full bg-white/[0.06] text-white border border-white/15"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Carousel Controls */}
+            <div className="flex items-center justify-center gap-6 mt-6">
+              <button
+                onClick={handlePrev}
+                aria-label="Previous skill category"
+                className="w-11 h-11 rounded-full glass-pill text-white hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
+              >
+                <i className="ri-arrow-left-s-line text-2xl" />
+              </button>
+
+              <div className="flex items-center gap-2">
+                <span className="font-unbounded text-sm font-bold text-white">
+                  {String(currentIndex + 1).padStart(2, "0")}
+                </span>
+                <span className="text-slate-600 font-montserrat">/</span>
+                <span className="font-montserrat text-xs text-slate-400">
+                  {String(skillCategories.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <button
+                onClick={handleNext}
+                aria-label="Next skill category"
+                className="w-11 h-11 rounded-full glass-pill text-white hover:border-[#38BDF8] hover:bg-[#38BDF8]/20 flex items-center justify-center transition-all shadow-lg shadow-black/50 hover:scale-110"
+              >
+                <i className="ri-arrow-right-s-line text-2xl" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {skillCategories.map((cat) => (
+              <div key={cat.id} className="glass-panel !rounded-3xl p-6 flex flex-col justify-between">
+                <div className="flex items-center gap-3 mb-3">
+                  <span
+                    className="w-10 h-10 rounded-xl flex items-center justify-center border"
+                    style={{
+                      backgroundColor: cat.badgeBg,
+                      borderColor: `${cat.accent}55`,
+                      color: cat.accent,
+                    }}
+                  >
+                    <i className={`${cat.icon} text-xl`} />
+                  </span>
+                  <h3 className="font-unbounded text-base font-bold text-white">{cat.title}</h3>
+                </div>
+                <p className="font-montserrat text-xs text-slate-300 mb-4 leading-relaxed">{cat.subtitle}</p>
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                  {cat.items.map((item) => (
+                    <span
+                      key={item}
+                      className="font-montserrat text-xs px-3 py-1 rounded-full bg-white/[0.06] text-white border border-white/15"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════════════
+            PART 2: FULL LIST OF SKILLS IN ONE UNIFIED PLACE
+            ══════════════════════════════════════════════════ */}
+        <div className="glass-panel !rounded-3xl divide-y divide-white/[0.07]">
+          <div className="px-6 py-4 flex items-center justify-between">
+            <span className="font-unbounded text-xs sm:text-sm font-semibold text-white">
+              Complete Skills Overview
+            </span>
+            <span className="text-xs font-mono text-[#38BDF8]">All 6 Categories</span>
+          </div>
+
+          {skillCategories.map((cat, idx) => (
+            <div
+              key={cat.id}
+              onClick={() => setCurrentIndex(idx)}
+              className="px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-8 hover:bg-white/[0.03] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3 md:w-64 shrink-0">
+                <i className={`${cat.icon} text-lg`} style={{ color: cat.accent }} />
+                <span className="font-unbounded text-xs sm:text-sm font-semibold text-white">
+                  {cat.title}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((item) => (
+                  <span
+                    key={item}
+                    className="font-montserrat text-xs px-3.5 py-1.5 rounded-full glass-pill text-slate-200 hover:border-[#38BDF8] hover:text-white transition-all"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
