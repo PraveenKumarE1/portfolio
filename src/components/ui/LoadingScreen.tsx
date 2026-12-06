@@ -55,7 +55,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="absolute pointer-events-none w-[600px] h-[600px] rounded-full opacity-60 animate-pulse"
             style={{
               background:
-                "radial-gradient(circle, rgba(138,111,232,0.3) 0%, rgba(114,73,247,0.2) 40%, rgba(6,182,212,0.12) 65%, transparent 80%)",
+                "radial-gradient(circle, rgba(23,63,173,0.4) 0%, rgba(36,84,224,0.22) 40%, rgba(90,132,255,0.1) 65%, transparent 80%)",
               filter: "blur(60px)",
               animationDuration: "3s",
             }}
@@ -71,7 +71,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
             <span className="text-white font-bold">PRAVEEN KUMAR E</span>
             <span className="text-slate-600">·</span>
-            <span className="text-purple-400 font-semibold">PORTFOLIO OS</span>
+            <span className="text-first-light font-semibold">PORTFOLIO OS</span>
           </motion.div>
 
           {/* Futuristic Glowing Infinity Loop SVG */}
@@ -88,10 +88,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <defs>
                 {/* Linear gradient for infinity stroke */}
                 <linearGradient id="inf-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#06B6D4" />
-                  <stop offset="35%" stopColor="#3B82F6" />
-                  <stop offset="70%" stopColor="#8B5CF6" />
-                  <stop offset="100%" stopColor="#EC4899" />
+                  <stop offset="0%" stopColor="#5A84FF" />
+                  <stop offset="45%" stopColor="#2454E0" />
+                  <stop offset="100%" stopColor="#173FAD" />
                 </linearGradient>
 
                 {/* Intense Neon Glow Filter */}

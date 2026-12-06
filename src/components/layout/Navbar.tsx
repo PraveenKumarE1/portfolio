@@ -47,8 +47,8 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#020208]/90 backdrop-blur-md border-b border-white/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
-            : "bg-gradient-to-b from-[#020208] via-[#020208]/80 to-transparent"
+            ? "bg-[#050505]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(23,63,173,0.18)]"
+            : "bg-gradient-to-b from-[#050505]/95 via-[#050505]/70 to-transparent backdrop-blur-sm"
         }`}
       >
         {/* Animated Corner Blob (Target Site Signature) */}
@@ -65,9 +65,9 @@ export default function Navbar() {
             className="flex items-center gap-2 group"
           >
             <span
-              className="text-lg sm:text-xl font-bold font-unbounded text-white tracking-tight group-hover:text-[hsl(255,60%,64%)] transition-colors"
+              className="text-lg sm:text-xl font-bold font-unbounded text-white tracking-tight group-hover:text-[#5A84FF] transition-colors"
             >
-              Praveen <span className="text-[hsl(255,60%,64%)]">Kumar</span>
+              Praveen <span className="text-[#5A84FF]">Kumar</span>
             </span>
           </a>
 
@@ -82,15 +82,15 @@ export default function Navbar() {
                   onClick={(e) => goto(e, link.id)}
                   className={`text-xs font-unbounded font-medium transition-all duration-300 relative py-1 ${
                     isActive
-                      ? "text-[hsl(255,60%,64%)] drop-shadow-[0_0_12px_hsl(255,60%,64%)]"
-                      : "text-slate-300 hover:text-[hsl(255,60%,64%)] hover:drop-shadow-[0_0_10px_hsl(255,60%,64%)]"
+                      ? "text-[#5A84FF] drop-shadow-[0_0_12px_rgba(23,63,173,0.9)]"
+                      : "text-slate-300 hover:text-[#5A84FF] hover:drop-shadow-[0_0_10px_rgba(23,63,173,0.8)]"
                   }`}
                 >
                   {link.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[hsl(255,60%,64%)] rounded-full shadow-[0_0_8px_hsl(255,60%,64%)]"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#173FAD] rounded-full shadow-[0_0_10px_#2454E0]"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -104,7 +104,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => goto(e, "contact")}
-              className="hidden sm:inline-flex button-panda !py-2.5 !px-6 !text-xs !shadow-[0_4px_20px_hsla(255,60%,64%,0.4)]"
+              className="hidden sm:inline-flex button-panda !py-2.5 !px-6 !text-xs !shadow-[0_4px_22px_rgba(23,63,173,0.55)]"
             >
               <span>Let's Talk</span>
               <ArrowUpRight size={14} />
@@ -113,7 +113,7 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-200 hover:text-white hover:border-[hsl(255,60%,64%)] transition-colors"
+              className="lg:hidden w-10 h-10 rounded-xl glass-pill flex items-center justify-center text-slate-200 hover:text-white hover:border-[#173FAD] transition-colors"
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -140,7 +140,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 350, damping: 35 }}
-              className="fixed right-0 top-0 bottom-0 z-[61] w-80 bg-[#0c0c14] border-l border-white/10 p-6 flex flex-col justify-between"
+              className="fixed right-0 top-0 bottom-0 z-[61] w-80 bg-[#050505]/85 backdrop-blur-2xl border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
@@ -163,7 +163,7 @@ export default function Navbar() {
                       onClick={(e) => goto(e, link.id)}
                       className={`px-4 py-3 rounded-2xl text-xs font-unbounded transition-all ${
                         active === link.id
-                          ? "bg-[hsla(255,60%,64%,0.15)] text-[hsl(255,60%,64%)] border border-[hsla(255,60%,64%,0.3)] shadow-[0_0_15px_hsla(255,60%,64%,0.2)]"
+                          ? "bg-[#173FAD]/25 text-[#5A84FF] border border-[#173FAD]/60 shadow-[0_0_18px_rgba(23,63,173,0.35)]"
                           : "text-slate-300 hover:bg-white/5"
                       }`}
                     >

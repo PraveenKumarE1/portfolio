@@ -6,16 +6,21 @@
 
 @layer base {
   :root {
-    --hue: 255;
-    --first-color: hsl(var(--hue), 60%, 64%);
-    --first-color-alt: hsl(var(--hue), 80%, 56%);
-    --first-color-alt-2: hsl(var(--hue), 60%, 56%);
-    --first-color-light: hsl(var(--hue), 60%, 74%);
-    --title-color: hsl(240, 8%, 95%);
-    --text-color: hsl(240, 8%, 70%);
-    --text-color-light: hsl(240, 8%, 50%);
-    --body-color: hsl(240, 100%, 2%);
-    --container-color: hsl(240, 8%, 6%);
+    --hue: 224;
+    --cobalt: #173FAD;
+    --cobalt-alt: #2454E0;
+    --cobalt-light: #5A84FF;
+    --midnight: #050505;
+
+    --first-color: #173FAD;
+    --first-color-alt: #2454E0;
+    --first-color-alt-2: #173FAD;
+    --first-color-light: #5A84FF;
+    --title-color: #F4F6FB;
+    --text-color: #B4BED2;
+    --text-color-light: #7E8AA3;
+    --body-color: #050505;
+    --container-color: rgba(14, 18, 32, 0.55);
 
     --body-font: "Montserrat", sans-serif;
     --second-font: "Unbounded", sans-serif;
@@ -30,27 +35,27 @@
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--hue), 60%, 56%) hsl(240, 100%, 2%);
-    background-color: var(--body-color);
+    scrollbar-color: #173FAD #050505;
+    background-color: #050505;
   }
 
   ::-webkit-scrollbar {
     width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: hsl(240, 6%, 6%);
+    background: #050505;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--first-color-alt) 0%, var(--first-color-light) 100%);
+    background: linear-gradient(180deg, #173FAD 0%, #5A84FF 100%);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--first-color);
+    background: #2454E0;
   }
 
   body {
     font-family: var(--body-font);
-    background-color: var(--body-color);
+    background-color: #050505;
     color: var(--text-color);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -62,7 +67,7 @@
   }
 
   ::selection {
-    background: hsla(var(--hue), 60%, 64%, 0.35);
+    background: rgba(23, 63, 173, 0.45);
     color: #ffffff;
   }
 }
@@ -84,15 +89,18 @@
     }
   }
 
-  /* Target Site Signature Glowing Button */
+  /* Glassmorphic Electric Cobalt Button */
   .button-panda {
-    background-color: var(--body-color);
-    border: 3px solid var(--first-color);
-    color: var(--title-color);
+    background: linear-gradient(135deg, rgba(23, 63, 173, 0.35) 0%, rgba(5, 5, 5, 0.85) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 2px solid #173FAD;
+    color: #ffffff;
     padding: 0.9rem 2rem;
     box-shadow:
-      0 8px 32px hsla(var(--hue), 60%, 64%, 0.45),
-      inset 8px -8px 30px var(--first-color-alt-2);
+      0 8px 32px rgba(23, 63, 173, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 8px -8px 28px rgba(23, 63, 173, 0.65);
     border-radius: 4rem;
     font-family: var(--second-font);
     font-weight: 600;
@@ -105,17 +113,23 @@
   }
 
   .button-panda:hover {
+    background: linear-gradient(135deg, rgba(23, 63, 173, 0.65) 0%, rgba(23, 63, 173, 0.35) 100%);
+    border-color: #5A84FF;
     box-shadow:
-      0 12px 48px hsla(var(--hue), 60%, 64%, 0.75),
-      inset 8px -8px 30px var(--first-color-alt-2);
+      0 12px 48px rgba(23, 63, 173, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      inset 8px -8px 30px rgba(36, 84, 224, 0.8);
     transform: translateY(-2px);
     color: #ffffff;
   }
 
-  /* Secondary pill button */
+  /* Secondary Glassmorphic Pill Button */
   .button-secondary-panda {
-    background-color: var(--container-color);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     color: var(--title-color);
     padding: 0.85rem 1.75rem;
     border-radius: 4rem;
@@ -126,27 +140,53 @@
     align-items: center;
     column-gap: 0.5rem;
     transition: all 0.3s ease;
+    cursor: pointer;
   }
 
   .button-secondary-panda:hover {
-    border-color: var(--first-color);
-    color: var(--first-color);
-    box-shadow: 0 0 20px hsla(var(--hue), 60%, 64%, 0.25);
+    border-color: #173FAD;
+    background: rgba(23, 63, 173, 0.18);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(23, 63, 173, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
-  /* Card styling from target design */
+  /* Authentic Midnight-Black + Electric Cobalt Glassmorphism Surface */
+  .glass-panel,
   .panda-card {
-    background-color: var(--container-color);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(23, 63, 173, 0.085) 48%,
+      rgba(5, 5, 5, 0.72) 100%
+    );
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
     border-radius: 2.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 28px rgba(23, 63, 173, 0.12);
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .glass-panel:hover,
   .panda-card:hover {
-    border-color: hsla(var(--hue), 60%, 64%, 0.35);
-    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8), 0 0 35px -5px hsla(var(--hue), 60%, 64%, 0.15);
+    border-color: rgba(90, 132, 255, 0.48);
+    box-shadow:
+      0 20px 54px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 0 40px rgba(23, 63, 173, 0.35);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
 
@@ -158,16 +198,16 @@
     font-family: var(--body-font);
   }
 
-  /* Ambient Blurred Rotating Gradient Blob */
+  /* Ambient Blurred Rotating Gradient Blob (Electric Cobalt) */
   .blob-animate {
     background: linear-gradient(
-      180deg,
-      var(--first-color-alt) 20%,
-      var(--first-color-light) 100%
+      164deg,
+      #173FAD 20%,
+      #5A84FF 100%
     );
     border-radius: 50%;
     position: absolute;
-    filter: blur(40px);
+    filter: blur(44px);
     z-index: 0;
     animation: animateBlob 6s linear infinite;
     pointer-events: none;
@@ -175,20 +215,21 @@
 
   .blob-static {
     background: linear-gradient(
-      180deg,
-      var(--first-color) 0%,
-      var(--first-color-alt) 100%
+      178deg,
+      #173FAD 0%,
+      #2454E0 100%
     );
     border-radius: 50%;
-    filter: blur(55px);
+    filter: blur(65px);
     position: absolute;
     z-index: 0;
     pointer-events: none;
   }
 
-  /* Target site text mask gradient */
+  /* Text mask gradient in Electric Cobalt */
+  .text-gradient-cobalt,
   .text-gradient-purple {
-    background: linear-gradient(135deg, hsl(var(--hue), 60%, 74%) 0%, hsl(var(--hue), 80%, 56%) 100%);
+    background: linear-gradient(135deg, #7FA3FF 0%, #2454E0 60%, #173FAD 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -201,23 +242,4 @@
   100% {
     transform: rotate(360deg);
   }
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: scroll 24s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }

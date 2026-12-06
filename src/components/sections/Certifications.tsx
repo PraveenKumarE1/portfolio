@@ -108,8 +108,8 @@ export default function Certifications() {
   return (
     <section id="certifications" className="relative py-24 bg-void overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-first/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-32 w-96 h-96 bg-first-alt/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#173FAD]/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -left-32 w-96 h-96 bg-[#2454E0]/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -117,18 +117,18 @@ export default function Certifications() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 text-left">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-xs font-unbounded text-first tracking-widest uppercase block">
+              <span className="text-xs font-unbounded text-first-light tracking-widest uppercase block">
                 // 05 · ACCREDITATIONS
               </span>
               <span className="text-slate-600">|</span>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat bg-first/15 border border-first/30 text-first font-medium">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-montserrat glass-pill bg-[#173FAD]/20 border-[#173FAD]/50 text-first-light font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 <span>Verified Credentials</span>
               </span>
             </div>
 
             <h2 className="font-unbounded text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.2]">
-              Verified <span className="text-first">Credentials</span>
+              Verified <span className="text-first-light">Credentials</span>
               <br />
               &amp; Achievements
             </h2>
@@ -140,7 +140,7 @@ export default function Certifications() {
             </p>
 
             {/* View Mode Switcher */}
-            <div className="flex items-center gap-2 bg-container p-1 rounded-full border border-white/10">
+            <div className="flex items-center gap-2 glass-pill p-1 rounded-full">
               <button
                 onClick={() => setViewMode("3d")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-montserrat transition-all ${
@@ -287,20 +287,20 @@ export default function Certifications() {
                       onClick={() => {
                         if (isCurrent) setActiveCert(cert);
                       }}
-                      className={`relative w-full h-full bg-container rounded-[2.5rem] p-7 border overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                      className={`relative w-full h-full glass-panel rounded-[2.5rem] p-7 overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                         isCurrent 
-                          ? "border-first/70 shadow-2xl shadow-first/30 ring-1 ring-first/40 cursor-pointer" 
+                          ? "!border-[#173FAD] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_40px_rgba(23,63,173,0.45)] ring-1 ring-[#5A84FF]/40 cursor-pointer" 
                           : "border-white/[0.08] hover:border-white/20 filter brightness-90 hover:brightness-100"
                       }`}
                     >
                       {/* Glowing Corner Blob */}
                       <div 
-                        className="absolute -right-20 -bottom-20 w-44 h-44 rounded-full bg-first/25 blur-[45px] pointer-events-none" 
+                        className="absolute -right-20 -bottom-20 w-44 h-44 rounded-full bg-[#173FAD]/35 blur-[45px] pointer-events-none" 
                       />
 
                       {/* Top Badge & Verified Stars */}
                       <div className="relative z-10 mb-3 flex items-center justify-between">
-                        <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-first/15 text-first border border-first/30">
+                        <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#173FAD]/25 text-first-light border border-[#173FAD]/50">
                           {cert.badge}
                         </span>
                         
@@ -341,7 +341,7 @@ export default function Certifications() {
                             {cert.title}
                           </h3>
 
-                          <p className="font-montserrat text-xs text-first font-medium mb-1">
+                          <p className="font-montserrat text-xs text-first-light font-medium mb-1">
                             {cert.issuer}
                           </p>
 
@@ -444,10 +444,10 @@ export default function Certifications() {
               <article
                 key={cert.id}
                 onClick={() => setActiveCert(cert)}
-                className="relative bg-container rounded-[2.5rem] p-7 border border-white/[0.06] overflow-hidden group hover:border-first/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                className="glass-panel p-7 flex flex-col justify-between cursor-pointer group"
               >
                 <div className="relative z-10 mb-4 flex items-center justify-between">
-                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-first/15 text-first border border-first/30">
+                  <span className="font-montserrat text-[11px] font-semibold px-3 py-1 rounded-full bg-[#173FAD]/25 text-first-light border border-[#173FAD]/50">
                     {cert.badge}
                   </span>
                   
@@ -486,7 +486,7 @@ export default function Certifications() {
                       {cert.title}
                     </h3>
 
-                    <p className="font-montserrat text-xs text-first font-medium mb-1">
+                    <p className="font-montserrat text-xs text-first-light font-medium mb-1">
                       {cert.issuer}
                     </p>
 
@@ -548,9 +548,9 @@ export default function Certifications() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 20 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-container rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left border border-first/40"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-panel rounded-[2.5rem] p-6 sm:p-8 shadow-2xl text-left !border-[#173FAD]/70"
               style={{
-                boxShadow: "0 0 60px rgba(138, 111, 232, 0.25)",
+                boxShadow: "0 0 65px rgba(23, 63, 173, 0.45)",
               }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -564,7 +564,7 @@ export default function Certifications() {
 
               <div className="mb-6 pr-10">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-first/15 border border-first/30 text-first font-semibold">
+                  <span className="font-montserrat text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-[#173FAD]/25 border border-[#173FAD]/50 text-first-light font-semibold">
                     {activeCert.badge}
                   </span>
                   <span className="font-montserrat text-xs text-slate-400">{activeCert.date}</span>
@@ -572,7 +572,7 @@ export default function Certifications() {
                 <h3 className="font-unbounded text-2xl sm:text-3xl font-bold text-white">
                   {activeCert.title}
                 </h3>
-                <p className="font-montserrat text-sm text-first font-medium mt-1">
+                <p className="font-montserrat text-sm text-first-light font-medium mt-1">
                   {activeCert.issuer}
                 </p>
               </div>

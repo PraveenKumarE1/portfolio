@@ -1,0 +1,144 @@
+{
+  "name": "GitHub ↔ Portfolio Live Sync (PraveenKumarE1)",
+  "nodes": [
+    {
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "value": "PraveenKumarE1",
+          "mode": "name"
+        },
+        "events": ["push", "repository", "star"]
+      },
+      "id": "github-trigger-1",
+      "name": "GitHub Push & Repo Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [220, 180]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "github-portfolio-sync",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "webhook-trigger-2",
+      "name": "Portfolio Webhook Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 380],
+      "webhookId": "github-portfolio-sync"
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/users/PraveenKumarE1/repos?sort=updated&per_page=100",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-portfolio-sync"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-github-repos-3",
+      "name": "Fetch GitHub Repositories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 280]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawItems = $input.all().map(i => i.json);\nconst repos = Array.isArray(rawItems[0]) ? rawItems[0] : rawItems;\nconst featuredSlugs = [\n  'driver-drowsiness-detection-',\n  'Rentina-care-',\n  'chatbot_',\n  'nexus-ai',\n  'campus-ai'\n];\n\nconst featuredRepos = featuredSlugs\n  .map(slug => repos.find(r => r.name === slug))\n  .filter(Boolean)\n  .map(r => ({\n    name: r.name,\n    html_url: r.html_url,\n    description: r.description,\n    language: r.language,\n    stargazers_count: r.stargazers_count || 0,\n    forks_count: r.forks_count || 0,\n    pushed_at: r.pushed_at,\n    updated_at: r.updated_at\n  }));\n\nreturn [{\n  json: {\n    source: 'n8n-github-workflow',\n    username: 'PraveenKumarE1',\n    repoCount: repos.length,\n    syncedAt: new Date().toISOString(),\n    featuredRepos\n  }\n}];"
+      },
+      "id": "transform-portfolio-4",
+      "name": "Format Top 5 Projects JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 280]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-webhook-5",
+      "name": "Respond to Portfolio",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 380]
+    }
+  ],
+  "connections": {
+    "GitHub Push & Repo Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch GitHub Repositories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Portfolio Webhook Request": {
+      "main": [
+        [
+          {
+            "node": "Fetch GitHub Repositories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch GitHub Repositories": {
+      "main": [
+        [
+          {
+            "node": "Format Top 5 Projects JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Top 5 Projects JSON": {
+      "main": [
+        [
+          {
+            "node": "Respond to Portfolio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

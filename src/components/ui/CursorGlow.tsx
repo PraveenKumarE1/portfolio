@@ -61,10 +61,10 @@ export default function CursorGlow() {
         width: hovered ? "65px" : "44px",
         height: hovered ? "65px" : "44px",
         borderRadius: "50%",
-        backgroundColor: "hsl(255, 60%, 74%)",
+        backgroundColor: "#5A84FF",
         boxShadow: hovered
-          ? "0 0 35px hsl(255, 60%, 64%)"
-          : "0 0 24px hsl(255, 60%, 64%)",
+          ? "0 0 38px #173FAD"
+          : "0 0 24px #173FAD",
         mixBlendMode: "difference",
       }}
     />
