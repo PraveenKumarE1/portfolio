@@ -16,10 +16,34 @@ export default function Experience() {
       role: personal.degree,
       org: `${personal.college} · Autonomous Institution`,
       year: "2024 – 2028",
-      desc: "Comprehensive coursework in Artificial Intelligence, Deep Learning, Machine Learning, Computer Vision, Relational Databases, and Advanced Data Structures (CGPA: 7.42 / 10.0).",
+      desc: "Comprehensive coursework in Artificial Intelligence, Deep Learning, Machine Learning, Computer Vision, Relational Databases, and Data Structures (CGPA: 7.42 / 10.0).",
       type: "Degree",
     },
-    ...experience.filter((e) => e.type === "Achievement" || e.type === "Academic Course"),
+    {
+      id: "edu-claude",
+      role: "Claude 101 Certification",
+      org: "Anthropic",
+      year: "2026",
+      desc: "Completed official Anthropic Claude 101 certification covering effective prompting, AI workflows, and LLM foundations.",
+      type: "Certification",
+    },
+    ...experience.filter((e) => e.type === "Achievement"),
+    {
+      id: "edu-python",
+      role: "Python Programming Certification",
+      org: "GUVI | HCL · Google for Education Partner",
+      year: "Sept 10, 2025",
+      desc: "Awarded Certificate of Completion for Python Programming (Certificate ID: c27f17408e13c88575).",
+      type: "Certification",
+    },
+    {
+      id: "edu-nptel",
+      role: "Enhancing Soft Skills and Personality (Elite 62%)",
+      org: "IIT Kanpur via SWAYAM / NPTEL (8-Week Course)",
+      year: "Feb – Apr 2025",
+      desc: "Completed 8-week NPTEL Elite certification course from IIT Kanpur (Roll No: NPTEL25HS87S1045100627).",
+      type: "NPTEL Elite",
+    },
   ];
 
   return (
