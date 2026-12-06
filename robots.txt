@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://praveenkumare1.github.io/portfolio/sitemap.xml
