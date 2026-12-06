@@ -238,10 +238,6 @@ export default function Projects() {
           </div>
           
           <div className="flex flex-col items-start md:items-end gap-3">
-            <p className="font-montserrat text-sm text-slate-400 max-w-md md:text-right">
-              5 flagship AI &amp; full-stack builds curated from {liveRepoCount}+ GitHub repos · Connected with n8n automation.
-            </p>
-
             {/* View Mode & n8n Config Switcher */}
             <div className="flex flex-wrap items-center gap-2.5">
               <button
@@ -511,22 +507,6 @@ export default function Projects() {
                 >
                   <i className="ri-arrow-right-s-line text-2xl" />
                 </button>
-              </div>
-
-              {/* Autoplay status bar & pause toggle */}
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setIsPaused(!isPaused)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill hover:border-[#1B2A59] text-[11px] font-montserrat text-slate-300 hover:text-white transition-all"
-                  title={isPaused ? "Resume autoplay" : "Pause autoplay"}
-                >
-                  <i className={isPaused ? "ri-play-fill text-first-light" : "ri-pause-fill text-first-light"} />
-                  <span>{isPaused ? "Paused" : "Auto-rotating (2.8s)"}</span>
-                </button>
-                <span className="text-slate-600 text-xs">·</span>
-                <span className="text-slate-500 font-montserrat text-[11px]">
-                  Continuous · Touch &amp; Mouse Reactive
-                </span>
               </div>
             </div>
           </div>

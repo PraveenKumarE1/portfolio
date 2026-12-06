@@ -135,10 +135,6 @@ export default function Certifications() {
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-3">
-            <p className="font-montserrat text-sm text-slate-400 max-w-md md:text-right">
-              Official academic honors, hackathon awards, and technical certifications. Rotate left &amp; right.
-            </p>
-
             {/* View Mode Switcher */}
             <div className="flex items-center gap-2 glass-pill p-1 rounded-full">
               <button
@@ -421,24 +417,10 @@ export default function Certifications() {
                 <button
                   onClick={handleNext}
                   aria-label="Next certificate"
-                  className="w-12 h-12 rounded-full bg-container border border-white/15 text-white hover:border-first hover:bg-first/20 flex items-center justify-center transition-all shadow-lg shadow-black/40 hover:scale-110"
+                  className="w-12 h-12 rounded-full glass-pill text-white hover:border-[#3A548C] hover:bg-[#1B2A59]/35 flex items-center justify-center transition-all shadow-lg shadow-black/40 hover:scale-110"
                 >
                   <i className="ri-arrow-right-s-line text-2xl" />
                 </button>
-              </div>
-
-              {/* Autoplay status bar & pause toggle */}
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setIsPaused(!isPaused)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:border-first/40 text-[11px] font-montserrat text-slate-400 hover:text-white transition-all"
-                  title={isPaused ? "Resume autoplay" : "Pause autoplay"}
-                >
-                  <i className={isPaused ? "ri-play-fill text-first" : "ri-pause-fill text-first"} />
-                  <span>{isPaused ? "Paused" : "Auto-rotating (2.8s)"}</span>
-                </button>
-                <span className="text-slate-600 text-xs">·</span>
-                <span className="text-slate-500 font-montserrat text-[11px]">Continuous · Touch &amp; Mouse Reactive</span>
               </div>
             </div>
           </div>
