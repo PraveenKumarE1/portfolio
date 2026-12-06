@@ -65,7 +65,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative pt-20 pb-12 bg-[#06070B] overflow-hidden">
+    <section id="contact" className="relative pt-20 pb-12 bg-transparent overflow-hidden">
       {/* Figma Pic Cyan & Violet ambient glow */}
       <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[#38BDF8]/15 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-8 right-1/4 w-80 h-80 bg-[#7C3AED]/15 rounded-full blur-[130px] pointer-events-none" />

@@ -164,7 +164,7 @@ export default function Skills() {
   const orbitRadius = 110;
 
   return (
-    <section id="skills" className="relative py-20 bg-[#06070B] overflow-hidden">
+    <section id="skills" className="relative py-20 bg-transparent overflow-hidden">
       {/* Dynamic Figma-Pic Ambient Radial Glow */}
       <div
         className="absolute -top-20 right-0 w-[520px] h-[520px] rounded-full pointer-events-none transition-all duration-700"

@@ -189,7 +189,7 @@ export default function Projects() {
   }, [handlePrev, handleNext, selectedProject, showN8nModal]);
 
   return (
-    <section id="projects" className="relative py-24 bg-void overflow-hidden">
+    <section id="projects" className="relative py-24 bg-transparent overflow-hidden">
       {/* Background ambient electric cobalt lighting for glassmorphism refraction */}
       <div className="absolute top-1/4 left-1/4 w-[520px] h-[520px] bg-[#0891B2]/25 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[520px] h-[520px] bg-[#7C3AED]/15 blur-[160px] rounded-full pointer-events-none" />

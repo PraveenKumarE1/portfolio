@@ -33,7 +33,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: str
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 overflow-hidden bg-void">
+    <section id="about" className="relative py-24 overflow-hidden bg-transparent">
       {/* Background radial glow */}
       <div className="absolute top-1/3 -left-32 w-96 h-96 bg-[#0891B2]/25 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-96 h-96 bg-[#7C3AED]/15 rounded-full blur-[140px] pointer-events-none" />

@@ -48,7 +48,7 @@ export default function Experience() {
   const itemsToRender = activeTab === "experience" ? workExperience : educationMilestones;
 
   return (
-    <section id="experience" className="relative py-20 bg-[#06070B] overflow-hidden">
+    <section id="experience" className="relative py-20 bg-transparent overflow-hidden">
       {/* Figma Pic Cyan + Violet ambient glow */}
       <div className="absolute top-1/3 -left-32 w-80 h-80 bg-[#38BDF8]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -right-32 w-80 h-80 bg-[#7C3AED]/15 rounded-full blur-[140px] pointer-events-none" />

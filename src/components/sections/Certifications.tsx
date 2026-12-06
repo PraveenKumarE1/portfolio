@@ -8,6 +8,7 @@ export default function Certifications() {
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [activeCert, setActiveCert] = useState<(typeof certifications)[0] | null>(null);
   const [activeFilter, setActiveFilter] = useState<"all" | "hackathon" | "technical">("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"3d" | "grid">("3d");
   const [isPaused, setIsPaused] = useState(false);
@@ -20,22 +21,31 @@ export default function Certifications() {
   };
 
   const filteredCerts = certifications.filter((cert) => {
-    if (activeFilter === "hackathon") {
-      return (
-        cert.title.toLowerCase().includes("hackathon") ||
-        cert.badge.toLowerCase().includes("hack") ||
-        cert.badge.toLowerCase().includes("participation")
-      );
-    }
-    if (activeFilter === "technical") {
-      return !cert.title.toLowerCase().includes("hackathon") && !cert.badge.toLowerCase().includes("participation");
-    }
-    return true;
+    const matchesCategory =
+      activeFilter === "hackathon"
+        ? cert.title.toLowerCase().includes("hackathon") ||
+          cert.badge.toLowerCase().includes("hack") ||
+          cert.badge.toLowerCase().includes("participation")
+        : activeFilter === "technical"
+        ? !cert.title.toLowerCase().includes("hackathon") &&
+          !cert.badge.toLowerCase().includes("participation")
+        : true;
+
+    const q = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      cert.title.toLowerCase().includes(q) ||
+      cert.issuer.toLowerCase().includes(q) ||
+      cert.badge.toLowerCase().includes(q) ||
+      cert.date.toLowerCase().includes(q) ||
+      cert.code.toLowerCase().includes(q);
+
+    return matchesCategory && matchesQuery;
   });
 
   useEffect(() => {
     setCurrentIndex(0);
-  }, [activeFilter]);
+  }, [activeFilter, searchQuery]);
 
   const handlePrev = useCallback(() => {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : filteredCerts.length - 1));
@@ -64,6 +74,9 @@ export default function Certifications() {
   }, [handlePrev, handleNext, activeCert]);
 
   const activeItem = filteredCerts[currentIndex] || filteredCerts[0];
+  const totalCount = filteredCerts.length;
+  const prevIndex = totalCount > 1 ? (currentIndex - 1 + totalCount) % totalCount : 0;
+  const nextIndex = totalCount > 1 ? (currentIndex + 1) % totalCount : 0;
 
   const hackathonCount = certifications.filter(
     (c) =>
@@ -73,14 +86,13 @@ export default function Certifications() {
 
   const technicalCount = certifications.length - hackathonCount;
 
-  // Ordered sequence starting from active card (Askja active + Katla/Hekla peeking grayscale cards)
-  const orderedCards = filteredCerts.map((_, offset) => {
-    const idx = (currentIndex + offset) % filteredCerts.length;
-    return { cert: filteredCerts[idx], idx, offset };
-  });
+  const getCardYear = (dateStr: string) => {
+    const match = dateStr.match(/\d{4}/);
+    return match ? match[0] : "Verified";
+  };
 
   return (
-    <section id="certifications" className="relative py-24 bg-[#06070B] overflow-hidden">
+    <section id="certifications" className="relative py-24 bg-transparent overflow-hidden">
       {/* Ambient Cyan & Violet glow */}
       <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#0891B2]/20 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 -left-32 w-96 h-96 bg-[#7C3AED]/15 rounded-full blur-[140px] pointer-events-none" />
@@ -130,8 +142,8 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Filter Navigation Tabs (shown prominently on Grid View; subtle mobile pills on Showcase) */}
-        <div className={`flex-wrap gap-2.5 mb-8 ${viewMode === "grid" ? "flex" : "flex lg:hidden"}`}>
+        {/* Filter Navigation Tabs (shown on Grid View & Mobile) */}
+        <div className={`flex-wrap gap-2.5 mb-8 ${viewMode === "grid" ? "flex" : "flex md:hidden"}`}>
           {(
             [
               {
@@ -176,293 +188,266 @@ export default function Certifications() {
         </div>
 
         {/* ════════════════════════════════════════════════════════════════════════
-            MODE 1: VOLCANOS EDITORIAL DARK SHOWCASE SLIDER (pin.it/5hn9fAc8x)
-            - Moody fading atmospheric background from active credential
-            - Top-right vertical editorial filter stack with active white hairline
-            - Left column: Bold display title, horizontal hairline + summary, bottom KPI counters
-            - Right track: Vibrant active ATM-size card + grayscale peeking cards
-            - Bottom track bar: Flat white dash indicators + minimal VIEW ALL trigger
-            - Double-click anywhere on showcase to Pause / Resume auto-rotation
+            MODE 1: CINEMATIC 3-CARD PEEK SPOTLIGHT SLIDER (pin.it/290uSjAi2)
+            - Atmospheric full-bleed dark backdrop matching active credential
+            - Top editorial header strip: Left category nav | Center title | Right white pill actions
+            - Center spotlight ATM-size card (430x272) + Left/Right peeking cards
+            - Centered title inside each card, bottom-left track label, bottom-right white pill badge
+            - Centered floating white search pill at bottom + Double-click Pause/Resume
             ════════════════════════════════════════════════════════════════════════ */}
-        {viewMode === "3d" && activeItem ? (
+        {viewMode === "3d" ? (
           <div
             onDoubleClick={(e) => {
               e.stopPropagation();
               setIsPaused((prev) => !prev);
             }}
-            className="relative rounded-[2rem] border border-white/10 bg-[#05060A] p-6 sm:p-10 lg:p-12 overflow-hidden select-none shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+            className="relative rounded-[2rem] border border-white/15 bg-[#06080E] px-5 sm:px-8 lg:px-10 pt-6 pb-9 overflow-hidden select-none shadow-[0_32px_95px_rgba(0,0,0,0.88)]"
           >
-            {/* Atmospheric Dark Fade Backdrop from Active Credential */}
+            {/* Atmospheric Dark Full-Bleed Scrim Background keyed to active certificate */}
             <AnimatePresence mode="wait">
-              {activeItem.image && (
+              {activeItem?.image && (
                 <motion.div
-                  key={`bg-${activeItem.id}`}
+                  key={`backdrop-${activeItem.id}`}
                   initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.24 }}
+                  animate={{ opacity: 0.34 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="absolute inset-y-0 left-0 w-full lg:w-[62%] pointer-events-none"
+                  transition={{ duration: 0.55 }}
+                  className="absolute inset-0 pointer-events-none"
                 >
                   <img
                     src={activeItem.image}
                     alt=""
                     aria-hidden="true"
-                    className="w-full h-full object-cover object-center blur-[2px] saturate-50 scale-105"
+                    className="w-full h-full object-cover object-center blur-[3px] saturate-75 scale-105"
                   />
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(90deg, rgba(5,6,10,0.45) 0%, rgba(5,6,10,0.88) 65%, rgba(5,6,10,1) 100%), linear-gradient(180deg, rgba(5,6,10,0.75) 0%, rgba(5,6,10,0.35) 50%, rgba(5,6,10,0.96) 100%)",
+                        "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(6,8,14,0.35) 0%, rgba(6,8,14,0.88) 72%, rgba(6,8,14,0.98) 100%)",
                     }}
                   />
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Top-Right Vertical Editorial Navigation List (Desktop) */}
-            <div className="hidden lg:flex justify-end mb-6 relative z-20">
-              <nav aria-label="Credential categories" className="flex flex-col items-start gap-2 text-xs font-montserrat">
+            {/* Minimal Showcase Header Bar matching pin.it/290uSjAi2 */}
+            <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 mb-8">
+              {/* Left Category Links */}
+              <div className="hidden md:flex items-center gap-6 text-xs font-montserrat">
                 {(
                   [
-                    { key: "all" as const, label: "All Credentials" },
-                    { key: "hackathon" as const, label: "Hackathons & Events" },
-                    { key: "technical" as const, label: "Courses & Training" },
+                    { key: "all" as const, label: "All" },
+                    { key: "hackathon" as const, label: "Hackathons" },
+                    { key: "technical" as const, label: "Courses" },
                   ] as const
-                ).map((item) => {
-                  const isActive = activeFilter === item.key;
-                  return (
-                    <button
-                      key={item.key}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveFilter(item.key);
-                      }}
-                      className={`group flex items-center gap-4 transition-colors duration-300 ${
-                        isActive ? "text-white font-semibold" : "text-slate-500 hover:text-slate-300"
-                      }`}
-                    >
-                      <span
-                        className={`block h-[1px] transition-all duration-300 ${
-                          isActive ? "w-14 bg-white" : "w-14 bg-transparent group-hover:bg-white/25"
-                        }`}
-                      />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            {/* Main Two-Column Showcase Stage */}
-            <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-10 lg:gap-10">
-              {/* Left Editorial Summary + Bottom KPI Metrics */}
-              <div className="w-full lg:w-[39%] flex flex-col justify-between text-left min-h-[272px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeItem.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                ).map((cat) => (
+                  <button
+                    key={cat.key}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveFilter(cat.key);
+                    }}
+                    className={`transition-colors cursor-pointer ${
+                      activeFilter === cat.key
+                        ? "text-white font-semibold underline decoration-[#38BDF8] underline-offset-8"
+                        : "text-slate-300/80 hover:text-white"
+                    }`}
                   >
-                    <h3 className="font-unbounded text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-white tracking-tight leading-[1.18] mb-5">
-                      {activeItem.title}
-                    </h3>
-
-                    <div className="flex items-start gap-4 mb-6">
-                      <span className="mt-2.5 w-6 h-[1px] bg-white/45 shrink-0" />
-                      <div className="space-y-2.5">
-                        <p className="font-montserrat text-xs sm:text-[13px] leading-relaxed text-slate-300">
-                          Issued by <span className="text-white font-medium">{activeItem.issuer}</span> in{" "}
-                          <span className="text-[#38BDF8]">{activeItem.date}</span>. Verified under credential track{" "}
-                          <span className="font-mono text-slate-200">{activeItem.code}</span>.
-                        </p>
-
-                        <div className="flex flex-wrap items-center gap-3 pt-1">
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveCert(activeItem);
-                            }}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#38BDF8] hover:text-white transition-colors"
-                          >
-                            <span>Inspect Certificate</span>
-                            <i className="ri-arrow-right-up-line text-sm" />
-                          </button>
-
-                          <span className="text-slate-700">·</span>
-
-                          <button
-                            onClick={(e) => handleCopy(activeItem.id, activeItem.code, e)}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.15em] text-slate-400 hover:text-white transition-colors"
-                          >
-                            {copiedId === activeItem.id ? (
-                              <>
-                                <i className="ri-check-line text-emerald-400" />
-                                <span className="text-emerald-400">Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <i className="ri-file-copy-line" />
-                                <span>Copy ID</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Bottom-Left Editorial Metrics */}
-                <div className="flex items-end gap-10 pt-4 border-t border-white/[0.06] lg:border-t-0">
-                  <div>
-                    <div className="font-montserrat font-light text-3xl sm:text-4xl text-white tracking-tight leading-none mb-1.5">
-                      {String(certifications.length).padStart(2, "0")}
-                    </div>
-                    <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400">
-                      Total Credentials
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-montserrat font-light text-3xl sm:text-4xl text-white tracking-tight leading-none mb-1.5">
-                      {String(hackathonCount).padStart(2, "0")}
-                    </div>
-                    <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400">
-                      Hackathons &amp; Events
-                    </div>
-                  </div>
-                </div>
+                    {cat.label}
+                  </button>
+                ))}
               </div>
 
-              {/* Right Horizontal Track: Vivid Active ATM-Sized Card + Grayscale Peeking Cards */}
-              <div className="w-full lg:w-[61%] flex flex-col">
-                <div className="relative overflow-hidden py-1 -mr-4 sm:-mr-6 lg:-mr-12 pr-4">
-                  <div className="flex items-center gap-5 transition-transform duration-500">
-                    {orderedCards.map(({ cert, idx, offset }) => {
-                      const isActive = offset === 0;
-                      const yearMatch = cert.date.match(/\d{4}/);
-                      const cardMetric = yearMatch ? yearMatch[0] : String(idx + 1).padStart(2, "0");
+              {/* Center Editorial Wordmark */}
+              <div className="mx-auto md:mx-0 text-center">
+                <span className="font-unbounded text-sm sm:text-base tracking-[0.22em] uppercase text-white/95 font-semibold">
+                  CERTIFICATIONS
+                </span>
+              </div>
 
-                      return (
-                        <motion.div
-                          key={cert.id}
-                          layout
-                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (isActive) {
-                              setActiveCert(cert);
-                            } else {
-                              setCurrentIndex(idx);
-                            }
-                          }}
-                          className={`relative shrink-0 atm-size-card rounded-sm overflow-hidden cursor-pointer transition-all duration-500 ${
-                            isActive
-                              ? "w-[310px] sm:w-[370px] xl:w-[430px] h-[196px] sm:h-[234px] xl:h-[272px] atm-size-card-active ring-1 ring-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                              : "w-[280px] sm:w-[340px] xl:w-[390px] h-[177px] sm:h-[215px] xl:h-[246px] grayscale brightness-[0.42] opacity-55 hover:opacity-85 hover:brightness-75 border border-white/10"
-                          }`}
-                        >
-                          {cert.image ? (
-                            <img
-                              src={cert.image}
-                              alt={cert.title}
-                              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                            />
-                          ) : null}
-
-                          {/* Directional Scrim for Crisp Typography Over Photo */}
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background: isActive
-                                ? "linear-gradient(125deg, rgba(5,6,10,0.82) 0%, rgba(5,6,10,0.42) 52%, rgba(5,6,10,0.18) 100%)"
-                                : "linear-gradient(135deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.6) 100%)",
-                            }}
-                          />
-
-                          {/* Card Overlay Content (Askja / Katla / Hekla Typographic Hierarchy) */}
-                          <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-left">
-                            <div>
-                              <h4
-                                className={`font-unbounded text-base sm:text-lg font-semibold leading-snug line-clamp-2 mb-3 ${
-                                  isActive ? "text-white" : "text-slate-300"
-                                }`}
-                              >
-                                {cert.issuer}
-                              </h4>
-                              <span
-                                className={`block w-4 h-[1px] ${
-                                  isActive ? "bg-white/80" : "bg-white/30"
-                                }`}
-                              />
-                            </div>
-
-                            <div>
-                              <div
-                                className={`font-montserrat font-light text-2xl sm:text-3xl leading-none mb-1.5 ${
-                                  isActive ? "text-white" : "text-slate-300"
-                                }`}
-                              >
-                                {cardMetric}
-                              </div>
-                              <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-300">
-                                <span className={isActive ? "text-[#38BDF8]" : "text-slate-400"}>▲</span>
-                                <span className="truncate max-w-[200px]">{cert.badge}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Bottom Track Controls: Segmented White Progress Dashes + Minimal VIEW ALL */}
-                <div className="mt-7 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {filteredCerts.map((cert, idx) => {
-                      const isActive = idx === currentIndex;
-                      return (
-                        <button
-                          key={cert.id}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setCurrentIndex(idx);
-                          }}
-                          aria-label={`Select credential ${idx + 1}: ${cert.title}`}
-                          className={`h-[2px] transition-all duration-300 ${
-                            isActive
-                              ? "w-8 bg-white shadow-[0_0_8px_rgba(255,255,255,0.65)]"
-                              : "w-6 bg-white/20 hover:bg-white/45"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-
+              {/* Right Frosted White Utility Pill (Matching top-right pill in pin.it/290uSjAi2) */}
+              <div className="flex items-center gap-2 ml-auto md:ml-0">
+                <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#090B10] shadow-lg">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsPaused((prev) => !prev);
+                    }}
+                    title={isPaused ? "Resume Auto-Slide" : "Pause Auto-Slide"}
+                    className="w-7 h-7 rounded-full hover:bg-black/10 flex items-center justify-center transition-colors"
+                  >
+                    <i className={`${isPaused ? "ri-play-fill" : "ri-pause-fill"} text-sm`} />
+                  </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       setViewMode("grid");
                     }}
-                    className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300 hover:text-white transition-colors"
+                    title="Switch to Grid View"
+                    className="w-7 h-7 rounded-full hover:bg-black/10 flex items-center justify-center transition-colors"
                   >
-                    <span className="w-6 h-[1px] bg-white/40" />
-                    <span>VIEW ALL</span>
+                    <i className="ri-grid-fill text-sm" />
                   </button>
                 </div>
               </div>
             </div>
 
-            {isPaused && (
-              <div className="relative z-20 flex justify-center mt-6">
-                <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
-                  Paused · Double-click showcase to continue
-                </span>
+            {/* 3-Card Cinematic Horizontal Peek Carousel */}
+            {activeItem ? (
+              <div className="relative z-10 h-[285px] sm:h-[300px] flex items-center justify-center overflow-hidden">
+                {[
+                  ...(totalCount > 2 ? [{ cert: filteredCerts[prevIndex], slot: -1, idx: prevIndex }] : []),
+                  { cert: activeItem, slot: 0, idx: currentIndex },
+                  ...(totalCount > 1 ? [{ cert: filteredCerts[nextIndex], slot: 1, idx: nextIndex }] : []),
+                ].map(({ cert, slot, idx }) => {
+                  const isCenter = slot === 0;
+                  const xShift = slot * 465;
+
+                  return (
+                    <motion.article
+                      key={`${cert.id}-${slot}`}
+                      initial={false}
+                      animate={{
+                        x: xShift,
+                        scale: isCenter ? 1 : 0.88,
+                        opacity: isCenter ? 1 : 0.72,
+                      }}
+                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isCenter) {
+                          setActiveCert(cert);
+                        } else {
+                          setCurrentIndex(idx);
+                        }
+                      }}
+                      className={`absolute w-[310px] sm:w-[430px] h-[220px] sm:h-[272px] atm-size-card rounded-2xl overflow-hidden cursor-pointer ${
+                        isCenter
+                          ? "z-20 atm-size-card-active ring-1 ring-white/30"
+                          : "z-10 hidden md:block hover:opacity-90 border border-white/15"
+                      }`}
+                    >
+                      {cert.image ? (
+                        <img
+                          src={cert.image}
+                          alt={cert.title}
+                          className={`w-full h-full object-cover object-center transition-transform duration-700 ${
+                            isCenter ? "hover:scale-105" : ""
+                          }`}
+                        />
+                      ) : null}
+
+                      {/* Cinematic Depth Scrim */}
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background: isCenter
+                            ? "linear-gradient(180deg, rgba(6,8,14,0.28) 0%, rgba(6,8,14,0.48) 50%, rgba(6,8,14,0.88) 100%)"
+                            : "linear-gradient(180deg, rgba(6,8,14,0.45) 0%, rgba(6,8,14,0.68) 55%, rgba(6,8,14,0.92) 100%)",
+                        }}
+                      />
+
+                      {/* Centered Editorial Title Overlay (Matching "THE ODYSSEY") */}
+                      <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center pointer-events-none px-2">
+                        <h3 className="font-unbounded font-bold uppercase tracking-wider text-base sm:text-xl text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)] line-clamp-2">
+                          {cert.title}
+                        </h3>
+                      </div>
+
+                      {/* Bottom Metadata Strip + Crisp White Pill Badge (Matching "☆ 9.3/10") */}
+                      <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3 text-left">
+                        <div className="min-w-0">
+                          <p className="font-montserrat text-xs sm:text-sm font-semibold text-white truncate">
+                            {cert.issuer}
+                          </p>
+                          <p className="font-mono text-[10px] text-slate-300/90 truncate">
+                            {cert.badge} · {cert.date}
+                          </p>
+                        </div>
+
+                        <span className="shrink-0 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-[#090B10] font-mono text-[11px] font-bold shadow-lg">
+                          <i className="ri-star-line text-xs" />
+                          <span>{getCardYear(cert.date)}</span>
+                        </span>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="relative z-10 h-[240px] flex flex-col items-center justify-center gap-3 text-center">
+                <p className="text-sm font-montserrat text-slate-300">
+                  No credentials match "{searchQuery}"
+                </p>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSearchQuery("");
+                    setActiveFilter("all");
+                  }}
+                  className="px-4 py-1.5 rounded-full bg-white text-[#090B10] text-xs font-mono font-semibold"
+                >
+                  Reset Filter
+                </button>
               </div>
             )}
+
+            {/* Centered Floating White Search Pill Bar Below Cards (Matching pin.it/290uSjAi2) */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              onDoubleClick={(e) => e.stopPropagation()}
+              className="relative z-20 max-w-xl mx-auto mt-6"
+            >
+              <div className="flex items-center gap-3 px-4 py-2.5 rounded-full bg-white text-[#090B10] shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+                <i className="ri-search-line text-slate-500 text-base shrink-0" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Certifications, Hackathons, Issuers, IDs..."
+                  className="w-full bg-transparent text-xs sm:text-sm font-montserrat text-[#090B10] placeholder-slate-500 focus:outline-none"
+                />
+                {searchQuery ? (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="text-slate-500 hover:text-black shrink-0"
+                  >
+                    <i className="ri-close-line text-base" />
+                  </button>
+                ) : null}
+                {activeItem && (
+                  <button
+                    onClick={() => handleCopy(activeItem.id, activeItem.code)}
+                    title={`Copy active ID: ${activeItem.code}`}
+                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#090B10]/10 hover:bg-[#0891B2]/20 text-[10px] font-mono font-semibold text-[#090B10] transition-colors"
+                  >
+                    {copiedId === activeItem.id ? (
+                      <>
+                        <i className="ri-check-line text-emerald-600" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>
+                          {String(currentIndex + 1).padStart(2, "0")}/
+                          {String(totalCount).padStart(2, "0")}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+
+              {isPaused && (
+                <div className="flex justify-center mt-3">
+                  <span className="text-[11px] font-mono px-3 py-1 rounded-full glass-pill text-[#38BDF8] border-[#38BDF8]/40">
+                    Paused · Double-click showcase to continue
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         ) : (
           /* ══════════════════════════════════════════════════

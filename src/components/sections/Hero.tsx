@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText, Mail, Phone, MapPin, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, ChevronDown } from "lucide-react";
 import { personal } from "../../data/portfolio";
+import praveenTransparent from "../../assets/praveen_transparent.png";
 import praveenPortrait from "../../assets/praveen_portrait.jpg";
-import praveenPng from "../../assets/praveen.png";
 
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -23,202 +23,226 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+const FLOATING_SHARDS = [
+  { top: "16%", left: "7%", w: "86px", h: "22px", rot: -18, blur: "blur-[1px]", dy: -12, dur: 6.5 },
+  { top: "24%", right: "8%", w: "105px", h: "28px", rot: 22, blur: "blur-[0.5px]", dy: 14, dur: 7.5 },
+  { top: "56%", left: "13%", w: "62px", h: "16px", rot: 14, blur: "blur-[2px]", dy: 10, dur: 5.8 },
+  { top: "52%", right: "14%", w: "74px", h: "18px", rot: -26, blur: "blur-[2px]", dy: -14, dur: 6.8 },
+];
+
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden flex items-center justify-center">
-      {/* Background Soft Purple Ambient Glow */}
-      <div className="blob-static top-1/4 -left-20 w-80 h-80 opacity-40" />
-      <div className="blob-static top-1/3 -right-20 w-96 h-96 opacity-30" />
-
-      {/* Hero Bottom Gradient Shadow to ground portrait seamlessly */}
+    <section
+      id="home"
+      className="relative min-h-screen pt-24 pb-14 md:pt-28 md:pb-16 overflow-hidden flex flex-col justify-between bg-transparent"
+    >
+      {/* Editorial Split-Contrast Backdrop (pin.it/1tRzIPUmZ inspired) */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-10"
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: "linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, #08090C 95%)",
+          background:
+            "radial-gradient(ellipse 46% 52% at 62% 40%, rgba(226, 232, 240, 0.16) 0%, rgba(56, 189, 248, 0.11) 38%, rgba(6, 7, 11, 0.35) 75%)",
         }}
       />
 
-      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full relative z-20">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-          
-          {/* Left / Top Information: "Hello, I'm" & Name in Unbounded Font */}
+      {/* Thin Architectural Center Framing Axis */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1px] bg-gradient-to-b from-transparent via-white/10 to-transparent pointer-events-none"
+      />
+
+      {/* Drifting Depth-of-Field Monolith Shards */}
+      {FLOATING_SHARDS.map((shard, i) => (
+        <motion.div
+          key={i}
+          aria-hidden="true"
+          animate={{ y: [0, shard.dy, 0], rotate: [shard.rot, shard.rot + 4, shard.rot] }}
+          transition={{ duration: shard.dur, repeat: Infinity, ease: "easeInOut" }}
+          className={`hidden md:block absolute pointer-events-none rounded-sm bg-gradient-to-br from-slate-200/25 via-slate-500/20 to-black/80 border border-white/15 shadow-2xl ${shard.blur}`}
+          style={{
+            top: shard.top,
+            left: shard.left,
+            right: shard.right,
+            width: shard.w,
+            height: shard.h,
+          }}
+        />
+      ))}
+
+      {/* Main Centerpiece: Giant "PORTFOLIO" Wordmark + Layered Cutout Portrait */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex-1 flex flex-col justify-center relative z-10">
+        {/* Micro Editorial Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center justify-center gap-3 mb-2 sm:mb-4 relative z-30"
+        >
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill border-[#0891B2]/50 bg-[#0891B2]/15">
+            <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping" />
+            <span className="text-[11px] font-mono text-[#38BDF8] font-medium uppercase tracking-wider">
+              EP · Available for Roles
+            </span>
+          </span>
+          <span className="hidden sm:inline text-xs font-mono text-slate-400 tracking-[0.2em] uppercase">
+            Praveen Kumar E · AI &amp; Data Science
+          </span>
+        </motion.div>
+
+        {/* Composite Visual Stage: Giant Background "PORTFOLIO" + Foreground Cutout Photo */}
+        <div className="relative w-full min-h-[370px] sm:min-h-[460px] lg:min-h-[520px] flex items-end justify-center overflow-visible">
+          {/* Layer 1 (Back): Massive Full-Width Display Wordmark */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 flex flex-col items-start z-20"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 top-1/2 -translate-y-[58%] flex flex-col items-center justify-center pointer-events-none select-none z-10"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border-[#0891B2]/50 bg-[#0891B2]/15 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping" />
-              <span className="text-xs font-mono text-[#38BDF8] font-medium">
-                Available for Roles
-              </span>
-            </div>
-
-            <h3 className="text-lg md:text-xl font-medium text-[#38BDF8] font-unbounded mb-2">
-              Hello, I'm
-            </h3>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-unbounded text-white tracking-tight leading-[1.1] mb-6">
-              Praveen <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#E2E8F0] to-[#38BDF8]">
-                Kumar E
-              </span>
+            <h1 className="font-unbounded font-black uppercase text-[clamp(3.15rem,13.5vw,11.75rem)] tracking-[-0.045em] leading-[0.88] text-center whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-[#38BDF8]/75 drop-shadow-[0_12px_45px_rgba(0,0,0,0.85)]">
+              PORTFOLIO
             </h1>
+            <span className="mt-2 font-mono text-[10px] sm:text-xs tracking-[0.42em] uppercase text-slate-300/75">
+              CREATIVE AI · DATA SCIENCE · ENGINEERING
+            </span>
+          </motion.div>
 
-            <p className="text-sm font-montserrat text-slate-400 max-w-sm leading-relaxed mb-6">
-              3rd-year B.Tech in AI &amp; Data Science. Crafting neural vision systems, autonomous workflows, and production-grade full-stack products.
-            </p>
+          {/* Subtle Atmospheric Glow Halo Behind Cutout Silhouette */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] rounded-full blur-[95px] opacity-65 pointer-events-none z-10"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(56,189,248,0.25) 42%, rgba(124,58,237,0.18) 70%, transparent 100%)",
+            }}
+          />
 
-            {/* CTAs matching target signature button */}
-            <div className="flex flex-wrap items-center gap-4">
-              <a href="#projects" className="button-panda">
-                <span>View Projects</span>
-                <ArrowUpRight size={16} />
-              </a>
+          {/* Layer 2 (Front): Clean Cutout Portrait Interlocking Over "PORTFOLIO" */}
+          <motion.div
+            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-20 flex flex-col items-center justify-end"
+          >
+            <div className="relative w-[270px] sm:w-[340px] md:w-[390px] lg:w-[430px] h-[340px] sm:h-[420px] md:h-[470px] flex items-end justify-center">
+              <img
+                src={praveenTransparent}
+                alt="Praveen Kumar E"
+                className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_45px_rgba(0,0,0,0.95)] contrast-[1.06] brightness-[1.02]"
+                style={{
+                  maskImage:
+                    "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)",
+                }}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = praveenPortrait;
+                }}
+              />
+            </div>
+          </motion.div>
 
-              <a
-                href="#contact"
-                className="button-secondary-panda"
-              >
-                <span>Get in Touch</span>
-              </a>
+          {/* Layer 3 (Foreground Outlined Echo Text Over Torso for Editorial Depth) */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:flex absolute inset-x-0 top-1/2 -translate-y-[58%] items-center justify-center pointer-events-none select-none z-30 opacity-25"
+          >
+            <span
+              className="font-unbounded font-black uppercase text-[clamp(3.15rem,13.5vw,11.75rem)] tracking-[-0.045em] leading-[0.88] text-transparent whitespace-nowrap"
+              style={{
+                WebkitTextStroke: "1px rgba(255, 255, 255, 0.65)",
+              }}
+            >
+              PORTFOLIO
+            </span>
+          </div>
+
+          {/* Grounded Center Pill Button Matching pin.it/1tRzIPUmZ ("READ MORE") */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30"
+          >
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2.5 px-7 py-2.5 rounded-full bg-[#0A0C12]/90 backdrop-blur-xl border border-white/25 text-white text-xs font-mono uppercase tracking-[0.22em] shadow-[0_12px_35px_rgba(0,0,0,0.9)] hover:border-[#38BDF8] hover:bg-[#0891B2]/30 hover:shadow-[0_0_28px_rgba(56,189,248,0.45)] transition-all"
+            >
+              <span>Read More</span>
+              <ChevronDown size={14} className="text-[#38BDF8]" />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Lower Asymmetric Editorial Bar: Left Bio & Links | Right Discipline & Metrics */}
+        <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-30">
+          {/* Left Side: Greeting, Role Summary & CTAs */}
+          <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-left">
+            <div>
+              <h2 className="font-unbounded text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Praveen <span className="text-[#38BDF8]">Kumar E</span>
+              </h2>
+              <p className="text-xs sm:text-sm font-montserrat text-slate-400 max-w-md mt-1 leading-relaxed">
+                3rd-year B.Tech in AI &amp; Data Science — building neural vision models, autonomous agents, and production web systems.
+              </p>
             </div>
 
-            {/* Social Icons row */}
-            <div className="flex items-center gap-4 mt-8 pt-4 border-t border-white/10 w-full">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a href="#projects" className="button-panda !py-2.5 !px-5 !text-xs">
+                <span>View Projects</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <a href="#contact" className="button-secondary-panda !py-2.5 !px-5 !text-xs">
+                <span>Contact</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Side: Location, Counts & Social Row */}
+          <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-4 text-xs font-mono text-slate-300">
+            <span className="inline-flex items-center gap-1.5 text-slate-400">
+              <MapPin size={13} className="text-[#38BDF8]" />
+              {personal.location}
+            </span>
+
+            <span className="text-slate-700">|</span>
+
+            <div className="flex items-center gap-2.5">
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 hover:shadow-[0_0_18px_rgba(34, 211, 238,0.65)] transition-all"
+                className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 transition-all"
                 aria-label="GitHub"
               >
-                <GithubIcon size={18} />
+                <GithubIcon size={16} />
               </a>
-
               <a
                 href={personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 hover:shadow-[0_0_18px_rgba(34, 211, 238,0.65)] transition-all"
+                className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 transition-all"
                 aria-label="LinkedIn"
               >
-                <LinkedinIcon size={18} />
+                <LinkedinIcon size={16} />
               </a>
-
               <a
                 href={`mailto:${personal.email}`}
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 hover:shadow-[0_0_18px_rgba(34, 211, 238,0.65)] transition-all"
+                className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 transition-all"
                 aria-label="Email"
               >
-                <Mail size={18} />
+                <Mail size={16} />
               </a>
-
               <a
                 href={`tel:${personal.phone}`}
-                className="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 hover:shadow-[0_0_18px_rgba(34, 211, 238,0.65)] transition-all"
+                className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-slate-300 hover:text-white hover:border-[#0891B2] hover:bg-[#0891B2]/30 transition-all"
                 aria-label="Phone"
               >
-                <Phone size={17} />
+                <Phone size={15} />
               </a>
             </div>
-          </motion.div>
-
-          {/* Center Column: Portrait with Rotating Purple Glow Blob (Target Site Signature) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center justify-center relative my-6 lg:my-0"
-          >
-            {/* Animated Rotating Gradient Blob Behind Portrait */}
-            <div
-              className="blob-animate w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px]"
-              style={{
-                filter: "blur(48px)",
-                opacity: 0.85,
-              }}
-            />
-
-            {/* Portrait Container (Glassmorphic Rim) */}
-            <div className="relative w-[280px] sm:w-[330px] md:w-[370px] aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.03] backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_45px_rgba(34, 211, 238,0.3)] z-10 group">
-              <img
-                src={praveenPortrait}
-                alt="Praveen Kumar E"
-                className="w-full h-full object-cover object-top filter brightness-[1.03] contrast-[1.05] group-hover:scale-105 transition-transform duration-700"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = praveenPng;
-                }}
-              />
-
-              {/* Seamless gradient fade at bottom of portrait */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 60%, rgba(5, 5, 5, 0.72) 85%, #08090C 100%)",
-                }}
-              />
-            </div>
-          </motion.div>
-
-          {/* Right Column: Stacked Profession Display (Creative / AI & Data Science / Developer) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-3 flex flex-col items-start lg:items-end text-left lg:text-right z-20"
-          >
-            <span className="text-xs font-mono uppercase tracking-widest text-[#38BDF8] mb-2">
-              Discipline
-            </span>
-
-            <div className="mb-6">
-              <h3 className="text-xl md:text-2xl font-unbounded text-slate-300 font-medium">
-                Creative
-              </h3>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-unbounded font-bold text-[#38BDF8] drop-shadow-[0_0_24px_rgba(34, 211, 238,0.75)] my-1">
-                AI &amp; DS
-              </h2>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-unbounded font-bold text-white">
-                Engineer
-              </h2>
-            </div>
-
-            <div className="space-y-3 text-xs font-mono text-slate-400">
-              <div className="flex items-center lg:justify-end gap-2">
-                <MapPin size={13} className="text-[#38BDF8]" />
-                <span>{personal.location}</span>
-              </div>
-              <div className="flex items-center lg:justify-end gap-2 text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>18+ GitHub Repositories</span>
-              </div>
-              <div className="flex items-center lg:justify-end gap-2 text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-[#0891B2] shadow-[0_0_8px_#38BDF8]" />
-                <span>7+ Verified Certifications</span>
-              </div>
-            </div>
-
-            {/* Resume button link */}
-            <a
-              href="#contact"
-              className="mt-8 flex items-center gap-2 text-xs font-unbounded text-slate-300 hover:text-[#38BDF8] transition-colors group"
-            >
-              <span>Explore My Background</span>
-              <ArrowUpRight size={15} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </a>
-          </motion.div>
-
+          </div>
         </div>
-      </div>
-
-      {/* Down arrow indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity">
-        <a href="#about" aria-label="Scroll to About">
-          <ChevronDown size={22} className="animate-bounce text-[#38BDF8]" />
-        </a>
       </div>
     </section>
   );
