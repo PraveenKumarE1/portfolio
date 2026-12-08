@@ -1,9 +1,8 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
 import PortfolioBackground from "./components/ui/PortfolioBackground";
-import LoadingScreen from "./components/ui/LoadingScreen";
 
 // Lazy load below-the-fold sections
 const About = lazy(() => import("./components/sections/About"));
@@ -29,15 +28,10 @@ const sectionAnimation = {
 };
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
-
   return (
     <div className="relative min-h-screen bg-[#06070B] text-[#E2E8F0] selection:bg-[#0891B2] selection:text-[#FFFFFF] font-montserrat">
       {/* Cohesive AI / Data Science backdrop shared across all sections */}
       <PortfolioBackground />
-
-      {/* ONTO-inspired Landing Intro Curtain (pin.it/1P9YgRTh1) */}
-      {!introDone && <LoadingScreen onComplete={() => setIntroDone(true)} />}
 
       <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />
