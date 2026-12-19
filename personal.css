@@ -121,3 +121,5 @@ body:has(portfolio-skills[in-view]) .mob-hdr__in {background:var(--background)}
 @media(prefers-reduced-motion:no-preference) {
   body:has(portfolio-skills) .cord:not(.dragging) {transition:opacity .4s,translate .35s ease-out}
 }
+/* Keep the sticky story lighting behind the following content. */
+#services-overview:has(portfolio-skills) {z-index:2}
