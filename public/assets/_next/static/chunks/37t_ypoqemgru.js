@@ -1330,6 +1330,7 @@
       { label: "Applications", href: "/app-development" },
       { label: "AI Solutions", href: "/ai-solutions" },
       { label: "Certificates", href: "/tools" },
+      { label: "Skills", href: window.currentRoute === "/" ? "#skills" : "index.html#skills" },
       { label: "My story", href: "/#about" },
     ];
     function y({ isOpen: e, onClose: a, onOpenContact: i }) {
@@ -1382,7 +1383,7 @@
                       (0, t.jsx)(
                         "li",
                         {
-                          children: (0, t.jsxs)(l.default, {
+                          children: (0, t.jsxs)(e.label === "Skills" ? "a" : l.default, {
                             href: e.href,
                             className: "navm__item",
                             "aria-current": s === e.href ? "page" : void 0,
@@ -1406,7 +1407,7 @@
                           (a(), i());
                         },
                         children: [
-                          (0, t.jsx)("small", { children: "06" }),
+                          (0, t.jsx)("small", { children: String(f.length + 1).padStart(2, "0") }),
                           (0, t.jsx)("span", { children: "Contact" }),
                         ],
                       }),
@@ -1641,6 +1642,12 @@
                                 href: "/tools",
                                 "aria-current": d?.startsWith("/tools") ? "page" : void 0,
                                 children: (0, t.jsx)("span", { children: "Certificates" }),
+                              }),
+                            }),
+                            (0, t.jsx)("li", {
+                              children: (0, t.jsx)("a", {
+                                href: u ? "#skills" : "index.html#skills",
+                                children: (0, t.jsx)("span", { children: "Skills" }),
                               }),
                             }),
                             (0, t.jsx)("li", {

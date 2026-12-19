@@ -74,7 +74,7 @@ panel.addEventListener('keydown',e=>{
 
 function targetFor(hash){
   const item=hash.match(/^#(project-[0-4]|certs|skills|experience)$/);
-  if (!item)return false;
+  if (!item || (hash==='#skills' && $('skills')))return false;
   const [kind,key]=item[1].split('-');
   showPanel(kind,Number(key||0));return true;
 }
@@ -87,6 +87,6 @@ document.addEventListener('click',e=>{
   returnFocus=a;
   if(targetFor(url)){e.preventDefault();e.stopImmediatePropagation()}
 },true);
-if(location.hash==='#skills')window.addEventListener('load',()=>targetFor('#skills'));
+
 
 })();
