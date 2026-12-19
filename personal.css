@@ -90,3 +90,34 @@ html[data-mode=dark] .hdr{--muted:#b6b3b0}
 #contents article p,#contents li{line-height:1.55}
 #contents .tags{list-style:none}
 @media(max-width:700px){#panel .single-cert{height:auto;max-height:46svh}}
+
+/* The menu has eight links including the new Skills anchor. */
+portfolio-skills {display:block;scroll-margin-top:6.25rem}
+portfolio-skills:focus-visible {outline:2px solid var(--foreground);outline-offset:5px;border-radius:1.4rem}
+@media(min-width:768px) and (max-width:1060px) {
+  .nav li :is(a,button){padding-inline:clamp(.35rem,calc(2vw - .6rem),.7rem)}
+  .hdr__in{gap:.55rem}
+}
+@media(min-width:768px) and (max-width:940px) {
+  .hdr__right .clock{display:none}
+}
+@media(max-width:767.98px) {
+  .navm {overflow-y:auto;overscroll-behavior:contain}
+  .navm__nav {flex:1 0 auto}
+  .navm__item {font-size:clamp(1.4rem,4.1svh,2.5rem);line-height:1.14;padding-block:clamp(.3rem,1svh,.55rem)}
+  .navm__top,.navm__bot {padding-block:clamp(.7rem,2.3svh,1.5rem)}
+}
+
+/* Keep the hanging light switch clear of the labels when the list is visible. */
+body:has(portfolio-skills[in-view]) .cord {translate:4.5rem 0}
+body:has(portfolio-skills[in-view]) .mob-hdr__in {background:var(--background)}
+@media(min-width:941px) and (max-width:1199px){
+  body:has(portfolio-skills[in-view]) .cord {translate:1.3rem 0}
+}
+@media(max-width:480px) {
+  portfolio-skills {margin-inline:-.5rem;scroll-margin-top:5.4rem}
+  body:has(portfolio-skills[in-view]) .cord {translate:4.85rem 0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:has(portfolio-skills) .cord:not(.dragging) {transition:opacity .4s,translate .35s ease-out}
+}
