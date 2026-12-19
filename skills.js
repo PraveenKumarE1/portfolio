@@ -36,6 +36,25 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="'+color+'">'+body+'</svg>';
   }
   const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  // An incoming anchor can be resolved before fonts or the story above finish
+  // laying out. Align the final element, including after a client remount.
+  let incoming = location.hash === '#skills';
+  function alignSkills() {
+    if (!incoming || location.hash !== '#skills') return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (incoming && location.hash === '#skills') {
+        document.getElementById('skills')?.scrollIntoView({behavior:'instant'});
+      }
+    }));
+  }
+  if (incoming) {
+    const cancel = () => { incoming = false; };
+    for (const evt of ['wheel','touchstart','pointerdown','keydown','hashchange']) {
+      window.addEventListener(evt,cancel,{once:true,passive:true});
+    }
+    window.addEventListener('load',()=>{alignSkills();document.fonts.ready.then(alignSkills)}, {once:true});
+    window.addEventListener('intro:ready', alignSkills, {once:true});
+  }
   class PortfolioSkills extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) {
@@ -120,17 +139,11 @@
         theme();
         this.observer.observe(document.documentElement, {attributes:true, attributeFilter:['data-mode']});
         this.position.observe(this);
+        alignSkills();
       };
       this.refresh();
     }
     disconnectedCallback() { this.observer?.disconnect(); this.position?.disconnect(); }
   }
   customElements.define('portfolio-skills', PortfolioSkills);
-  const openSkills = () => {
-    if (location.hash === '#skills') document.getElementById('skills')?.scrollIntoView({behavior:'instant'});
-  };
-  if (location.hash === '#skills') {
-    window.addEventListener('load', openSkills, {once:true});
-    window.addEventListener('intro:ready', openSkills, {once:true});
-  }
 })();
