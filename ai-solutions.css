@@ -1,0 +1,92 @@
+.cH6YVa_card {
+  -webkit-backdrop-filter: blur(20px);
+  background: #ffffff08;
+  border: 1px solid #ffffff1a;
+  border-radius: 1.25rem;
+  padding: 2.5rem;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+.cH6YVa_card:hover {
+  border-color: #ffffff38;
+}
+.cH6YVa_header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+}
+.cH6YVa_category {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  font-size: 0.8125rem;
+}
+.cH6YVa_statusBadge {
+  border-radius: 9999px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+}
+.cH6YVa_statusDot {
+  border-radius: 9999px;
+  width: 6px;
+  height: 6px;
+}
+.cH6YVa_title {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cH6YVa_description {
+  opacity: 0.85;
+  max-width: 52rem;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.cH6YVa_capabilitiesGrid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  display: grid;
+}
+.cH6YVa_capabilityCard {
+  background: #ffffff05;
+  border: 1px solid #ffffff0f;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+.cH6YVa_capabilityCard h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.cH6YVa_capabilityCard p {
+  opacity: 0.75;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.cH6YVa_tags {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.cH6YVa_tag {
+  color: inherit;
+  background: #ffffff0f;
+  border: 1px solid #ffffff1a;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+}
