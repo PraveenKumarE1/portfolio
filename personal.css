@@ -123,3 +123,62 @@ body:has(portfolio-skills[in-view]) .mob-hdr__in {background:var(--background)}
 }
 /* Keep the sticky story lighting behind the following content. */
 #services-overview:has(portfolio-skills) {z-index:2}
+
+/* Shared contact details in the site footer. */
+.reach {
+  --hairline:rgba(232,228,224,.17);
+  scroll-margin-top:6.6rem;
+  margin-top:clamp(2.3rem,4vw,4rem);
+  border-top:1px solid var(--hairline);
+  padding-top:clamp(1.4rem,2.5vw,2.15rem);
+  color:var(--sf-fg,#e8e4e0);
+  text-align:left;
+}
+.reach__top,.reach__wa,.reach__label {display:flex;align-items:center}
+.reach__top {justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.reach__top h3 {font:600 clamp(1.35rem,2.5vw,2rem)/1.1 var(--font,Onest),sans-serif;letter-spacing:-.035em;margin:0}
+.reach a {text-decoration:none;transition:background .2s,color .2s}
+.reach a:focus-visible {outline:2px solid #a1eebe;outline-offset:5px}
+.reach__wa {gap:.56rem;padding:.7rem 1.08rem;border-radius:99px;border:1px solid #55d48c61;background:#58d68d10;color:#a6f1c2;font-size:.94rem;font-weight:550;min-height:44px}
+.reach__wa:hover {background:#a6f1c2;color:#0c2918}
+.reach__wa svg,.mob-hdr__btn[href*="wa.me/"] svg {fill:currentColor;stroke:none;flex:none}
+.sf .reach__wa svg {width:18px;height:18px}
+.sf .reach__label svg {width:16px;height:16px;flex:none}
+.reach__links {display:grid;grid-template-columns:1.38fr 1fr 1fr .93fr;margin:1.6rem 0 0;font-style:normal}
+.reach__link {min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.58rem;padding:.32rem 0;color:#f3f0ed}
+.reach__link+.reach__link {padding-left:clamp(1rem,2.15vw,2.1rem);border-left:1px solid var(--hairline)}
+.reach__label {gap:.54rem;color:#c1bbb6;line-height:1.25;font-size:.92rem;font-weight:500}
+.reach__value {font-size:clamp(.95rem,1.22vw,1.15rem);font-weight:500;line-height:1.35;letter-spacing:-.012em;overflow-wrap:anywhere;max-width:100%}
+.reach__link:hover .reach__value {text-decoration:underline;text-underline-offset:.23em}
+.reach__link:hover .reach__label {color:#fff}
+.sf .reach+.sf__cols {margin-top:2.35rem;padding-top:2rem;grid-template-columns:2fr 1fr;gap:2rem}
+.sf .reach+.sf__cols .work {grid-template-columns:repeat(2,minmax(0,1fr))}
+.sfw--contact .sf__in {padding-bottom:clamp(3.2rem,6vw,5rem)}
+.sfw--contact .sf__btn {padding-inline:1.35rem;justify-content:center}
+.sfw--contact-only .sf__in {padding-top:0}
+.sfw--contact-only .reach {border:0;margin:0;padding-top:2.65rem}
+@media (max-width:930px) {
+  .reach__links {grid-template-columns:1.15fr 1fr;row-gap:1.55rem}
+  .reach .reach__link:nth-child(odd) {border:0;padding-left:0}
+  .reach .reach__link:nth-child(even) {padding-left:1.6rem}
+}
+@media (max-width:680px) {
+  .reach__links {grid-template-columns:1fr;margin-top:.8rem;row-gap:0}
+  .reach__top {gap:.6rem}
+  .reach__top h3 {font-size:1.24rem}
+  .reach__wa {font-size:.875rem;padding:.55rem .8rem;gap:.42rem}
+  .reach .reach__links .reach__link {padding:.95rem 0;border:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:.6rem;align-items:center}
+  .reach .reach__links .reach__link+.reach__link {border-top:1px solid #ffffff12}
+  .reach__value {text-align:right;font-size:.91rem}
+  .reach__label {font-size:.87rem;gap:.4rem}
+  .reach__label svg {width:1rem;height:1rem}
+  .sf .reach+.sf__cols {margin-top:.65rem;grid-template-columns:1fr;gap:1.6rem;padding-top:1.5rem}
+  .sf .reach+.sf__cols .work {display:flex;align-items:flex-start;gap:0}
+  .sf .reach+.sf__cols h3 {margin-bottom:.55rem}
+  .sf .sf__bot {padding-bottom:2rem}
+  .sfw--contact .sf__btn {padding-inline:1.15rem!important}
+}
+@media (max-width:359px) {
+  .reach .reach__links .reach__link {grid-template-columns:1fr;gap:.35rem}
+  .reach__value {text-align:left}
+}

@@ -305,8 +305,14 @@
                     }),
                   ],
                 }),
-                cert ? null : (0, t.jsx)("div", {
-                  className: "sfw",
+                cert ? (0, t.jsx)("div", {
+                  className:"sfw sfw--contact sfw--contact-only",
+                  children: (0, t.jsx)("footer", {
+                    className:"sf", id:"contact-footer",
+                    children:(0,t.jsx)("div",{className:"sf__in",children:window.portfolioContact.links(t)})
+                  })
+                }) : (0, t.jsx)("div", {
+                  className: "sfw sfw--contact",
                   children: (0, t.jsx)("footer", {
                     className: "sf",
                     id: "contact-footer",
@@ -325,6 +331,7 @@
                           onClick: () => l(!0),
                           children: (0, t.jsx)("span", { children: "Discuss Your Project" }),
                         }),
+                        window.portfolioContact.links(t),
                       ],
                     }),
                   }),
